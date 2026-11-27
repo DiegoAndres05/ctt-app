@@ -200,13 +200,14 @@ const SECTIONS: readonly { label: string; ids: readonly string[] }[] = [
   styles: `
     :host { display: flex; height: 100%; min-height: 0; }
     .sidebar {
-      background: #202830;
-      color: #e7eef5;
+      /* The global :focus-visible ring, in the light accent that reads on the dark surface. */
+      --focus-ring: 2px solid var(--nav-accent);
+      background: var(--nav-bg);
+      color: var(--nav-fg);
       flex: 1;
       min-height: 0;
       overflow: hidden;
       padding: 0.85rem 0.65rem 0.7rem;
-      box-sizing: border-box;
       display: flex;
       flex-direction: column;
       gap: 0.35rem;
@@ -216,23 +217,23 @@ const SECTIONS: readonly { label: string; ids: readonly string[] }[] = [
     .brand-mark {
       display: grid;
       place-items: center;
-      flex: 0 0 auto;
+      flex: none;
       width: 2.15rem;
       height: 2.15rem;
       border-radius: 0.65rem;
-      background: #16352f;
-      color: #5dbea6;
+      background: var(--nav-brand-bg);
+      color: var(--nav-brand-fg);
     }
     .brand-mark svg { width: 1.25rem; height: 1.25rem; }
     .brand-copy { display: grid; min-width: 0; flex: 1; line-height: 1.2; }
     .who strong,
     .who small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .brand-copy strong { font-size: 0.84rem; line-height: 1.15; }
-    .brand-copy small { color: #5dbea6; font-size: 0.7rem; }
+    .brand-copy small { color: var(--nav-brand-fg); font-size: 0.7rem; }
     .icon-btn {
       display: grid;
       place-items: center;
-      flex: 0 0 auto;
+      flex: none;
       width: 2.25rem;
       height: 2.25rem;
       min-height: 0;
@@ -240,15 +241,14 @@ const SECTIONS: readonly { label: string; ids: readonly string[] }[] = [
       border: 0;
       border-radius: 0.5rem;
       background: transparent;
-      color: #c5d0dc;
+      color: var(--nav-fg-label);
       padding: 0;
-      cursor: pointer;
     }
     .icon-btn svg { width: 1.15rem; height: 1.15rem; }
     .scroll { flex: 1; min-height: 0; overflow: auto; }
     .kicker {
       margin: 0.8rem 0.45rem 0.28rem;
-      color: #8b97a6;
+      color: var(--nav-fg-faint);
       font-size: 0.68rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -260,27 +260,24 @@ const SECTIONS: readonly { label: string; ids: readonly string[] }[] = [
       gap: 0.65rem;
       width: 100%;
       min-height: 2.5rem;
-      box-sizing: border-box;
       border: 0;
       border-radius: 0.7rem;
       background: transparent;
-      color: #d5dee8;
+      color: var(--nav-fg-soft);
       text-align: left;
-      text-decoration: none;
       padding: 0.35rem 0.7rem;
       font: inherit;
       font-size: 0.92rem;
-      cursor: pointer;
       transition:
         background-color var(--motion-fast) var(--ease-standard),
         color var(--motion-fast) var(--ease-standard);
     }
-    .icon { width: 1.15rem; height: 1.15rem; flex: 0 0 auto; }
+    .icon { width: 1.15rem; height: 1.15rem; flex: none; }
     .chevron {
       width: 1rem;
       height: 1rem;
       margin-left: auto;
-      color: #9aa8b6;
+      color: var(--nav-fg-muted);
       transition: transform var(--motion-base) var(--ease-standard);
     }
     .chevron.open { transform: rotate(90deg); }
@@ -309,31 +306,26 @@ const SECTIONS: readonly { label: string; ids: readonly string[] }[] = [
       padding: 0.05rem 0 0.05rem 0.35rem;
       border-left: 1px solid rgb(255 255 255 / 14%);
     }
-    .children a { min-height: 2.15rem; padding-left: 0.7rem; font-size: 0.9rem; color: #d5dee8; }
-    .row.active, .children a.active { background: #449084; color: #fff; font-weight: 600; }
-    .children a { position: relative; }
+    .children a { position: relative; min-height: 2.15rem; padding-left: 0.7rem; font-size: 0.9rem; }
+    .row.active, .children a.active { background: var(--nav-active); color: var(--fg-on-accent); font-weight: 600; }
     .children a.active::before {
       content: '';
       position: absolute;
       inset: 0.45rem auto 0.45rem -0.45rem;
       width: 3px;
       border-radius: 3px;
-      background: #9ee6d4;
+      background: var(--nav-accent);
     }
-    .row.branch { color: #e7fff8; }
-    .row:hover, .children a:hover, .icon-btn:hover { background: #2a3441; }
-    .row.active:hover, .children a.active:hover { background: #3c8478; }
-    button.row:active, .icon-btn:active { background: #323e4c; }
-    .row:focus-visible, .children a:focus-visible, .icon-btn:focus-visible {
-      outline: 2px solid #9ee6d4;
-      outline-offset: 2px;
-    }
+    .row.branch { color: var(--nav-fg-strong); }
+    .row:hover, .children a:hover, .icon-btn:hover { background: var(--nav-hover); }
+    .row.active:hover, .children a.active:hover { background: var(--nav-active-hover); }
+    button.row:active, .icon-btn:active { background: var(--nav-pressed); }
     .footer {
       margin-top: auto;
       display: flex;
       align-items: center;
       gap: 0.5rem;
-      background: #2a3441;
+      background: var(--nav-hover);
       border-radius: 0.85rem;
       padding: 0.5rem 0.4rem 0.5rem 0.55rem;
     }
@@ -341,12 +333,12 @@ const SECTIONS: readonly { label: string; ids: readonly string[] }[] = [
       position: relative;
       display: grid;
       place-items: center;
-      flex: 0 0 auto;
+      flex: none;
       width: 2.3rem;
       height: 2.3rem;
       border-radius: 50%;
-      background: #1a3f38;
-      color: #d7fff4;
+      background: var(--nav-chip-bg);
+      color: var(--nav-chip-fg);
       font-size: 0.7rem;
       font-weight: 700;
     }
@@ -357,13 +349,13 @@ const SECTIONS: readonly { label: string; ids: readonly string[] }[] = [
       width: 0.55rem;
       height: 0.55rem;
       border-radius: 50%;
-      background: #3dce7a;
-      box-shadow: 0 0 0 2px #2a3441;
+      background: var(--nav-online);
+      box-shadow: 0 0 0 2px var(--nav-hover);
     }
     .who { display: grid; min-width: 0; flex: 1; line-height: 1.2; }
     .who strong { font-size: 0.86rem; }
-    .who small { color: #9aa8b6; font-size: 0.72rem; }
-    .footer .icon-btn { background: #24303c; border-radius: 0.55rem; }
+    .who small { color: var(--nav-fg-muted); font-size: 0.72rem; }
+    .footer .icon-btn { background: var(--nav-raised); border-radius: 0.55rem; }
     .collapsed { align-items: center; padding-inline: 0.4rem; }
     .collapsed .brand, .collapsed .footer { flex-direction: column; width: 100%; }
     .collapsed .icon-btn { margin-left: 0; }

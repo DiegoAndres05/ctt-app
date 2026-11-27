@@ -11,6 +11,7 @@ import { PublicAgencyConfigService } from '../../../core/catalog/services/public
 import { AlertComponent } from '../../../shared/components/alert/alert.component';
 import { SpinnerComponent } from '../../../shared/components/spinner/spinner.component';
 import { BackLinkComponent } from '../../../shared/components/back-link/back-link.component';
+import { ConfirmService } from '../../../shared/components/confirm-dialog/confirm.service';
 
 /**
  * Public access key (feature 016, US2). Administrator only: the route guard and the RPCs both
@@ -21,7 +22,7 @@ import { BackLinkComponent } from '../../../shared/components/back-link/back-lin
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [BackLinkComponent, DatePipe, AlertComponent, SpinnerComponent],
   template: `
-    <main class="page">
+    <div class="page">
       <header class="page-head">
         <app-back-link to="/cms/settings" label="Volver a ajustes del catálogo" />
         <h1>Clave pública</h1>
@@ -145,7 +146,7 @@ import { BackLinkComponent } from '../../../shared/components/back-link/back-lin
       @if (notice(); as message) {
         <app-alert kind="success">{{ message }}</app-alert>
       }
-    </main>
+    </div>
   `,
   styles: `
     .page {
@@ -220,6 +221,7 @@ import { BackLinkComponent } from '../../../shared/components/back-link/back-lin
 })
 export class PublicKeyComponent {
   private readonly api = inject(PublicAgencyConfigService);
+  private readonly confirm = inject(ConfirmService);
 
   protected readonly graceDays = KEY_ROTATION_GRACE_DAYS;
   protected readonly statusLabel = KEY_STATUS_LABELS;
@@ -244,9 +246,12 @@ export class PublicKeyComponent {
   protected async onGenerate(): Promise<void> {
     if (
       this.hasCurrent() &&
-      !confirm(
-        `Se creará una clave nueva. La actual seguirá funcionando ${KEY_ROTATION_GRACE_DAYS} días y luego dejará de servir. ¿Continuar?`,
-      )
+      !(await this.confirm.ask({
+        title: '¿Generar una clave nueva?',
+        message: `Se creará una clave nueva. La actual seguirá funcionando ${KEY_ROTATION_GRACE_DAYS} días y luego dejará de servir.`,
+        confirmLabel: 'Generar clave nueva',
+        tone: 'primary',
+      }))
     ) {
       return;
     }
@@ -265,11 +270,13 @@ export class PublicKeyComponent {
   }
 
   protected async onRevoke(key: PublicAccessKey): Promise<void> {
-    if (
-      !confirm(
-        `¿Revocar la clave ${key.key_prefix}…? Deja de funcionar de inmediato y no se puede deshacer.`,
-      )
-    ) {
+    const confirmed = await this.confirm.ask({
+      title: `¿Revocar la clave ${key.key_prefix}…?`,
+      message: 'Deja de funcionar de inmediato y no se puede deshacer.',
+      confirmLabel: 'Revocar clave',
+      tone: 'danger',
+    });
+    if (!confirmed) {
       return;
     }
     this.actionError.set(null);

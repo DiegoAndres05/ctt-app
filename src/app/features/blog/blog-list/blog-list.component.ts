@@ -21,7 +21,7 @@ import { SpinnerComponent } from '../../../shared/components/spinner/spinner.com
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [DatePipe, RouterLink, AlertComponent, SpinnerComponent],
   template: `
-    <main class="page stack">
+    <div class="page stack">
       <header class="page-head">
         <h1>Blog</h1>
         <p class="hint">
@@ -104,7 +104,7 @@ import { SpinnerComponent } from '../../../shared/components/spinner/spinner.com
           </table>
         </div>
       }
-    </main>
+    </div>
   `,
   styles: `
     .slug {

@@ -1,4 +1,3 @@
-import { DatePipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -11,17 +10,22 @@ import {
 import { toAppError, type AppError } from '../../core/error/error-handler';
 import {
   QUOTATION_ADJUSTMENT_DIRECTION_LABELS,
-  QUOTATION_STATUS_LABELS,
   type PublicQuotation,
   type PublicQuotationAdjustment,
   type QuotationAdjustmentDirection,
-  type QuotationStatus,
 } from '../../core/quotations/models/quotation.model';
 import { QuotationService } from '../../core/quotations/services/quotation.service';
 import { AlertComponent } from '../../shared/components/alert/alert.component';
 import { SpinnerComponent } from '../../shared/components/spinner/spinner.component';
+import { formatCalendarDay, AppDatePipe } from '../../shared/format/dates';
+import { MoneyPipe, formatMoney } from '../../shared/format/money';
+import { StatusBadgeComponent } from '../../shared/components/status-badge/status-badge.component';
+import { formatParty, formatQuantity } from '../../shared/format/labels';
 
 type Phase = 'loading' | 'ready' | 'failed';
+
+const TRAVELLER_STALE_MESSAGE =
+  'La propuesta cambió y ya no se puede aceptar. Contacta a la agencia para recibir una versión actualizada.';
 
 /**
  * Public, read-only proposal page (US3 + US4, `/q/:token`).
@@ -38,7 +42,7 @@ type Phase = 'loading' | 'ready' | 'failed';
 @Component({
   selector: 'app-public-quotation',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, AlertComponent, SpinnerComponent],
+  imports: [AlertComponent, SpinnerComponent, AppDatePipe, MoneyPipe, StatusBadgeComponent],
   template: `
     <main class="public-page">
       <article class="proposal">
@@ -56,14 +60,11 @@ type Phase = 'loading' | 'ready' | 'failed';
           @if (quote.available) {
             <header class="heading">
               <h1>Propuesta {{ quote.reference }}</h1>
-              <p class="meta">
-                Versión {{ quote.version_number }} · {{ statusLabel(quote.status) }}
+              <p class="meta title-status">
+                <span>Versión {{ quote.version_number }}</span>
+                <app-status-badge domain="quotation" [status]="quote.status" />
               </p>
-              <p class="meta">
-                {{ quote.party_adults }} {{ quote.party_adults === 1 ? 'adulto' : 'adultos' }} ·
-                {{ quote.party_children }}
-                {{ quote.party_children === 1 ? 'niño' : 'niños' }}
-              </p>
+              <p class="meta">{{ party(quote.party_adults, quote.party_children) }}</p>
             </header>
 
             @if (error(); as failure) {
@@ -71,11 +72,13 @@ type Phase = 'loading' | 'ready' | 'failed';
             }
             @if (accepted()) {
               <app-alert kind="success">
-                Propuesta aceptada. La reserva se confirma en el módulo de reservas.
+                Propuesta aceptada. La agencia se pondrá en contacto contigo para confirmar la
+                reserva.
               </app-alert>
             } @else if (quote.status === 'expired') {
               <app-alert kind="warning">
-                Esta propuesta expiró. Hay que emitir una versión nueva.
+                Esta propuesta ya venció. Contacta a la agencia para recibir una propuesta
+                actualizada.
               </app-alert>
             } @else if (quote.status === 'rejected') {
               <app-alert kind="warning">
@@ -86,26 +89,30 @@ type Phase = 'loading' | 'ready' | 'failed';
             <section class="section">
               <h2>Itinerario</h2>
               <div class="table-wrap">
-                <table class="data">
+                <table class="data responsive">
                   <thead>
                     <tr>
-                      <th>Servicio</th>
-                      <th>Fechas</th>
-                      <th>Base</th>
-                      <th>Precio unitario</th>
-                      <th>Impuesto (%)</th>
-                      <th>Total</th>
+                      <th scope="col">Servicio</th>
+                      <th scope="col">Fechas</th>
+                      <th scope="col" class="num">Cantidad</th>
+                      <th scope="col" class="num">Precio unitario</th>
+                      <th scope="col" class="num">Impuesto (%)</th>
+                      <th scope="col" class="num">Total</th>
                     </tr>
                   </thead>
                   <tbody>
                     @for (line of quote.lines; track $index) {
                       <tr>
-                        <td>{{ line.label }}</td>
-                        <td>{{ dates(line.start_date, line.end_date) }}</td>
-                        <td>{{ line.charge_basis }}</td>
-                        <td>{{ line.unit_price }} {{ quote.currency }}</td>
-                        <td>{{ line.tax_rate }}</td>
-                        <td>{{ line.line_total }} {{ quote.currency }}</td>
+                        <td class="cell-wide service">{{ line.label }}</td>
+                        <td data-label="Fechas">{{ dates(line.start_date, line.end_date) }}</td>
+                        <td class="num" data-label="Cantidad">{{ quantity(line.charge_basis) }}</td>
+                        <td class="num" data-label="Precio unitario">
+                          {{ line.unit_price | money: quote.currency }}
+                        </td>
+                        <td class="num" data-label="Impuesto (%)">{{ quantity(line.tax_rate) }}</td>
+                        <td class="num" data-label="Total">
+                          {{ line.line_total | money: quote.currency }}
+                        </td>
                       </tr>
                     }
                   </tbody>
@@ -132,19 +139,19 @@ type Phase = 'loading' | 'ready' | 'failed';
               <dl class="totals">
                 <div>
                   <dt>Subtotal</dt>
-                  <dd>{{ quote.subtotal }} {{ quote.currency }}</dd>
+                  <dd>{{ quote.subtotal | money: quote.currency }}</dd>
                 </div>
                 <div>
                   <dt>Impuestos</dt>
-                  <dd>{{ quote.tax_total }} {{ quote.currency }}</dd>
+                  <dd>{{ quote.tax_total | money: quote.currency }}</dd>
                 </div>
                 <div>
                   <dt>Ajustes</dt>
-                  <dd>{{ quote.adjustment_total }} {{ quote.currency }}</dd>
+                  <dd>{{ quote.adjustment_total | money: quote.currency }}</dd>
                 </div>
                 <div>
                   <dt>Total</dt>
-                  <dd>{{ quote.total }} {{ quote.currency }}</dd>
+                  <dd>{{ quote.total | money: quote.currency }}</dd>
                 </div>
               </dl>
               <p class="hint">
@@ -170,7 +177,7 @@ type Phase = 'loading' | 'ready' | 'failed';
               <p>Condiciones: {{ quote.terms || '—' }}</p>
               <p>
                 Vigencia:
-                {{ quote.valid_until ? (quote.valid_until | date: 'medium') : '—' }}
+                {{ quote.valid_until | appDate: 'datetime' }}
               </p>
             </section>
 
@@ -179,8 +186,9 @@ type Phase = 'loading' | 'ready' | 'failed';
                 <h2>Respuesta</h2>
                 @if (confirmPending()) {
                   <p>
-                    Aceptas la propuesta {{ quote.reference }} por {{ quote.total }}
-                    {{ quote.currency }}. Confirma para registrar tu aceptación.
+                    Aceptas la propuesta {{ quote.reference }} por
+                    <strong class="amount">{{ quote.total | money: quote.currency }}</strong
+                    >. Confirma para registrar tu aceptación.
                   </p>
                   <div class="actions">
                     <button
@@ -223,7 +231,8 @@ type Phase = 'loading' | 'ready' | 'failed';
               </section>
             } @else if (quote.status === 'issued') {
               <app-alert kind="warning">
-                Esta propuesta expiró. Hay que emitir una versión nueva.
+                Esta propuesta ya venció. Contacta a la agencia para recibir una propuesta
+                actualizada.
               </app-alert>
             }
           } @else {
@@ -267,22 +276,6 @@ type Phase = 'loading' | 'ready' | 'failed';
       overflow-x: auto;
     }
 
-    .totals {
-      display: grid;
-      gap: 0.25rem;
-      margin: 0;
-    }
-
-    .totals div {
-      display: flex;
-      justify-content: space-between;
-      gap: 0.5rem;
-    }
-
-    .totals dd {
-      margin: 0;
-    }
-
     .adjustments {
       display: grid;
       gap: 0.25rem;
@@ -291,9 +284,19 @@ type Phase = 'loading' | 'ready' | 'failed';
       list-style: none;
     }
 
+    .service {
+      font-weight: 600;
+    }
+
     @media print {
       .public-page {
+        display: block;
+        min-height: 0;
         padding: 0;
+      }
+
+      .proposal {
+        width: auto;
       }
     }
   `,
@@ -322,10 +325,6 @@ export class PublicQuotationComponent {
     });
   }
 
-  protected statusLabel(status: QuotationStatus): string {
-    return QUOTATION_STATUS_LABELS[status];
-  }
-
   protected directionLabel(direction: QuotationAdjustmentDirection): string {
     return QUOTATION_ADJUSTMENT_DIRECTION_LABELS[direction];
   }
@@ -333,13 +332,21 @@ export class PublicQuotationComponent {
   /** Paints the adjustment value exactly as stored: percent points or an absolute amount. */
   protected adjustmentValue(adjustment: PublicQuotationAdjustment, currency: string): string {
     return adjustment.kind === 'percent'
-      ? `${adjustment.value} %`
-      : `${adjustment.value} ${currency}`;
+      ? `${formatQuantity(adjustment.value)} %`
+      : formatMoney(adjustment.value, currency);
+  }
+
+  protected party(adults: number, children: number): string {
+    return formatParty(adults, children);
+  }
+
+  protected quantity(value: number): string {
+    return formatQuantity(value);
   }
 
   protected dates(start: string, end: string | null): string {
-    const first = formatDay(start);
-    return end ? `${first} – ${formatDay(end)}` : first;
+    const first = formatCalendarDay(start);
+    return end ? `${first} – ${formatCalendarDay(end)}` : first;
   }
 
   protected async onConfirmAccept(): Promise<void> {
@@ -362,6 +369,9 @@ export class PublicQuotationComponent {
       // QUOTATION_STALE leaves the version expired server-side: refresh, then explain.
       if (appError.code === 'QUOTATION_STALE') {
         await this.load(this.token());
+        // The shared message speaks to the agency team; the traveller gets their own wording.
+        this.error.set({ ...appError, message: TRAVELLER_STALE_MESSAGE });
+        return;
       }
       this.error.set(appError);
     } finally {
@@ -389,13 +399,3 @@ export class PublicQuotationComponent {
 }
 
 /** `dd/mm/yyyy` for the itinerary dates the RPC returns as `yyyy-mm-dd`. */
-function formatDay(value: string | null): string {
-  if (!value) {
-    return '—';
-  }
-  const [year, month, day] = value.slice(0, 10).split('-');
-  if (!year || !month || !day) {
-    return value;
-  }
-  return `${day}/${month}/${year}`;
-}

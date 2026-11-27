@@ -41,6 +41,7 @@ import {
 } from './blog-editor.model';
 import type { BlogBlockType } from '../../../core/blog/models/blog-blocks';
 import { BackLinkComponent } from '../../../shared/components/back-link/back-link.component';
+import { ConfirmService } from '../../../shared/components/confirm-dialog/confirm.service';
 
 interface ErrorGroup {
   locale: BlogLocale | null;
@@ -144,6 +145,7 @@ export class BlogEditorComponent implements UnsavedChangesHost {
   private readonly api = inject(BlogService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
+  private readonly confirm = inject(ConfirmService);
 
   protected readonly locales = BLOG_LOCALES;
   protected readonly localeLabels = BLOG_LOCALE_LABELS;
@@ -206,6 +208,12 @@ export class BlogEditorComponent implements UnsavedChangesHost {
     }
     return [...groups.values()];
   });
+
+  /** Spanish title (or the slug) to name the article in confirmation dialogs. */
+  private articleTitle(): string {
+    const draft = this.draft();
+    return draft.es.title.trim() || draft.slug || 'Sin título';
+  }
 
   /** Content shown in the preview: the pending draft, or the published version on request. */
   protected readonly previewSource = computed(() => {
@@ -447,11 +455,14 @@ export class BlogEditorComponent implements UnsavedChangesHost {
   }
 
   protected async discardChanges(): Promise<void> {
-    if (
-      !window.confirm(
-        '¿Descartar los cambios sin publicar? El sitio seguirá mostrando la versión publicada.',
-      )
-    ) {
+    const confirmed = await this.confirm.ask({
+      title: '¿Descartar los cambios sin publicar?',
+      message: 'El sitio seguirá mostrando la versión publicada.',
+      details: [{ label: 'Artículo', value: this.articleTitle() }],
+      confirmLabel: 'Descartar cambios',
+      tone: 'danger',
+    });
+    if (!confirmed) {
       return;
     }
     await this.transition(
@@ -461,11 +472,14 @@ export class BlogEditorComponent implements UnsavedChangesHost {
   }
 
   protected async retire(): Promise<void> {
-    if (
-      !window.confirm(
-        '¿Retirar el artículo? Dejará de verse en el sitio, pero seguirá en el panel.',
-      )
-    ) {
+    const confirmed = await this.confirm.ask({
+      title: '¿Retirar el artículo?',
+      message: 'Dejará de verse en el sitio, pero seguirá en el panel.',
+      details: [{ label: 'Artículo', value: this.articleTitle() }],
+      confirmLabel: 'Retirar artículo',
+      tone: 'danger',
+    });
+    if (!confirmed) {
       return;
     }
     await this.transition((id, revision) => this.api.retire(id, revision), 'Artículo retirado.');
@@ -484,7 +498,13 @@ export class BlogEditorComponent implements UnsavedChangesHost {
     if (
       !id ||
       revision === undefined ||
-      !window.confirm('¿Eliminar este borrador? No se puede deshacer.')
+      !(await this.confirm.ask({
+        title: '¿Eliminar este borrador?',
+        message: 'No se puede deshacer.',
+        details: [{ label: 'Artículo', value: this.articleTitle() }],
+        confirmLabel: 'Eliminar borrador',
+        tone: 'danger',
+      }))
     ) {
       return;
     }

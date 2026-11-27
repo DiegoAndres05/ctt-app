@@ -14,6 +14,7 @@ import { AlertComponent } from '../../../shared/components/alert/alert.component
 import { SpinnerComponent } from '../../../shared/components/spinner/spinner.component';
 import type { UnsavedChangesHost } from '../../../shared/components/unsaved-changes.guard';
 import { BackLinkComponent } from '../../../shared/components/back-link/back-link.component';
+import { ConfirmService } from '../../../shared/components/confirm-dialog/confirm.service';
 
 const KIND_COPY: Readonly<
   Record<TaxonomyKind, { tab: string; singular: string; create: string; example: string }>
@@ -43,7 +44,7 @@ const EMPTY_DRAFT = { code: '', nameEs: '', nameEn: '' };
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [BackLinkComponent, FormField, AlertComponent, SpinnerComponent],
   template: `
-    <main class="page">
+    <div class="page">
       <header class="page-head">
         <app-back-link to="/cms/settings" label="Volver a ajustes del catálogo" />
         <h1>Tipos y amenidades</h1>
@@ -178,7 +179,7 @@ const EMPTY_DRAFT = { code: '', nameEs: '', nameEn: '' };
       @if (notice(); as message) {
         <app-alert kind="success">{{ message }}</app-alert>
       }
-    </main>
+    </div>
   `,
   styles: `
     .page {
@@ -257,6 +258,7 @@ const EMPTY_DRAFT = { code: '', nameEs: '', nameEn: '' };
 })
 export class PublicTaxonomiesComponent implements UnsavedChangesHost {
   private readonly api = inject(PublicAgencyConfigService);
+  private readonly confirm = inject(ConfirmService);
   private readonly auth = inject(AuthService);
 
   protected readonly kinds: readonly TaxonomyKind[] = ['lodging_type', 'amenity'];
@@ -379,7 +381,13 @@ export class PublicTaxonomiesComponent implements UnsavedChangesHost {
   protected async onDelete(value: PublicTaxonomyValue): Promise<void> {
     this.actionError.set(null);
     this.notice.set(null);
-    if (!confirm(`¿Eliminar «${value.name_es}»? Esta acción no se puede deshacer.`)) {
+    const confirmed = await this.confirm.ask({
+      title: `¿Eliminar «${value.name_es}»?`,
+      message: 'Esta acción no se puede deshacer.',
+      confirmLabel: 'Eliminar',
+      tone: 'danger',
+    });
+    if (!confirmed) {
       return;
     }
     try {

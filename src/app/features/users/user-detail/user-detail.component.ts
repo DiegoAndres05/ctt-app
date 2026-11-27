@@ -1,4 +1,3 @@
-import { DatePipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -16,6 +15,7 @@ import { UserService } from '../services/user.service';
 import { AlertComponent } from '../../../shared/components/alert/alert.component';
 import { SpinnerComponent } from '../../../shared/components/spinner/spinner.component';
 import { BackLinkComponent } from '../../../shared/components/back-link/back-link.component';
+import { AppDatePipe } from '../../../shared/format/dates';
 
 /**
  * Collaborator detail: role and status changes (User Story 3).
@@ -23,9 +23,9 @@ import { BackLinkComponent } from '../../../shared/components/back-link/back-lin
 @Component({
   selector: 'app-user-detail',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [BackLinkComponent, DatePipe, FormField, AlertComponent, SpinnerComponent],
+  imports: [BackLinkComponent, FormField, AlertComponent, SpinnerComponent, AppDatePipe],
   template: `
-    <main class="page">
+    <div class="page">
       <app-back-link to="/settings/users" label="Volver a usuarios" />
 
       @if (loading()) {
@@ -47,11 +47,11 @@ import { BackLinkComponent } from '../../../shared/components/back-link/back-lin
             </div>
             <div>
               <dt>Alta</dt>
-              <dd>{{ user.created_at | date: 'short' }}</dd>
+              <dd>{{ user.created_at | appDate: 'datetime' }}</dd>
             </div>
             <div>
               <dt>Última actividad</dt>
-              <dd>{{ user.last_activity_at ? (user.last_activity_at | date: 'short') : '—' }}</dd>
+              <dd>{{ user.last_activity_at | appDate: 'datetime' }}</dd>
             </div>
             <div>
               <dt>Cambio de contraseña pendiente</dt>
@@ -111,7 +111,7 @@ import { BackLinkComponent } from '../../../shared/components/back-link/back-lin
       } @else {
         <p>El colaborador no existe o no pertenece a tu organización.</p>
       }
-    </main>
+    </div>
   `,
   styles: `
     .page {
@@ -187,7 +187,7 @@ export class UserDetailComponent {
         if (current) {
           this.profile.set({ ...current, role: updated.role, updated_at: updated.updated_at });
         }
-        this.notice.set('El rol se actualizó. El cambio rige de inmediato en el servidor.');
+        this.notice.set('El rol se actualizó y ya está vigente.');
       } catch (failure) {
         this.actionError.set(toAppError(failure));
       }

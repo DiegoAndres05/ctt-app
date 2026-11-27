@@ -1,9 +1,12 @@
-import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { form, FormField } from '@angular/forms/signals';
 import { toAppError, type AppError } from '../../../core/error/error-handler';
 import {
+  AUDIT_EVENT_TYPE_LABELS,
   AUDIT_PAGE_SIZE_DEFAULT,
+  AUDIT_RESOURCE_TYPE_LABELS,
+  AUDIT_RESULT_LABELS,
+  auditLabel,
   type AuditEventType,
   type AuditLogEntry,
 } from '../../../core/audit/models/audit-event.model';
@@ -12,6 +15,8 @@ import type { UserProfile } from '../../../core/auth/models/user.model';
 import { UserService } from '../../users/services/user.service';
 import { AlertComponent } from '../../../shared/components/alert/alert.component';
 import { SpinnerComponent } from '../../../shared/components/spinner/spinner.component';
+import { AppDatePipe } from '../../../shared/format/dates';
+import { StatusBadgeComponent } from '../../../shared/components/status-badge/status-badge.component';
 
 const EVENT_TYPES: readonly AuditEventType[] = [
   'login_success',
@@ -48,50 +53,15 @@ const EVENT_TYPES: readonly AuditEventType[] = [
   'blog_cutover_manifest_changed',
 ];
 
-const EVENT_TYPE_LABELS: Readonly<Partial<Record<AuditEventType, string>>> = {
-  login_success: 'Inicio de sesión',
-  login_failure: 'Intento fallido',
-  logout: 'Cierre de sesión',
-  session_expired: 'Sesión expirada',
-  user_created: 'Usuario creado',
-  user_updated: 'Usuario actualizado',
-  user_activated: 'Usuario activado',
-  user_deactivated: 'Usuario desactivado',
-  role_changed: 'Cambio de rol',
-  password_changed: 'Contraseña cambiada',
-  password_reset_forced: 'Contraseña temporal forzada',
-  organization_created: 'Organización creada',
-  account_locked: 'Cuenta bloqueada',
-  account_unlocked: 'Cuenta desbloqueada',
-  price_overridden: 'Modificación de precio',
-  quotation_issued: 'Cotización emitida',
-  reservation_confirmed: 'Reserva confirmada',
-  reservation_cancelled: 'Cancelación de reserva',
-  reservation_status_changed: 'Cambio de estado de reserva',
-  request_received: 'Solicitud recibida',
-  public_taxonomy_changed: 'Categoría, tipo o amenidad pública',
-  public_profile_updated: 'Perfil público actualizado',
-  public_key_generated: 'Clave pública generada',
-  public_key_revoked: 'Clave pública revocada',
-  public_source_config_changed: 'Fuente del sitio público',
-  traveler_case_lookup: 'Consulta de etapa por el viajero',
-  blog_article_published: 'Artículo publicado',
-  blog_article_changes_published: 'Cambios de artículo publicados',
-  blog_article_retired: 'Artículo retirado',
-  blog_article_deleted: 'Borrador de artículo eliminado',
-  blog_source_changed: 'Fuente del blog',
-  blog_cutover_manifest_changed: 'Manifiesto de migración del blog',
-};
-
 /**
  * Immutable security log viewer (User Story 4). Admin-only via `roleGuard` and RLS.
  */
 @Component({
   selector: 'app-audit-log',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, FormField, AlertComponent, SpinnerComponent],
+  imports: [FormField, AlertComponent, SpinnerComponent, AppDatePipe, StatusBadgeComponent],
   template: `
-    <main class="page">
+    <div class="page">
       <header>
         <h1>Auditoría</h1>
       </header>
@@ -147,11 +117,18 @@ const EVENT_TYPE_LABELS: Readonly<Partial<Record<AuditEventType, string>>> = {
             <tbody>
               @for (event of events(); track event.id) {
                 <tr>
-                  <td>{{ event.created_at | date: 'short' }}</td>
+                  <td>{{ event.created_at | appDate: 'datetime' }}</td>
                   <td>{{ eventLabel(event.event_type) }}</td>
                   <td>{{ event.actor_name ?? 'Sistema' }}</td>
-                  <td>{{ event.result }}</td>
-                  <td>{{ event.resource_type ?? '—' }}</td>
+                  <td>
+                    <!-- Only failures get a badge: a column of green pills would bury them. -->
+                    @if (event.result === 'success') {
+                      {{ resultLabel(event.result) }}
+                    } @else {
+                      <app-status-badge [label]="resultLabel(event.result)" tone="danger" />
+                    }
+                  </td>
+                  <td>{{ resourceLabel(event.resource_type) }}</td>
                 </tr>
               }
             </tbody>
@@ -172,7 +149,7 @@ const EVENT_TYPE_LABELS: Readonly<Partial<Record<AuditEventType, string>>> = {
           </button>
         </nav>
       }
-    </main>
+    </div>
   `,
   styles: `
     .page {
@@ -242,8 +219,16 @@ export class AuditLogComponent {
     void this.bootstrap();
   }
 
+  protected resultLabel(result: AuditLogEntry['result']): string {
+    return auditLabel(AUDIT_RESULT_LABELS, result);
+  }
+
+  protected resourceLabel(resourceType: string | null): string {
+    return auditLabel(AUDIT_RESOURCE_TYPE_LABELS, resourceType);
+  }
+
   protected eventLabel(type: AuditEventType): string {
-    return EVENT_TYPE_LABELS[type] ?? type;
+    return auditLabel(AUDIT_EVENT_TYPE_LABELS, type);
   }
 
   protected pageLabel(): string {

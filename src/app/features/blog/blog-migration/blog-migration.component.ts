@@ -6,6 +6,7 @@ import { BlogService, type BlogError } from '../../../core/blog/services/blog.se
 import { AlertComponent } from '../../../shared/components/alert/alert.component';
 import { SpinnerComponent } from '../../../shared/components/spinner/spinner.component';
 import { BackLinkComponent } from '../../../shared/components/back-link/back-link.component';
+import { ConfirmService } from '../../../shared/components/confirm-dialog/confirm.service';
 
 /** Splits the manifest textarea: one slug per line, trimmed, blanks and repeats dropped. */
 export function parseManifest(text: string): string[] {
@@ -30,7 +31,7 @@ export function parseManifest(text: string): string[] {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [BackLinkComponent, DatePipe, RouterLink, AlertComponent, SpinnerComponent],
   template: `
-    <main class="page stack">
+    <div class="page stack">
       <header class="page-head">
         <app-back-link to="/cms/settings" label="Volver a ajustes del catálogo" />
         <h1>Migración del blog</h1>
@@ -152,11 +153,12 @@ export function parseManifest(text: string): string[] {
       } @else if (error(); as failure) {
         <app-alert kind="error">{{ failure.message }}</app-alert>
       }
-    </main>
+    </div>
   `,
 })
 export class BlogMigrationComponent {
   private readonly api = inject(BlogService);
+  private readonly confirm = inject(ConfirmService);
 
   protected readonly source = signal<BlogSource | null>(null);
   protected readonly loading = signal(true);
@@ -187,12 +189,14 @@ export class BlogMigrationComponent {
     );
   }
 
-  protected complete(): void {
-    if (
-      !window.confirm(
-        '¿Completar el cambio de fuente? Desde ahora el sitio leerá el blog solo desde el panel.',
-      )
-    ) {
+  protected async complete(): Promise<void> {
+    const confirmed = await this.confirm.ask({
+      title: '¿Completar el cambio de fuente?',
+      message: 'Desde ahora el sitio leerá el blog solo desde el panel.',
+      confirmLabel: 'Completar cambio',
+      tone: 'primary',
+    });
+    if (!confirmed) {
       return;
     }
     void this.run(() => this.api.completeCutover(), 'Cambio de fuente completado.');

@@ -1,4 +1,3 @@
-import { DatePipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -29,11 +28,12 @@ import {
   withListFilterChange,
   type ListQuery,
 } from '../../../../shared/components/data-table/list-query';
+import { AppDatePipe } from '../../../../shared/format/dates';
 
 @Component({
   selector: 'app-customer-list',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, RouterLink, DataTableComponent],
+  imports: [RouterLink, DataTableComponent, AppDatePipe],
   template: `
     <app-data-table
       title="Clientes"
@@ -60,28 +60,31 @@ import {
         </label>
       </div>
 
-      <table class="data">
+      <table class="data responsive">
+        <caption class="visually-hidden">
+          Clientes
+        </caption>
         <thead>
           <tr>
-            <th>Nombre</th>
-            <th>Correo</th>
-            <th>Teléfono</th>
-            <th>País</th>
-            <th>Solicitudes</th>
-            <th>Última solicitud</th>
+            <th scope="col">Nombre</th>
+            <th scope="col">Correo</th>
+            <th scope="col">Teléfono</th>
+            <th scope="col">País</th>
+            <th scope="col" class="num">Solicitudes</th>
+            <th scope="col">Última solicitud</th>
           </tr>
         </thead>
         <tbody>
           @for (row of rows(); track row.id) {
             <tr>
-              <td>
+              <td class="cell-ref cell-wide">
                 <a [routerLink]="['/sales/customers', row.id]">{{ display(row) }}</a>
               </td>
-              <td>{{ row.email || '—' }}</td>
-              <td>{{ row.phone_e164 || '—' }}</td>
-              <td>{{ row.country_code || '—' }}</td>
-              <td>{{ row.request_count }}</td>
-              <td>{{ row.last_request_at ? (row.last_request_at | date: 'short') : '—' }}</td>
+              <td class="cell-wide" data-label="Correo">{{ row.email || '—' }}</td>
+              <td data-label="Teléfono">{{ row.phone_e164 || '—' }}</td>
+              <td data-label="País">{{ row.country_code || '—' }}</td>
+              <td class="num" data-label="Solicitudes">{{ row.request_count }}</td>
+              <td data-label="Última solicitud">{{ row.last_request_at | appDate: 'datetime' }}</td>
             </tr>
           }
         </tbody>

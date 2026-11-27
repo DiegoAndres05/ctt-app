@@ -1,4 +1,3 @@
-import { DatePipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -36,6 +35,9 @@ import {
   withListFilterChange,
   type ListQuery,
 } from '../../../../shared/components/data-table/list-query';
+import { AppDatePipe } from '../../../../shared/format/dates';
+import { StatusBadgeComponent } from '../../../../shared/components/status-badge/status-badge.component';
+import { DERIVED_BADGES } from '../../../../shared/components/status-badge/status-badge.model';
 
 const STATUSES: PreReservationStatus[] = [
   'pending_verification',
@@ -53,7 +55,7 @@ const STATUSES: PreReservationStatus[] = [
 @Component({
   selector: 'app-pre-reservation-list',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, RouterLink, DataTableComponent],
+  imports: [RouterLink, DataTableComponent, AppDatePipe, StatusBadgeComponent],
   template: `
     <app-data-table
       title="Pre-reservas"
@@ -99,43 +101,53 @@ const STATUSES: PreReservationStatus[] = [
         </label>
       </div>
 
-      <table class="data">
+      <table class="data responsive">
+        <caption class="visually-hidden">
+          Pre-reservas
+        </caption>
         <thead>
           <tr>
-            <th>Referencia</th>
-            <th>Solicitud</th>
-            <th>Cliente</th>
-            <th>Estado</th>
-            <th>Primer servicio</th>
-            <th>Verificadas</th>
-            <th>Vence</th>
-            <th>Responsable</th>
-            <th>Creada</th>
+            <th scope="col">Referencia</th>
+            <th scope="col">Solicitud</th>
+            <th scope="col">Cliente</th>
+            <th scope="col">Estado</th>
+            <th scope="col">Primer servicio</th>
+            <th scope="col" class="num">Verificadas</th>
+            <th scope="col">Vence</th>
+            <th scope="col">Responsable</th>
+            <th scope="col">Creada</th>
           </tr>
         </thead>
         <tbody>
           @for (row of rows(); track row.id) {
             <tr>
-              <td>
+              <td class="cell-ref ref">
                 <a [routerLink]="['/sales/pre-reservations', row.id]">{{ row.reference }}</a>
               </td>
-              <td>
+              <td class="ref" data-label="Solicitud">
                 <a [routerLink]="['/sales/requests', row.request_id]">
                   {{ row.request_reference }}
                 </a>
               </td>
-              <td>{{ displayName(row) }}</td>
-              <td>
-                {{ statusLabel(row.status) }}
-                @if (row.quote_eligible) {
-                  <span> · Lista para cotizar</span>
-                }
+              <td data-label="Cliente">{{ displayName(row) }}</td>
+              <td class="cell-status">
+                <span class="badges">
+                  <app-status-badge domain="pre-reservation" [status]="row.status" />
+                  @if (row.quote_eligible) {
+                    <app-status-badge
+                      [label]="derived.quoteReady.label"
+                      [tone]="derived.quoteReady.tone"
+                    />
+                  }
+                </span>
               </td>
-              <td>{{ formatDay(row.first_service_date) }}</td>
-              <td>{{ row.available_item_count }}/{{ row.primary_item_count }}</td>
-              <td>{{ row.expires_at ? (row.expires_at | date: 'short') : '—' }}</td>
-              <td>{{ row.responsible_agent_name || '—' }}</td>
-              <td>{{ row.created_at | date: 'short' }}</td>
+              <td data-label="Primer servicio">{{ row.first_service_date | appDate }}</td>
+              <td class="num" data-label="Verificadas">
+                {{ row.available_item_count }}/{{ row.primary_item_count }}
+              </td>
+              <td data-label="Vence">{{ row.expires_at | appDate: 'datetime' }}</td>
+              <td data-label="Responsable">{{ row.responsible_agent_name || '—' }}</td>
+              <td data-label="Creada">{{ row.created_at | appDate: 'datetime' }}</td>
             </tr>
           }
         </tbody>
@@ -154,6 +166,7 @@ export class PreReservationListComponent {
   private readonly params = toSignal(this.route.queryParamMap, { requireSync: true });
   protected readonly query = computed(() => parseListQuery(this.params()));
   protected readonly statuses = STATUSES;
+  protected readonly derived = DERIVED_BADGES;
   protected readonly statusLabel = (status: PreReservationStatus) =>
     PRE_RESERVATION_STATUS_LABELS[status];
   protected readonly searchDraft = signal('');
@@ -200,10 +213,6 @@ export class PreReservationListComponent {
       last_name: row.customer_last_name,
       is_anonymized: row.customer_is_anonymized,
     });
-  }
-
-  protected formatDay(value: string | null): string {
-    return formatDay(value);
   }
 
   protected onSearch(event: Event): void {
@@ -286,15 +295,4 @@ export class PreReservationListComponent {
       this.responsibles.set([]);
     }
   }
-}
-
-function formatDay(value: string | null): string {
-  if (!value) {
-    return '—';
-  }
-  const [year, month, day] = value.slice(0, 10).split('-');
-  if (!year || !month || !day) {
-    return value;
-  }
-  return `${day}/${month}/${year}`;
 }

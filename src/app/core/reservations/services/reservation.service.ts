@@ -95,6 +95,46 @@ export class ReservationService {
     return (data as { version_id: string; reference: string } | null) ?? null;
   }
 
+  /**
+   * Reservation versions confirmed from any of these quotation versions (`reservation_list`,
+   * newest version first). Read-only, for the case timeline.
+   */
+  async listForQuotationVersions(
+    quotationVersionIds: readonly string[],
+  ): Promise<
+    Pick<ReservationListRow, 'version_id' | 'reference' | 'status' | 'quotation_version_id'>[]
+  > {
+    if (quotationVersionIds.length === 0) {
+      return [];
+    }
+    const { data, error } = await this.supabase.client
+      .from('reservation_list')
+      .select('version_id, reference, status, quotation_version_id')
+      .in('quotation_version_id', [...quotationVersionIds])
+      .order('version_number', { ascending: false });
+    if (error) {
+      throw toAppError(error);
+    }
+    return (data ?? []) as Pick<
+      ReservationListRow,
+      'version_id' | 'reference' | 'status' | 'quotation_version_id'
+    >[];
+  }
+
+  /**
+   * Short-lived link to a payment receipt. Storage only signs it when the receipt belongs to
+   * the caller's organization (policy `reservation_receipts_select`).
+   */
+  async receiptUrl(path: string): Promise<string> {
+    const { data, error } = await this.supabase.client.storage
+      .from('reservation-receipts')
+      .createSignedUrl(path, 120);
+    if (error || !data?.signedUrl) {
+      throw toAppError(error ?? { message: 'NOT_FOUND' });
+    }
+    return data.signedUrl;
+  }
+
   async getById(versionId: string): Promise<ReservationDetail | null> {
     const { data, error } = await this.supabase.client
       .from('reservation_versions')

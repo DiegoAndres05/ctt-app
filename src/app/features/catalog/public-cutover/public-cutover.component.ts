@@ -12,6 +12,7 @@ import { PublicAgencyConfigService } from '../../../core/catalog/services/public
 import { AlertComponent } from '../../../shared/components/alert/alert.component';
 import { SpinnerComponent } from '../../../shared/components/spinner/spinner.component';
 import { BackLinkComponent } from '../../../shared/components/back-link/back-link.component';
+import { ConfirmService } from '../../../shared/components/confirm-dialog/confirm.service';
 
 /**
  * Public site source (features 009 and 016). Administrator only (route guard + RPCs).
@@ -25,7 +26,7 @@ import { BackLinkComponent } from '../../../shared/components/back-link/back-lin
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [BackLinkComponent, DatePipe, RouterLink, AlertComponent, SpinnerComponent],
   template: `
-    <main class="page">
+    <div class="page">
       <header class="page-head">
         <app-back-link to="/cms/settings" label="Volver a ajustes del catálogo" />
         <h1>Publicación del sitio</h1>
@@ -169,7 +170,7 @@ import { BackLinkComponent } from '../../../shared/components/back-link/back-lin
       @if (notice(); as message) {
         <app-alert kind="success">{{ message }}</app-alert>
       }
-    </main>
+    </div>
   `,
   styles: `
     .page {
@@ -199,6 +200,7 @@ import { BackLinkComponent } from '../../../shared/components/back-link/back-lin
 export class PublicCutoverComponent {
   private readonly api = inject(PublicListingService);
   private readonly config = inject(PublicAgencyConfigService);
+  private readonly confirm = inject(ConfirmService);
 
   protected readonly status = signal<CutoverStatus | null>(null);
   protected readonly sourceConfig = signal<PublicSourceConfig | null>(null);
@@ -223,7 +225,13 @@ export class PublicCutoverComponent {
     const message = next
       ? 'El sitio dejará de mostrar el catálogo del panel hasta que se publiquen todas las fichas del manifiesto. ¿Continuar?'
       : 'Las fichas publicadas se mostrarán de inmediato, sin esperar el manifiesto. ¿Continuar?';
-    if (!confirm(message)) {
+    const confirmed = await this.confirm.ask({
+      title: next ? '¿Activar el modo migración?' : '¿Publicar directamente?',
+      message,
+      confirmLabel: next ? 'Activar modo migración' : 'Publicar directamente',
+      tone: 'primary',
+    });
+    if (!confirmed) {
       return;
     }
     await this.run(async () => {
@@ -240,11 +248,14 @@ export class PublicCutoverComponent {
   }
 
   protected async onEndTransition(): Promise<void> {
-    if (
-      !confirm(
-        'Tu página dejará de funcionar si todavía usa el identificador de organización. Este cambio no se puede deshacer. ¿Cerrar el acceso?',
-      )
-    ) {
+    const confirmed = await this.confirm.ask({
+      title: '¿Cerrar el acceso por identificador?',
+      message:
+        'Tu página dejará de funcionar si todavía usa el identificador de organización. Este cambio no se puede deshacer.',
+      confirmLabel: 'Cerrar el acceso',
+      tone: 'danger',
+    });
+    if (!confirmed) {
       return;
     }
     await this.run(async () => {

@@ -102,7 +102,7 @@ export function toProfilePayload(
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [BackLinkComponent, DatePipe, FormField, AlertComponent, SpinnerComponent],
   template: `
-    <main class="page">
+    <div class="page">
       <header class="page-head">
         <app-back-link to="/cms/settings" label="Volver a ajustes del catálogo" />
         <h1>Perfil público</h1>
@@ -302,7 +302,7 @@ export function toProfilePayload(
           }
         </form>
       }
-    </main>
+    </div>
   `,
   styles: `
     .page {

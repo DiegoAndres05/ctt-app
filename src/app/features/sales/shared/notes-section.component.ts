@@ -1,10 +1,10 @@
-import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, effect, inject, input, signal } from '@angular/core';
 import { form, FormField, required } from '@angular/forms/signals';
 import { toAppError, type AppError } from '../../../core/error/error-handler';
 import type { RequestNote } from '../../../core/customers/models/request.model';
 import { RequestService } from '../../../core/customers/services/request.service';
 import { AlertComponent } from '../../../shared/components/alert/alert.component';
+import { AppDatePipe } from '../../../shared/format/dates';
 
 type NoteTarget = { requestId: string } | { customerId: string };
 
@@ -14,7 +14,7 @@ type NoteTarget = { requestId: string } | { customerId: string };
 @Component({
   selector: 'app-notes-section',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, FormField, AlertComponent],
+  imports: [FormField, AlertComponent, AppDatePipe],
   template: `
     <section class="section">
       <h2>Notas</h2>
@@ -31,7 +31,7 @@ type NoteTarget = { requestId: string } | { customerId: string };
           @if (noteForm.content().touched() && noteForm.content().invalid()) {
             <p class="field-error">Escribe la nota.</p>
           }
-          <button class="primary" type="submit" [disabled]="saving()">
+          <button type="submit" [disabled]="saving()">
             {{ saving() ? 'Guardando…' : 'Agregar nota' }}
           </button>
         </form>
@@ -44,7 +44,9 @@ type NoteTarget = { requestId: string } | { customerId: string };
           @for (note of notes(); track note.id) {
             <li>
               <strong>{{ note.author?.full_name ?? 'Colaborador' }}</strong>
-              <time [attr.datetime]="note.created_at">{{ note.created_at | date: 'short' }}</time>
+              <time [attr.datetime]="note.created_at">{{
+                note.created_at | appDate: 'datetime'
+              }}</time>
               <p>{{ note.content }}</p>
             </li>
           }

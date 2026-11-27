@@ -5,11 +5,12 @@ import { AnalyticsService } from '../../../core/analytics/services/analytics.ser
 import { AlertComponent } from '../../../shared/components/alert/alert.component';
 import { SpinnerComponent } from '../../../shared/components/spinner/spinner.component';
 import { monthStart, today } from '../funnel/funnel-report.component';
+import { MoneyPipe } from '../../../shared/format/money';
 
 @Component({
   selector: 'app-sales-report',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [AlertComponent, SpinnerComponent],
+  imports: [AlertComponent, SpinnerComponent, MoneyPipe],
   template: `
     <div class="stack">
       <h1>Productos e ingresos</h1>
@@ -35,11 +36,36 @@ import { monthStart, today } from '../funnel/funnel-report.component';
         @if (summaries().length === 0 && rows().length === 0) {
           <p>No hay movimientos en este período.</p>
         }
-        @for (s of summaries(); track s.currency) {
-          <p>
-            {{ s.currency }} · Brutos {{ s.gross }} · Cancelados {{ s.cancelled }} · Netos
-            {{ s.net }} · Recaudado {{ s.paid_total }} · Saldo {{ s.balance }}
-          </p>
+        @if (summaries().length > 0) {
+          <div class="table-wrap">
+            <table class="data">
+              <caption class="visually-hidden">
+                Resumen de ventas por moneda
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Moneda</th>
+                  <th scope="col" class="num">Brutos</th>
+                  <th scope="col" class="num">Cancelados</th>
+                  <th scope="col" class="num">Netos</th>
+                  <th scope="col" class="num">Recaudado</th>
+                  <th scope="col" class="num">Saldo</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (s of summaries(); track s.currency) {
+                  <tr>
+                    <th scope="row">{{ s.currency }}</th>
+                    <td class="num">{{ s.gross | money: s.currency }}</td>
+                    <td class="num">{{ s.cancelled | money: s.currency }}</td>
+                    <td class="num">{{ s.net | money: s.currency }}</td>
+                    <td class="num">{{ s.paid_total | money: s.currency }}</td>
+                    <td class="num">{{ s.balance | money: s.currency }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
         }
         @if (rows().length > 0) {
           <div class="table-wrap">
@@ -47,18 +73,18 @@ import { monthStart, today } from '../funnel/funnel-report.component';
               <thead>
                 <tr>
                   <th>Servicio</th>
-                  <th>Reservas</th>
-                  <th>Viajeros</th>
-                  <th>Ingresos</th>
+                  <th class="num">Reservas</th>
+                  <th class="num">Viajeros</th>
+                  <th class="num">Ingresos</th>
                 </tr>
               </thead>
               <tbody>
                 @for (row of rows(); track $index) {
                   <tr>
                     <td>{{ row.item_label }}</td>
-                    <td>{{ row.reservation_count }}</td>
-                    <td>{{ row.traveler_count }}</td>
-                    <td>{{ row.revenue }} {{ row.currency }}</td>
+                    <td class="num">{{ row.reservation_count }}</td>
+                    <td class="num">{{ row.traveler_count }}</td>
+                    <td class="num">{{ row.revenue | money: row.currency }}</td>
                   </tr>
                 }
               </tbody>

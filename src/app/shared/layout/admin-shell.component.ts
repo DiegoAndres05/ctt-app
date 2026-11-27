@@ -25,6 +25,9 @@ import {
   writeSidebarCollapsed,
 } from './sidebar-nav.component';
 import { VerifiedNoticeComponent } from './verified-notice/verified-notice.component';
+import { ConfirmHostComponent } from '../components/confirm-dialog/confirm-host.component';
+import { ToastHostComponent } from '../components/toast/toast-host.component';
+import { GlobalSearchComponent } from './global-search/global-search.component';
 
 const NARROW_QUERY = '(max-width: 959px)';
 
@@ -35,11 +38,20 @@ const NARROW_QUERY = '(max-width: 959px)';
 @Component({
   selector: 'app-admin-shell',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterOutlet, SidebarNavComponent, AlertComponent, VerifiedNoticeComponent],
+  imports: [
+    RouterOutlet,
+    SidebarNavComponent,
+    AlertComponent,
+    VerifiedNoticeComponent,
+    ConfirmHostComponent,
+    ToastHostComponent,
+    GlobalSearchComponent,
+  ],
   host: {
     '(document:keydown.escape)': 'onEscape()',
   },
   template: `
+    <a class="skip-link" href="#contenido" (click)="skipToContent($event)">Saltar al contenido</a>
     <div
       class="shell"
       [class.collapsed]="collapsed() && !narrow()"
@@ -106,6 +118,8 @@ const NARROW_QUERY = '(max-width: 959px)';
             </button>
           }
 
+          <app-global-search />
+
           @if (auth.user(); as identity) {
             <p class="identity">
               <span>{{ auth.profile()?.full_name || identity.email }}</span>
@@ -123,12 +137,14 @@ const NARROW_QUERY = '(max-width: 959px)';
           </div>
         }
 
-        <div class="content">
+        <main #content id="contenido" class="content" tabindex="-1">
           <app-verified-notice />
           <router-outlet />
-        </div>
+        </main>
       </div>
     </div>
+    <app-confirm-host />
+    <app-toast-host />
   `,
   styles: `
     .shell {
@@ -235,6 +251,11 @@ const NARROW_QUERY = '(max-width: 959px)';
       min-height: 3.25rem;
     }
 
+    .topbar > button {
+      flex: none;
+      white-space: nowrap;
+    }
+
     .menu-toggle svg {
       fill: none;
       stroke: currentColor;
@@ -248,7 +269,8 @@ const NARROW_QUERY = '(max-width: 959px)';
       flex-wrap: wrap;
       gap: 0.35rem 0.8rem;
       margin: 0;
-      flex: 1;
+      /* Keeps room for the name next to the search before either one shrinks. */
+      flex: 1 1 8rem;
       min-width: 0;
       font-size: 0.85rem;
       color: var(--color-text-muted);
@@ -280,18 +302,13 @@ const NARROW_QUERY = '(max-width: 959px)';
       }
     }
 
-    @media (max-width: 640px) {
-      .topbar {
-        padding: 0.45rem 0.75rem;
-        gap: 0.5rem;
+    /* With the search in the bar, below 1280 px only the name fits; role and agency are in the
+       sidebar. */
+    @media (max-width: 1279px) {
+      .identity {
+        flex-wrap: nowrap;
       }
 
-      .topbar button {
-        padding-inline: 0.7rem;
-        font-size: 0.875rem;
-      }
-
-      /* On a phone only the person's name fits; role and agency stay in the sidebar. */
       .identity span + span {
         display: none;
       }
@@ -300,6 +317,24 @@ const NARROW_QUERY = '(max-width: 959px)';
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topbar {
+        flex-wrap: wrap;
+        padding: 0.45rem 0.75rem;
+        gap: 0.5rem;
+      }
+
+      /* The search has its own line here, so the name takes whatever the buttons leave. */
+      .identity {
+        flex-basis: 0;
+      }
+
+      .topbar button {
+        padding-inline: 0.7rem;
+        font-size: 0.875rem;
       }
 
       .denied,
@@ -317,6 +352,7 @@ export class AdminShellComponent {
   private readonly injector = inject(Injector);
   private readonly menuButton = viewChild<ElementRef<HTMLButtonElement>>('menuButton');
   private readonly sidebarSlot = viewChild<ElementRef<HTMLElement>>('sidebarSlot');
+  private readonly content = viewChild<ElementRef<HTMLElement>>('content');
 
   protected readonly roleLabel = roleLabel;
   protected readonly collapsed = signal(readSidebarCollapsed());
@@ -392,6 +428,17 @@ export class AdminShellComponent {
         injector: this.injector,
       });
     }
+  }
+
+  /**
+   * «Saltar al contenido». Handled in code because `<base href="/">` would resolve the bare
+   * `#contenido` fragment against the app root and leave the current screen.
+   */
+  protected skipToContent(event: Event): void {
+    event.preventDefault();
+    const main = this.content()?.nativeElement;
+    main?.focus();
+    main?.scrollIntoView({ block: 'start' });
   }
 
   protected onEscape(): void {

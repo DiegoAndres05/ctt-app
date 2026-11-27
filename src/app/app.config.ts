@@ -1,8 +1,15 @@
-import { ApplicationConfig, ErrorHandler, provideBrowserGlobalErrorListeners } from '@angular/core';
+import {
+  ApplicationConfig,
+  ErrorHandler,
+  LOCALE_ID,
+  provideBrowserGlobalErrorListeners,
+} from '@angular/core';
 import { provideHttpClient, withFetch, withInterceptors } from '@angular/common/http';
-import { provideRouter, withComponentInputBinding } from '@angular/router';
+import { TitleStrategy, provideRouter, withComponentInputBinding } from '@angular/router';
 import { AppErrorHandler } from './core/error/error-handler';
 import { sessionInterceptor } from './core/auth/interceptors/session.interceptor';
+import { AppTitleStrategy } from './core/i18n/app-title.strategy';
+import { APP_LOCALE } from './core/i18n/locale';
 import { routes } from './app.routes';
 
 /**
@@ -14,6 +21,9 @@ import { routes } from './app.routes';
  *
  * `withComponentInputBinding()` is what lets the login screen receive `returnUrl` and `reason`
  * from the query string as inputs.
+ *
+ * `LOCALE_ID` is Colombian Spanish (registered in `core/i18n/locale.ts`) so Angular pipes and
+ * plurals format in Spanish; `AppTitleStrategy` names each browser tab after its route.
  */
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -21,5 +31,7 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes, withComponentInputBinding()),
     provideHttpClient(withFetch(), withInterceptors([sessionInterceptor])),
     { provide: ErrorHandler, useClass: AppErrorHandler },
+    { provide: LOCALE_ID, useValue: APP_LOCALE },
+    { provide: TitleStrategy, useClass: AppTitleStrategy },
   ],
 };

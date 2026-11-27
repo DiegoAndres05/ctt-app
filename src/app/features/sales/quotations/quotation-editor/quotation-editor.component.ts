@@ -1,4 +1,3 @@
-import { DatePipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -32,6 +31,7 @@ import {
   type QuotationBreakdown,
   type QuotationDetail,
   type QuotationLine,
+  type QuotationListRow,
   type QuotationResponseKind,
   type QuotationStatus,
 } from '../../../../core/quotations/models/quotation.model';
@@ -41,6 +41,21 @@ import {
 } from '../../../../core/quotations/services/quotation.service';
 import { ReservationService } from '../../../../core/reservations/services/reservation.service';
 import {
+  publicQuotationUrl,
+  quotationShareMessage,
+} from '../../../../core/quotations/quotation-delivery';
+import { ActionMenuComponent } from '../../../../shared/components/action-menu/action-menu.component';
+import { ConfirmDialogComponent } from '../../../../shared/components/confirm-dialog/confirm-dialog.component';
+import { ConfirmService } from '../../../../shared/components/confirm-dialog/confirm.service';
+import { DrawerComponent } from '../../../../shared/components/drawer/drawer.component';
+import { PageHeaderComponent } from '../../../../shared/components/page-header/page-header.component';
+import { ToastService } from '../../../../shared/components/toast/toast.service';
+import { buildCaseTrail, liveQuotations, type CaseNode } from '../../shared/case-trail';
+import { CaseTrailService, type CaseCustomer } from '../../shared/case-trail.service';
+import { CaseTimelineComponent } from '../../shared/case-timeline.component';
+import { quotationPrimaryAction } from '../../shared/primary-action';
+import { QuotationDeliveryDialogComponent } from './quotation-delivery-dialog.component';
+import {
   LIST_SEARCH_DEBOUNCE_MS,
   debounce,
 } from '../../../../shared/components/data-table/list-query';
@@ -48,6 +63,14 @@ import { AlertComponent } from '../../../../shared/components/alert/alert.compon
 import { SpinnerComponent } from '../../../../shared/components/spinner/spinner.component';
 import type { UnsavedChangesHost } from '../../../../shared/components/unsaved-changes.guard';
 import { BackLinkComponent } from '../../../../shared/components/back-link/back-link.component';
+import { formatCalendarDay, AppDatePipe } from '../../../../shared/format/dates';
+import { MoneyPipe, formatMoney } from '../../../../shared/format/money';
+import { StatusBadgeComponent } from '../../../../shared/components/status-badge/status-badge.component';
+import {
+  CHARGE_TYPE_LABELS,
+  chargeBasisLabel,
+  formatQuantity,
+} from '../../../../shared/format/labels';
 
 /**
  * A breakdown line: the RPC identifies the row as `line_id`, the detail read as `id`.
@@ -79,6 +102,21 @@ const RESPONSE_NOTICES: Record<QuotationResponseKind, string> = {
     'Se registró «Requiere modificaciones». Cree una versión nueva para atender los cambios.',
 };
 
+/** Choices of the «Registrar respuesta» panel, same three answers as before. */
+const RESPONSE_OPTIONS: readonly { kind: QuotationResponseKind; label: string; hint: string }[] = [
+  {
+    kind: 'accepted',
+    label: 'Aceptada',
+    hint: 'La cotización queda aceptada y lista para reservar.',
+  },
+  { kind: 'rejected', label: 'Rechazada', hint: 'La cotización queda rechazada.' },
+  {
+    kind: 'changes_requested',
+    label: 'Requiere modificaciones',
+    hint: 'Después crea una versión nueva para atender los cambios.',
+  },
+];
+
 const EMPTY_ADJUSTMENT = {
   label: '',
   direction: 'discount' as QuotationAdjustmentDirection,
@@ -100,49 +138,138 @@ const EMPTY_ADJUSTMENT = {
 @Component({
   selector: 'app-quotation-editor',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [BackLinkComponent, DatePipe, FormField, RouterLink, AlertComponent, SpinnerComponent],
+  imports: [
+    ActionMenuComponent,
+    BackLinkComponent,
+    CaseTimelineComponent,
+    ConfirmDialogComponent,
+    DrawerComponent,
+    FormField,
+    PageHeaderComponent,
+    QuotationDeliveryDialogComponent,
+    RouterLink,
+    AlertComponent,
+    SpinnerComponent,
+    AppDatePipe,
+    MoneyPipe,
+    StatusBadgeComponent,
+  ],
   template: `
     <div class="stack">
-      <app-back-link to="/sales/quotations" label="Volver a cotizaciones" />
-
       @if (phase() === 'loading') {
+        <app-back-link to="/sales/quotations" label="Volver a cotizaciones" />
         <app-spinner label="Cargando cotización…" />
       } @else if (phase() === 'creating') {
+        <app-back-link to="/sales/quotations" label="Volver a cotizaciones" />
         <app-spinner label="Creando borrador…" />
       } @else if (detail(); as current) {
-        <header class="heading">
-          <h1>{{ current.reference ?? 'Cotización sin emitir' }}</h1>
-          <p>{{ statusLabel(current.status) }} · v{{ current.version_number }}</p>
-          @if (current.status === 'accepted' && reservationChecked()) {
-            @if (linkedReservation(); as booked) {
-              <a
-                class="primary button-link"
-                [routerLink]="['/sales/reservations', booked.version_id]"
-              >
-                Ver reserva {{ booked.reference }}
-              </a>
-            } @else {
-              <a
-                class="primary button-link"
-                [routerLink]="['/sales/reservations/new']"
-                [queryParams]="{ quotationVersionId: current.id }"
-              >
-                Confirmar reserva
-              </a>
+        <app-page-header
+          eyebrow="Cotización"
+          [title]="current.reference ?? 'Cotización sin emitir'"
+          backTo="/sales/quotations"
+          backLabel="Volver a cotizaciones"
+        >
+          <app-status-badge pageBadges domain="quotation" [status]="current.status" />
+          <p pageMeta class="meta-line">
+            <span>Versión {{ current.version_number }}</span>
+            @if (breakdown(); as prices) {
+              <span class="num">{{ prices.total | money: prices.currency }}</span>
             }
+            @if (current.valid_until) {
+              <span>Vigente hasta {{ current.valid_until | appDate: 'datetime' }}</span>
+            }
+            @if (customer(); as person) {
+              <span>
+                Cliente: <a [routerLink]="['/sales/customers', person.id]">{{ person.name }}</a>
+              </span>
+            }
+          </p>
+          <div pageActions class="page-actions">
+            @if (primary(); as action) {
+              @switch (action.id) {
+                @case ('quotation.issue') {
+                  <button
+                    class="primary"
+                    type="submit"
+                    form="issue-form"
+                    [disabled]="saving()"
+                    [attr.aria-busy]="saving() ? 'true' : null"
+                  >
+                    {{ saving() ? 'Emitiendo…' : action.label }}
+                  </button>
+                }
+                @case ('quotation.record-response') {
+                  <button
+                    class="primary"
+                    type="button"
+                    [disabled]="saving()"
+                    (click)="openResponse()"
+                  >
+                    {{ action.label }}
+                  </button>
+                }
+                @case ('quotation.view-reservation') {
+                  <a
+                    class="primary button-link"
+                    [routerLink]="['/sales/reservations', linkedReservation()?.version_id]"
+                  >
+                    {{ action.label }}
+                  </a>
+                }
+                @case ('quotation.confirm-reservation') {
+                  <a
+                    class="primary button-link"
+                    [routerLink]="['/sales/reservations/new']"
+                    [queryParams]="{ quotationVersionId: current.id }"
+                  >
+                    {{ action.label }}
+                  </a>
+                }
+              }
+            }
+          </div>
+          @if (hasMenu()) {
+            <app-action-menu pageActions>
+              @if (isDelivered() && publicLink()) {
+                <button
+                  type="button"
+                  class="menu-item"
+                  [disabled]="saving()"
+                  (click)="onCopyWhatsApp()"
+                >
+                  Copiar para WhatsApp
+                </button>
+              }
+              @if (isDelivered()) {
+                <button type="button" class="menu-item" (click)="onPrint()">Imprimir</button>
+              }
+              @if (canCreateVersion()) {
+                <button
+                  type="button"
+                  class="menu-item"
+                  [disabled]="saving()"
+                  (click)="onCreateVersion()"
+                >
+                  Crear nueva versión…
+                </button>
+              }
+              @if (isAdmin()) {
+                <div class="menu-separator" role="separator"></div>
+                <a class="menu-item" routerLink="/settings/quotation-terms">
+                  Plantilla de condiciones
+                </a>
+              }
+            </app-action-menu>
           }
-        </header>
+          @if (trail().length > 0) {
+            <app-case-timeline pageTimeline [nodes]="trail()" />
+          }
+        </app-page-header>
 
         @if (errorMessage(); as message) {
-          <app-alert kind="error">{{ message }}</app-alert>
-        }
-        @if (notice(); as text) {
-          <app-alert kind="success">
-            {{ text }}
-            @if (publicLink(); as link) {
-              <a [href]="link" target="_blank" rel="noopener noreferrer">{{ link }}</a>
-            }
-          </app-alert>
+          @if (!voidDialogOpen() && !responseOpen()) {
+            <app-alert kind="error">{{ message }}</app-alert>
+          }
         }
         @if (current.status === 'superseded') {
           <app-alert kind="info">
@@ -157,19 +284,19 @@ const EMPTY_ADJUSTMENT = {
             <dl class="totals">
               <div>
                 <dt>Subtotal</dt>
-                <dd>{{ prices.subtotal }} {{ prices.currency }}</dd>
+                <dd class="num">{{ prices.subtotal | money: prices.currency }}</dd>
               </div>
               <div>
                 <dt>Impuestos</dt>
-                <dd>{{ prices.tax_total }} {{ prices.currency }}</dd>
+                <dd class="num">{{ prices.tax_total | money: prices.currency }}</dd>
               </div>
               <div>
                 <dt>Ajustes</dt>
-                <dd>{{ prices.adjustment_total }} {{ prices.currency }}</dd>
+                <dd class="num">{{ prices.adjustment_total | money: prices.currency }}</dd>
               </div>
               <div>
                 <dt>Total</dt>
-                <dd>{{ prices.total }} {{ prices.currency }}</dd>
+                <dd class="num">{{ prices.total | money: prices.currency }}</dd>
               </div>
             </dl>
           }
@@ -204,11 +331,11 @@ const EMPTY_ADJUSTMENT = {
                   <th>Servicio</th>
                   <th>Fechas</th>
                   <th>Tipo de cobro</th>
-                  <th>Base</th>
-                  <th>Precio unitario</th>
-                  <th>Impuesto (%)</th>
-                  <th>Ajuste</th>
-                  <th>Total</th>
+                  <th class="num">Precio unitario</th>
+                  <th class="num">Base</th>
+                  <th class="num">Impuesto (%)</th>
+                  <th class="num">Ajuste</th>
+                  <th class="num">Total</th>
                 </tr>
               </thead>
               <tbody>
@@ -219,10 +346,13 @@ const EMPTY_ADJUSTMENT = {
                       <span class="muted">{{ linePax(line) }}</span>
                     </td>
                     <td>{{ lineDates(line) }}</td>
-                    <td>{{ chargeLabel(line.charge_type) }} · base {{ line.charge_basis }}</td>
-                    <td>{{ line.line_base }}</td>
-                    <td>{{ line.unit_price }}</td>
                     <td>
+                      {{ chargeLabel(line.charge_type) }}
+                      <span class="muted">{{ basisLabel(line) }}</span>
+                    </td>
+                    <td class="num">{{ line.unit_price | money: current.currency }}</td>
+                    <td class="num">{{ line.line_base | money: current.currency }}</td>
+                    <td class="num">
                       @if (isDraft()) {
                         <input
                           type="number"
@@ -238,8 +368,8 @@ const EMPTY_ADJUSTMENT = {
                         {{ line.tax_rate }}
                       }
                     </td>
-                    <td>{{ line.line_adjustment }}</td>
-                    <td>{{ line.line_total }}</td>
+                    <td class="num">{{ line.line_adjustment | money: current.currency }}</td>
+                    <td class="num">{{ line.line_total | money: current.currency }}</td>
                   </tr>
                 }
               </tbody>
@@ -247,7 +377,8 @@ const EMPTY_ADJUSTMENT = {
           </div>
 
           <p class="hint">
-            Los importes los calcula y guarda el servidor; el navegador no suma ni multiplica nada.
+            Los importes los calcula el sistema a partir de las tarifas; esta pantalla solo los
+            muestra.
           </p>
           @if (isDraft()) {
             <div class="actions">
@@ -271,8 +402,8 @@ const EMPTY_ADJUSTMENT = {
                     <th>Alcance</th>
                     <th>Dirección</th>
                     <th>Tipo</th>
-                    <th>Valor</th>
-                    <th></th>
+                    <th class="num">Valor</th>
+                    <th><span class="visually-hidden">Acciones</span></th>
                   </tr>
                 </thead>
                 <tbody>
@@ -282,11 +413,12 @@ const EMPTY_ADJUSTMENT = {
                       <td>{{ scopeLabel(adjustment) }}</td>
                       <td>{{ directionLabel(adjustment.direction) }}</td>
                       <td>{{ kindLabel(adjustment.kind) }}</td>
-                      <td>{{ valueLabel(adjustment) }}</td>
+                      <td class="num">{{ valueLabel(adjustment) }}</td>
                       <td>
                         @if (isDraft()) {
                           <button
                             type="button"
+                            class="link danger"
                             (click)="onDeleteAdjustment(adjustment)"
                             [disabled]="saving()"
                           >
@@ -360,7 +492,7 @@ const EMPTY_ADJUSTMENT = {
               </p>
 
               <div class="form-actions">
-                <button class="primary" type="submit" [disabled]="saving()">Agregar ajuste</button>
+                <button type="submit" [disabled]="saving()">Agregar ajuste</button>
               </div>
             </form>
           }
@@ -393,7 +525,7 @@ const EMPTY_ADJUSTMENT = {
               </div>
 
               <div class="form-actions">
-                <button class="primary" type="submit" [disabled]="saving()">Guardar textos</button>
+                <button type="submit" [disabled]="saving()">Guardar textos</button>
               </div>
             </form>
           } @else {
@@ -414,7 +546,7 @@ const EMPTY_ADJUSTMENT = {
         <section class="section">
           <h2>Condiciones y vigencia</h2>
           @if (isDraft()) {
-            <form (submit)="onIssue($event)" novalidate>
+            <form id="issue-form" (submit)="onIssue($event)" novalidate>
               <label class="req" for="terms">Condiciones de la propuesta</label>
               <textarea id="terms" rows="5" [formField]="termsForm.terms"></textarea>
               @if (termsForm.terms().touched() && termsForm.terms().invalid()) {
@@ -427,18 +559,16 @@ const EMPTY_ADJUSTMENT = {
                 Déjala vacía para la vigencia por defecto (48 horas). Nunca pasa de la retención de
                 la pre-reserva ni de 30 días.
               </p>
-
-              <div class="form-actions">
-                <button class="primary" type="submit" [disabled]="saving()">
-                  {{ saving() ? 'Emitiendo…' : 'Emitir cotización' }}
-                </button>
-              </div>
+              <p class="hint">
+                Al emitir se guardan las condiciones y la vigencia; después se abre la entrega con
+                el enlace para el cliente.
+              </p>
             </form>
           } @else {
             <p>Condiciones: {{ current.terms || '—' }}</p>
-            <p>Vigencia: {{ current.valid_until ? (current.valid_until | date: 'short') : '—' }}</p>
+            <p>Vigencia: {{ current.valid_until | appDate: 'datetime' }}</p>
             @if (publicLink(); as link) {
-              <p>
+              <p class="public-link">
                 Enlace público:
                 <a [href]="link" target="_blank" rel="noopener noreferrer">{{ link }}</a>
               </p>
@@ -450,74 +580,71 @@ const EMPTY_ADJUSTMENT = {
           <section class="section">
             <h2>Entrega al cliente</h2>
             <p class="hint">
-              El texto de WhatsApp lo arma el servidor con la referencia, el itinerario y el total
-              congelado; el enlace público se agrega con el token guardado al emitir.
+              El mensaje de WhatsApp incluye la referencia, el itinerario, el total emitido y el
+              enlace a la propuesta.
             </p>
             @if (publicLink()) {
               <div class="actions">
+                <button type="button" (click)="openDelivery()" [disabled]="saving()">
+                  Enviar al cliente…
+                </button>
                 <button type="button" (click)="onCopyWhatsApp()" [disabled]="saving()">
                   Copiar para WhatsApp
                 </button>
-                <button type="button" (click)="onPrint()">Imprimir</button>
               </div>
             } @else {
               <app-alert kind="warning">
-                El enlace se mostró al emitir. Si se perdió, anule y emita una versión nueva.
+                Por seguridad, el enlace de la propuesta solo se muestra una vez, al emitirla. Si no
+                lo guardaste, anula esta cotización y emite una versión nueva para obtener otro.
               </app-alert>
-              <div class="actions">
-                <button type="button" (click)="onPrint()">Imprimir</button>
-              </div>
             }
           </section>
         }
 
-        @if (canRecordResponse()) {
-          <section class="section">
-            <h2>Registrar respuesta</h2>
-            <p class="hint">
-              Registra la respuesta del cliente sobre la propuesta emitida; queda auditada con
-              origen agente.
-            </p>
-            <div class="actions">
-              <button type="button" (click)="onRecordResponse('accepted')" [disabled]="saving()">
-                Aceptada
-              </button>
-              <button type="button" (click)="onRecordResponse('rejected')" [disabled]="saving()">
-                Rechazada
-              </button>
-              <button
-                type="button"
-                (click)="onRecordResponse('changes_requested')"
-                [disabled]="saving()"
-              >
-                Registrar «Requiere modificaciones»
-              </button>
-            </div>
-          </section>
-        }
-
-        @if (canCreateVersion()) {
-          <section class="section">
-            <h2>Versionado</h2>
-            <p class="hint">
-              La versión actual queda «Superada por nueva versión» y la nueva abre como borrador con
-              las tarifas vigentes. El enlace público sigue siendo el mismo.
-            </p>
-            <div class="actions">
-              <button type="button" (click)="onCreateVersion()" [disabled]="saving()">
-                Crear nueva versión
-              </button>
-            </div>
-          </section>
-        }
-
         @if (isAdmin() && canVoid()) {
-          <section class="section">
-            <h2>Anular cotización</h2>
-            <p class="hint">
-              Anula la propuesta: el enlace público deja de funcionar. Una cotización aceptada no se
-              anula.
-            </p>
+          <section class="section danger-zone" aria-labelledby="quotation-danger-title">
+            <h2 id="quotation-danger-title">Zona de peligro</h2>
+            <div class="danger-row">
+              <div>
+                <p class="danger-title">Anular cotización</p>
+                <p class="hint">
+                  El enlace público deja de funcionar. Una cotización aceptada no se anula.
+                </p>
+              </div>
+              <button type="button" class="danger" (click)="openVoid()" [disabled]="saving()">
+                Anular cotización…
+              </button>
+            </div>
+          </section>
+        }
+
+        <app-confirm-dialog
+          [open]="voidDialogOpen()"
+          [title]="'¿Anular la cotización ' + (current.reference ?? 'sin emitir') + '?'"
+          confirmLabel="Anular cotización"
+          cancelLabel="Volver sin anular"
+          [busy]="saving()"
+          [confirmDisabled]="voidReason().trim().length === 0"
+          (confirmed)="onVoid()"
+          (dismissed)="voidDialogOpen.set(false)"
+        >
+          <dl class="facts">
+            <div>
+              <dt>Estado actual</dt>
+              <dd><app-status-badge domain="quotation" [status]="current.status" /></dd>
+            </div>
+            <div>
+              <dt>Versión</dt>
+              <dd>{{ current.version_number }}</dd>
+            </div>
+          </dl>
+          @if (errorMessage(); as message) {
+            <app-alert kind="error">{{ message }}</app-alert>
+          }
+          <app-alert kind="warning">
+            El enlace público dejará de funcionar para el cliente. No se puede deshacer.
+          </app-alert>
+          <div class="field">
             <label class="req" for="void-reason">Motivo de la anulación</label>
             <input
               id="void-reason"
@@ -527,34 +654,67 @@ const EMPTY_ADJUSTMENT = {
               (input)="onVoidReasonInput($event)"
               [disabled]="saving()"
             />
-            <div class="actions">
-              <button type="button" (click)="onVoid()" [disabled]="saving()">
-                Anular cotización
-              </button>
-            </div>
-          </section>
-        }
+          </div>
+        </app-confirm-dialog>
 
-        @if (isAdmin()) {
-          <section class="section">
-            <h2>Plantilla de condiciones</h2>
-            <p class="hint">
-              Texto con el que empiezan las cotizaciones nuevas de la organización.
-            </p>
-            <form (submit)="onSaveDefaults($event)" novalidate>
-              <label class="req" for="defaults-terms">Condiciones por defecto</label>
-              <textarea id="defaults-terms" rows="5" [formField]="defaultsForm.terms"></textarea>
-              @if (defaultsForm.terms().touched() && defaultsForm.terms().invalid()) {
-                <p class="field-error">Faltan las condiciones de la propuesta.</p>
-              }
+        <app-drawer
+          [open]="responseOpen()"
+          title="Registrar respuesta del cliente"
+          description="Quedará anotado que lo registró el equipo y no el cliente."
+          [busy]="saving()"
+          (closed)="responseOpen.set(false)"
+        >
+          @if (errorMessage(); as message) {
+            <app-alert kind="error">{{ message }}</app-alert>
+          }
+          <fieldset class="plain responses">
+            <legend>¿Qué respondió el cliente?</legend>
+            @for (option of responseOptions; track option.kind) {
+              <label class="response-option">
+                <input
+                  type="radio"
+                  name="response-kind"
+                  [value]="option.kind"
+                  [checked]="responseKind() === option.kind"
+                  (change)="responseKind.set(option.kind)"
+                />
+                <span>
+                  <strong>{{ option.label }}</strong>
+                  <span class="hint">{{ option.hint }}</span>
+                </span>
+              </label>
+            }
+          </fieldset>
+          <button
+            drawerActions
+            type="button"
+            (click)="responseOpen.set(false)"
+            [disabled]="saving()"
+          >
+            Volver
+          </button>
+          <button
+            drawerActions
+            type="button"
+            class="primary"
+            [disabled]="saving() || !responseKind()"
+            (click)="onConfirmResponse()"
+          >
+            Registrar respuesta
+          </button>
+        </app-drawer>
 
-              <div class="form-actions">
-                <button type="submit" [disabled]="saving()">Guardar plantilla</button>
-              </div>
-            </form>
-          </section>
+        @if (delivery(); as share) {
+          <app-quotation-delivery-dialog
+            [open]="true"
+            [reference]="current.reference"
+            [link]="share.link"
+            [message]="share.message"
+            (closed)="delivery.set(null)"
+          />
         }
       } @else if (phase() === 'failed') {
+        <app-back-link to="/sales/quotations" label="Volver a cotizaciones" />
         @if (notFound()) {
           <app-alert kind="error">No encontramos esta cotización.</app-alert>
         } @else if (errorMessage(); as message) {
@@ -562,8 +722,12 @@ const EMPTY_ADJUSTMENT = {
         }
         <p><a class="button-link" routerLink="/sales/quotations">Ir a cotizaciones</a></p>
       } @else {
+        <app-back-link to="/sales/quotations" label="Volver a cotizaciones" />
         <h1>Nueva cotización</h1>
-        <p>Elige una pre-reserva cotizable; el borrador lo calcula el servidor.</p>
+        <p>
+          Elige una pre-reserva lista para cotizar. Los importes del borrador se calculan con las
+          tarifas vigentes.
+        </p>
 
         @if (errorMessage(); as message) {
           <app-alert kind="error">{{ message }}</app-alert>
@@ -582,7 +746,12 @@ const EMPTY_ADJUSTMENT = {
           />
 
           <label class="req" for="candidate">Pre-reserva cotizable</label>
-          <select id="candidate" [value]="picked()" (change)="onCandidateChange($event)">
+          <select
+            id="candidate"
+            [value]="picked()"
+            (change)="onCandidateChange($event)"
+            aria-describedby="candidate-existing"
+          >
             <option value="">Elige…</option>
             @for (row of candidates(); track row.id) {
               <option [value]="row.id">{{ candidateLabel(row) }}</option>
@@ -595,6 +764,22 @@ const EMPTY_ADJUSTMENT = {
               No hay pre-reservas cotizables todavía. Verifica la disponibilidad en Pre-reservas.
             </p>
           }
+
+          <div id="candidate-existing" aria-live="polite">
+            @if (pickedQuotations().length > 0) {
+              <app-alert kind="warning">
+                Esta pre-reserva ya tiene
+                {{ pickedQuotations().length === 1 ? 'una cotización' : 'cotizaciones' }}:
+                @for (row of pickedQuotations(); track row.version_id; let last = $last) {
+                  <a [routerLink]="['/sales/quotations', row.version_id]">{{
+                    quotationLabel(row)
+                  }}</a
+                  >{{ last ? '.' : ', ' }}
+                }
+                Revísalas antes de crear otra.
+              </app-alert>
+            }
+          </div>
 
           <div class="actions">
             <button class="primary" type="button" (click)="onCreateDraft()" [disabled]="!picked()">
@@ -634,38 +819,8 @@ const EMPTY_ADJUSTMENT = {
       gap: 0.85rem;
     }
 
-    .heading {
-      display: flex;
-      align-items: baseline;
-      gap: 1rem;
-    }
-
-    .heading h1,
-    .heading p {
-      margin: 0;
-    }
-
     .table-wrap {
       overflow-x: auto;
-    }
-
-    .totals {
-      display: grid;
-      gap: 0.25rem;
-      margin: 0;
-    }
-
-    .totals div {
-      display: flex;
-      gap: 0.5rem;
-    }
-
-    .totals dt {
-      min-width: 7rem;
-    }
-
-    .totals dd {
-      margin: 0;
     }
 
     .muted {
@@ -697,6 +852,36 @@ const EMPTY_ADJUSTMENT = {
     h3 {
       margin: 0;
     }
+
+    .public-link a {
+      overflow-wrap: anywhere;
+    }
+
+    .responses {
+      display: grid;
+      gap: 0.6rem;
+    }
+
+    .response-option {
+      display: flex;
+      gap: 0.6rem;
+      align-items: flex-start;
+      padding: 0.7rem 0.8rem;
+      border: 1px solid var(--color-border-strong);
+      border-radius: var(--radius-md);
+      font-weight: 400;
+      cursor: pointer;
+    }
+
+    .response-option:has(input:checked) {
+      border-color: var(--color-primary);
+      background: var(--color-primary-tint);
+    }
+
+    .response-option > span {
+      display: grid;
+      gap: 0.15rem;
+    }
   `,
 })
 export class QuotationEditorComponent implements UnsavedChangesHost {
@@ -706,6 +891,9 @@ export class QuotationEditorComponent implements UnsavedChangesHost {
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly toast = inject(ToastService);
+  private readonly confirm = inject(ConfirmService);
+  private readonly cases = inject(CaseTrailService);
 
   /** Bound from `quotations/:versionId`; undefined on `quotations/new`. */
   readonly versionId = input<string | undefined>(undefined);
@@ -722,9 +910,18 @@ export class QuotationEditorComponent implements UnsavedChangesHost {
   protected readonly breakdown = signal<QuotationBreakdown | null>(null);
   protected readonly error = signal<AppError | null>(null);
   protected readonly notFound = signal(false);
-  protected readonly notice = signal<string | null>(null);
   protected readonly saving = signal(false);
   protected readonly publicLink = signal<string | null>(null);
+  protected readonly voidDialogOpen = signal(false);
+  protected readonly responseOpen = signal(false);
+  protected readonly responseKind = signal<QuotationResponseKind | null>(null);
+  protected readonly responseOptions = RESPONSE_OPTIONS;
+  /** Delivery dialog after issuing (B-20): link and WhatsApp text, shown once. */
+  protected readonly delivery = signal<{ link: string; message: string } | null>(null);
+  protected readonly trail = signal<CaseNode[]>([]);
+  protected readonly customer = signal<CaseCustomer | null>(null);
+  /** Live quotations of the picked pre-reservation (B-23), to avoid quoting twice. */
+  protected readonly pickedQuotations = signal<QuotationListRow[]>([]);
 
   protected readonly candidates = signal<PreReservationListRow[]>([]);
   protected readonly candidatesLoading = signal(false);
@@ -744,11 +941,6 @@ export class QuotationEditorComponent implements UnsavedChangesHost {
 
   protected readonly termsDraft = signal({ terms: '', validUntil: '' });
   protected readonly termsForm = form(this.termsDraft, (fields) => {
-    required(fields.terms, { message: 'Faltan las condiciones de la propuesta.' });
-  });
-
-  protected readonly defaultsDraft = signal({ terms: '' });
-  protected readonly defaultsForm = form(this.defaultsDraft, (fields) => {
     required(fields.terms, { message: 'Faltan las condiciones de la propuesta.' });
   });
 
@@ -810,6 +1002,23 @@ export class QuotationEditorComponent implements UnsavedChangesHost {
     return [...pending];
   });
 
+  /** Header primary (audit §8.7): issue, record the answer, confirm or open the reservation. */
+  protected readonly primary = computed(() => {
+    const current = this.detail();
+    return current
+      ? quotationPrimaryAction({
+          status: current.status,
+          reservationChecked: this.reservationChecked(),
+          linkedReservation: this.linkedReservation(),
+        })
+      : null;
+  });
+
+  /** «Más acciones» is drawn only when it has at least one item. */
+  protected readonly hasMenu = computed(
+    () => this.isDelivered() || this.canCreateVersion() || this.isAdmin(),
+  );
+
   /** The cap errors share one sentence (contracts §7); everything else keeps its message. */
   protected readonly errorMessage = computed<string | null>(() => {
     const failure = this.error();
@@ -822,7 +1031,6 @@ export class QuotationEditorComponent implements UnsavedChangesHost {
     return failure.message;
   });
 
-  protected readonly statusLabel = (status: QuotationStatus) => QUOTATION_STATUS_LABELS[status];
   protected readonly directionLabel = (direction: QuotationAdjustmentDirection) =>
     QUOTATION_ADJUSTMENT_DIRECTION_LABELS[direction];
   protected readonly kindLabel = (kind: QuotationAdjustmentKind) =>
@@ -831,7 +1039,8 @@ export class QuotationEditorComponent implements UnsavedChangesHost {
   private textsBaseline = '';
   private termsBaseline = '';
   private draftStartedFor: string | null = null;
-  private defaultsLoadedFor: string | null = null;
+  private caseRequest = 0;
+  private pickRequest = 0;
 
   private readonly commitCandidateSearch = debounce((value: string) => {
     void this.loadCandidates(value.trim());
@@ -882,19 +1091,12 @@ export class QuotationEditorComponent implements UnsavedChangesHost {
   }
 
   protected lineDates(line: BreakdownLine): string {
-    const start = formatDay(line.start_date);
-    return line.end_date ? `${start} – ${formatDay(line.end_date)}` : start;
+    const start = formatCalendarDay(line.start_date);
+    return line.end_date ? `${start} – ${formatCalendarDay(line.end_date)}` : start;
   }
 
   protected chargeLabel(chargeType: ChargeType): string {
-    switch (chargeType) {
-      case 'per_person':
-        return 'Por persona';
-      case 'per_night':
-        return 'Por noche';
-      case 'per_group':
-        return 'Por grupo';
-    }
+    return CHARGE_TYPE_LABELS[chargeType];
   }
 
   protected scopeLabel(adjustment: QuotationAdjustment): string {
@@ -909,10 +1111,13 @@ export class QuotationEditorComponent implements UnsavedChangesHost {
 
   protected valueLabel(adjustment: QuotationAdjustment): string {
     if (adjustment.kind === 'percent') {
-      return `${adjustment.value} %`;
+      return `${formatQuantity(adjustment.value)} %`;
     }
-    const currency = this.detail()?.currency;
-    return currency ? `${adjustment.value} ${currency}` : `${adjustment.value}`;
+    return formatMoney(adjustment.value, this.detail()?.currency);
+  }
+
+  protected basisLabel(line: BreakdownLine): string {
+    return chargeBasisLabel(line.charge_type, line.charge_basis);
   }
 
   protected candidateLabel(row: PreReservationListRow): string {
@@ -931,7 +1136,43 @@ export class QuotationEditorComponent implements UnsavedChangesHost {
   }
 
   protected onCandidateChange(event: Event): void {
-    this.picked.set((event.target as HTMLSelectElement).value);
+    const id = (event.target as HTMLSelectElement).value;
+    this.picked.set(id);
+    void this.loadPickedQuotations(id);
+  }
+
+  protected quotationLabel(row: QuotationListRow): string {
+    const reference = row.reference ? `${row.reference} v${row.version_number}` : 'Borrador';
+    return `${reference} (${QUOTATION_STATUS_LABELS[row.status]})`;
+  }
+
+  protected openResponse(): void {
+    this.error.set(null);
+    this.responseKind.set(null);
+    this.responseOpen.set(true);
+  }
+
+  protected async onConfirmResponse(): Promise<void> {
+    const kind = this.responseKind();
+    if (kind) {
+      await this.onRecordResponse(kind);
+    }
+  }
+
+  protected openVoid(): void {
+    this.error.set(null);
+    this.voidReason.set('');
+    this.voidDialogOpen.set(true);
+  }
+
+  /** Re-opens the delivery dialog while the link is still known in this session. */
+  protected async openDelivery(): Promise<void> {
+    const link = this.publicLink();
+    const versionId = this.detail()?.id;
+    if (!link || !versionId) {
+      return;
+    }
+    this.delivery.set({ link, message: await this.shareMessage(versionId, link) });
   }
 
   protected onCreateDraft(): void {
@@ -978,7 +1219,6 @@ export class QuotationEditorComponent implements UnsavedChangesHost {
     }
     this.saving.set(true);
     this.error.set(null);
-    this.notice.set(null);
     try {
       // The screen paints exactly what the RPC returned; the reload only refreshes the
       // rows that do not travel in the breakdown (texts, adjustments, reference).
@@ -994,7 +1234,6 @@ export class QuotationEditorComponent implements UnsavedChangesHost {
   protected async onSaveAdjustment(event: Event): Promise<void> {
     event.preventDefault();
     this.error.set(null);
-    this.notice.set(null);
     await submit(this.adjustmentForm, async (fields) => {
       const versionId = this.detail()?.id;
       if (!versionId) {
@@ -1009,7 +1248,7 @@ export class QuotationEditorComponent implements UnsavedChangesHost {
           value: fields.value().value(),
         });
         this.adjustmentDraft.set({ ...EMPTY_ADJUSTMENT });
-        this.notice.set('Ajuste guardado.');
+        this.toast.success('Ajuste guardado.');
         await this.reload();
       } catch (failure) {
         this.error.set(toAppError(failure));
@@ -1019,10 +1258,22 @@ export class QuotationEditorComponent implements UnsavedChangesHost {
   }
 
   protected async onDeleteAdjustment(adjustment: QuotationAdjustment): Promise<void> {
-    if (!window.confirm('¿Eliminar este ajuste de la propuesta?')) {
+    const confirmed = await this.confirm.ask({
+      title: '¿Eliminar este ajuste?',
+      message: 'El ajuste deja de aplicarse y el sistema recalcula el total de la propuesta.',
+      details: [
+        { label: 'Ajuste', value: adjustment.label },
+        { label: 'Valor', value: this.valueLabel(adjustment) },
+      ],
+      confirmLabel: 'Eliminar ajuste',
+      tone: 'danger',
+    });
+    if (!confirmed) {
       return;
     }
-    await this.mutate(() => this.quotes.deleteAdjustment(adjustment.id));
+    if (await this.mutate(() => this.quotes.deleteAdjustment(adjustment.id))) {
+      this.toast.success('Ajuste eliminado.');
+    }
   }
 
   protected async onSaveTexts(event: Event): Promise<void> {
@@ -1041,14 +1292,13 @@ export class QuotationEditorComponent implements UnsavedChangesHost {
     );
     if (saved) {
       this.textsBaseline = this.textsSnapshot();
-      this.notice.set('Los textos de la propuesta se guardaron.');
+      this.toast.success('Los textos de la propuesta se guardaron.');
     }
   }
 
   protected async onIssue(event: Event): Promise<void> {
     event.preventDefault();
     this.error.set(null);
-    this.notice.set(null);
     await submit(this.termsForm, async (fields) => {
       const versionId = this.detail()?.id;
       if (!versionId) {
@@ -1064,10 +1314,9 @@ export class QuotationEditorComponent implements UnsavedChangesHost {
         );
         this.termsBaseline = this.termsSnapshot();
         const issued = await this.quotes.issue(versionId);
-        this.notice.set(
-          `Cotización ${issued.reference} emitida. El enlace público se muestra una sola vez.`,
-        );
+        this.toast.success(`Cotización ${issued.reference} emitida.`);
         await this.reload();
+        await this.openDelivery();
       } catch (failure) {
         this.error.set(toAppError(failure));
       } finally {
@@ -1075,21 +1324,10 @@ export class QuotationEditorComponent implements UnsavedChangesHost {
       }
       return undefined;
     });
-  }
-
-  protected async onSaveDefaults(event: Event): Promise<void> {
-    event.preventDefault();
-    this.error.set(null);
-    this.notice.set(null);
-    await submit(this.defaultsForm, async (fields) => {
-      try {
-        await this.quotes.saveDefaults(fields.terms().value());
-        this.notice.set('La plantilla de condiciones se guardó.');
-      } catch (failure) {
-        this.error.set(toAppError(failure));
-      }
-      return undefined;
-    });
+    // The header button submits this form from far above it: bring the missing field into view.
+    if (this.termsForm.terms().invalid()) {
+      document.getElementById('terms')?.focus();
+    }
   }
 
   protected onVoidReasonInput(event: Event): void {
@@ -1109,11 +1347,12 @@ export class QuotationEditorComponent implements UnsavedChangesHost {
     }
     this.saving.set(true);
     this.error.set(null);
-    this.notice.set(null);
     try {
       const body = await this.quotes.whatsappText(versionId);
-      await navigator.clipboard.writeText(`${body}\nDetalle: ${window.location.origin}/q/${token}`);
-      this.notice.set('Texto de WhatsApp copiado al portapapeles.');
+      await navigator.clipboard.writeText(
+        quotationShareMessage(body, publicQuotationUrl(window.location.origin, token)),
+      );
+      this.toast.success('Texto de WhatsApp copiado al portapapeles.');
     } catch (failure) {
       this.error.set(toAppError(failure));
     } finally {
@@ -1134,10 +1373,10 @@ export class QuotationEditorComponent implements UnsavedChangesHost {
     }
     this.saving.set(true);
     this.error.set(null);
-    this.notice.set(null);
     try {
       await this.quotes.recordResponse(versionId, kind);
-      this.notice.set(RESPONSE_NOTICES[kind]);
+      this.responseOpen.set(false);
+      this.toast.success(RESPONSE_NOTICES[kind]);
       await this.reload();
     } catch (failure) {
       this.error.set(toAppError(failure));
@@ -1151,13 +1390,27 @@ export class QuotationEditorComponent implements UnsavedChangesHost {
    * new draft so the agent keeps working on the fresh tariffs.
    */
   protected async onCreateVersion(): Promise<void> {
-    const versionId = this.detail()?.id;
+    const current = this.detail();
+    const versionId = current?.id;
     if (!versionId || this.saving()) {
+      return;
+    }
+    const confirmed = await this.confirm.ask({
+      title: '¿Crear una versión nueva?',
+      message:
+        'La versión actual queda «Superada por nueva versión» y la nueva abre como borrador con las tarifas vigentes. El enlace público sigue siendo el mismo.',
+      details: [
+        { label: 'Cotización', value: current.reference ?? 'Sin emitir' },
+        { label: 'Versión actual', value: String(current.version_number) },
+      ],
+      confirmLabel: 'Crear versión',
+      tone: 'primary',
+    });
+    if (!confirmed) {
       return;
     }
     this.saving.set(true);
     this.error.set(null);
-    this.notice.set(null);
     try {
       const draft = await this.quotes.createVersion(versionId);
       await this.router.navigate(['/sales/quotations', draft.version_id]);
@@ -1179,16 +1432,13 @@ export class QuotationEditorComponent implements UnsavedChangesHost {
       this.error.set(toAppError({ message: 'VOID_REASON_REQUIRED' }));
       return;
     }
-    if (!window.confirm('¿Anular esta cotización? El enlace público dejará de funcionar.')) {
-      return;
-    }
     this.saving.set(true);
     this.error.set(null);
-    this.notice.set(null);
     try {
       await this.quotes.voidQuotation(versionId, reason);
       this.voidReason.set('');
-      this.notice.set('Cotización anulada. El enlace público dejó de funcionar.');
+      this.voidDialogOpen.set(false);
+      this.toast.success('Cotización anulada. El enlace público dejó de funcionar.');
       await this.reload();
     } catch (failure) {
       this.error.set(toAppError(failure));
@@ -1239,7 +1489,6 @@ export class QuotationEditorComponent implements UnsavedChangesHost {
     this.draftStartedFor = preReservationId;
     this.phase.set('creating');
     this.error.set(null);
-    this.notice.set(null);
     try {
       const draft = await this.quotes.createDraft(preReservationId);
       await this.router.navigate(['/sales/quotations', draft.version_id], { replaceUrl: true });
@@ -1256,7 +1505,6 @@ export class QuotationEditorComponent implements UnsavedChangesHost {
     this.breakdown.set(null);
     this.notFound.set(false);
     this.error.set(null);
-    this.notice.set(null);
     this.publicLink.set(null);
     try {
       const detail = await this.quotes.getById(versionId);
@@ -1281,7 +1529,6 @@ export class QuotationEditorComponent implements UnsavedChangesHost {
       this.textsBaseline = this.textsSnapshot();
       this.termsBaseline = this.termsSnapshot();
       this.phase.set('editor');
-      void this.loadDefaults(detail.id);
     } catch (failure) {
       this.error.set(toAppError(failure));
       this.phase.set('failed');
@@ -1311,8 +1558,44 @@ export class QuotationEditorComponent implements UnsavedChangesHost {
     this.detail.set(detail);
     this.breakdown.set(breakdown ?? breakdownOf(detail));
     const token = DELIVERED_STATUSES.includes(detail.status) ? readQuotationToken(detail.id) : null;
-    this.publicLink.set(token ? `${window.location.origin}/q/${token}` : null);
-    void this.checkLinkedReservation(detail);
+    this.publicLink.set(token ? publicQuotationUrl(window.location.origin, token) : null);
+    void this.checkLinkedReservation(detail).then(() => this.loadCase(detail));
+  }
+
+  /** Secondary read: timeline and customer link; failures only leave stages empty. */
+  private async loadCase(detail: QuotationDetail): Promise<void> {
+    const request = ++this.caseRequest;
+    const loaded = await this.cases.fromQuotation(detail.id, this.linkedReservation());
+    if (request !== this.caseRequest || this.detail()?.id !== detail.id) {
+      return;
+    }
+    this.trail.set(buildCaseTrail(loaded.parts, 'quotation'));
+    this.customer.set(loaded.customer);
+  }
+
+  /** Server WhatsApp body + link; with no body (read failed) the link alone still works. */
+  private async shareMessage(versionId: string, link: string): Promise<string> {
+    try {
+      return quotationShareMessage(await this.quotes.whatsappText(versionId), link);
+    } catch {
+      return quotationShareMessage('', link);
+    }
+  }
+
+  private async loadPickedQuotations(preReservationId: string): Promise<void> {
+    const request = ++this.pickRequest;
+    this.pickedQuotations.set([]);
+    if (!preReservationId) {
+      return;
+    }
+    try {
+      const rows = await this.quotes.listForPreReservation(preReservationId);
+      if (request === this.pickRequest) {
+        this.pickedQuotations.set(liveQuotations(rows));
+      }
+    } catch {
+      // Only a hint: the draft RPC keeps deciding.
+    }
   }
 
   /**
@@ -1346,7 +1629,6 @@ export class QuotationEditorComponent implements UnsavedChangesHost {
     }
     this.saving.set(true);
     this.error.set(null);
-    this.notice.set(null);
     try {
       await action(versionId);
       await this.reload();
@@ -1356,20 +1638,6 @@ export class QuotationEditorComponent implements UnsavedChangesHost {
       return false;
     } finally {
       this.saving.set(false);
-    }
-  }
-
-  /** Admin-only terms template (T018); a failed read never blocks the editor. */
-  private async loadDefaults(versionId: string): Promise<void> {
-    if (!this.isAdmin() || this.defaultsLoadedFor === versionId) {
-      return;
-    }
-    try {
-      const terms = await this.quotes.getDefaults();
-      this.defaultsDraft.set({ terms: terms ?? '' });
-      this.defaultsLoadedFor = versionId;
-    } catch {
-      this.defaultsDraft.set({ terms: '' });
     }
   }
 }
@@ -1405,15 +1673,4 @@ function toLocalInput(iso: string | null): string {
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(
     date.getHours(),
   )}:${pad(date.getMinutes())}`;
-}
-
-function formatDay(value: string | null): string {
-  if (!value) {
-    return '—';
-  }
-  const [year, month, day] = value.slice(0, 10).split('-');
-  if (!year || !month || !day) {
-    return value;
-  }
-  return `${day}/${month}/${year}`;
 }

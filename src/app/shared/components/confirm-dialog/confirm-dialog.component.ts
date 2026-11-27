@@ -92,6 +92,10 @@ let nextId = 0;
       gap: 0.6rem;
     }
 
+    .body ::ng-deep p {
+      margin: 0;
+    }
+
     .dialog-actions {
       display: flex;
       flex-wrap: wrap;

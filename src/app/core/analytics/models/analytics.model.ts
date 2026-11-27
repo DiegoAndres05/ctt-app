@@ -65,6 +65,18 @@ export const FUNNEL_STAGE_LABELS: Record<FunnelStageId, string> = {
   reservations_confirmed: 'Reservas confirmadas',
 };
 
+export const STALE_KIND_LABELS: Record<StaleItem['kind'], string> = {
+  request: 'Solicitud',
+  pre_reservation: 'Pre-reserva',
+};
+
+/** Detail route of a stale item, so «Atención requerida» links straight to the record. */
+export function staleItemRoute(item: StaleItem): string[] {
+  return item.kind === 'request'
+    ? ['/sales/requests', item.id]
+    : ['/sales/pre-reservations', item.id];
+}
+
 /** Disabled by contract: rates and money come from the RPC. */
 export const canClientComputeMetrics = false;
 

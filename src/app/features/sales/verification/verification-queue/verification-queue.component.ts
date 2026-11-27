@@ -2,6 +2,9 @@ import {
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
+  ElementRef,
+  Injector,
+  afterNextRender,
   computed,
   effect,
   inject,
@@ -14,10 +17,7 @@ import { AuthService } from '../../../../core/auth/services/auth.service';
 import { customerDisplayName } from '../../../../core/customers/models/customer.model';
 import type { AssigneeOption } from '../../../../core/customers/services/request.service';
 import { toAppError } from '../../../../core/error/error-handler';
-import {
-  AVAILABILITY_STATUS_LABELS,
-  type VerificationQueueRow,
-} from '../../../../core/pre-reservations/models/verification.model';
+import type { VerificationQueueRow } from '../../../../core/pre-reservations/models/verification.model';
 import { providerContactLinks } from '../../../../core/pre-reservations/provider-contact-links';
 import {
   AvailabilityVerificationService,
@@ -38,6 +38,18 @@ import {
   type ListQuery,
 } from '../../../../shared/components/data-table/list-query';
 import { VerificationOutcomeFormComponent } from '../verification-outcome-form/verification-outcome-form.component';
+import { formatCalendarDay } from '../../../../shared/format/dates';
+import { StatusBadgeComponent } from '../../../../shared/components/status-badge/status-badge.component';
+import { DERIVED_BADGES } from '../../../../shared/components/status-badge/status-badge.model';
+import { ToastService } from '../../../../shared/components/toast/toast.service';
+import { formatParty } from '../../../../shared/format/labels';
+import {
+  QUEUE_GROUPING_OPTIONS,
+  groupQueueEntries,
+  nextPendingItem,
+  parseQueueGrouping,
+  type QueueEntry,
+} from './queue-grouping';
 
 /** Estado filter of the queue (contracts §6.4); `''` is the «Requieren acción» default. */
 const STATUS_OPTIONS: readonly { value: VerificationQueueStatus; label: string }[] = [
@@ -49,14 +61,16 @@ const STATUS_OPTIONS: readonly { value: VerificationQueueStatus; label: string }
   { value: 'all', label: 'Todas' },
 ];
 
-/** One rendered body entry: a data row, or a provider header when grouping is on. */
-type QueueEntry =
-  { kind: 'group'; key: string; label: string } | { kind: 'row'; row: VerificationQueueRow };
-
 @Component({
   selector: 'app-verification-queue',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, DataTableComponent, AlertComponent, VerificationOutcomeFormComponent],
+  imports: [
+    RouterLink,
+    DataTableComponent,
+    AlertComponent,
+    VerificationOutcomeFormComponent,
+    StatusBadgeComponent,
+  ],
   template: `
     <app-data-table
       title="Verificación de disponibilidad"
@@ -85,7 +99,9 @@ type QueueEntry =
           Estado
           <select id="queue-status" [value]="query().status" (change)="onStatus($event)">
             @for (option of statusOptions; track option.value) {
-              <option [value]="option.value">{{ option.label }}</option>
+              <option [value]="option.value" [selected]="option.value === query().status">
+                {{ option.label }}
+              </option>
             }
           </select>
         </label>
@@ -95,7 +111,9 @@ type QueueEntry =
             <option value="">Todos</option>
             <option value="none">Sin proveedor</option>
             @for (provider of providers(); track provider.id) {
-              <option [value]="provider.id">{{ provider.name }}</option>
+              <option [value]="provider.id" [selected]="provider.id === query().providerId">
+                {{ provider.name }}
+              </option>
             }
           </select>
         </label>
@@ -106,17 +124,21 @@ type QueueEntry =
             <option value="me">Mías</option>
             <option value="none">Sin asignar</option>
             @for (operator of operators(); track operator.id) {
-              <option [value]="operator.id">{{ operator.full_name }}</option>
+              <option [value]="operator.id" [selected]="operator.id === query().assignee">
+                {{ operator.full_name }}
+              </option>
             }
           </select>
         </label>
-        <label class="check">
-          <input
-            type="checkbox"
-            [checked]="query().group === 'provider'"
-            (change)="onGroup($event)"
-          />
-          Agrupar por proveedor
+        <label for="queue-group">
+          Agrupar por
+          <select id="queue-group" [value]="grouping()" (change)="onGroup($event)">
+            @for (option of groupingOptions; track option.value) {
+              <option [value]="option.value" [selected]="option.value === grouping()">
+                {{ option.label }}
+              </option>
+            }
+          </select>
         </label>
       </div>
 
@@ -124,116 +146,164 @@ type QueueEntry =
         <app-alert kind="error">{{ failure }}</app-alert>
       }
 
-      <div class="table-wrap">
-        <table class="data">
-          <thead>
-            <tr>
-              <th>Fecha servicio</th>
-              <th>Servicio</th>
-              <th>Pasajeros</th>
-              <th>Proveedor</th>
-              <th>Pre-reserva</th>
-              <th>Cliente</th>
-              <th>Estado</th>
-              <th>Acciones</th>
-            </tr>
-          </thead>
-          <tbody>
-            @for (entry of entries(); track entryKey(entry)) {
-              @if (entry.kind === 'group') {
-                <tr class="group-row">
-                  <td colspan="8">{{ entry.label }}</td>
-                </tr>
-              } @else {
-                <tr>
-                  <td>{{ formatDay(entry.row.start_date) }}</td>
-                  <td>
-                    @if (entry.row.is_alternative) {
-                      <span class="tag">Alternativa</span>
-                    }
-                    {{ entry.row.item_label }}
-                  </td>
-                  <td>{{ pax(entry.row) }}</td>
-                  <td>
-                    @if (entry.row.provider_name; as providerName) {
-                      {{ providerName }}
-                      @if (contactLinks(entry.row); as links) {
-                        @if (links.tel) {
-                          <a [href]="links.tel">Llamar</a>
-                        }
-                        @if (links.whatsapp) {
-                          <a [href]="links.whatsapp" target="_blank" rel="noopener noreferrer">
-                            WhatsApp
-                          </a>
-                        }
-                        @if (links.mailto) {
-                          <a [href]="links.mailto">Correo</a>
-                        }
-                      }
-                    } @else {
-                      Sin proveedor
-                    }
-                  </td>
-                  <td>
-                    <a [routerLink]="['/sales/pre-reservations', entry.row.pre_reservation_id]">
-                      {{ entry.row.reference }}
-                    </a>
-                  </td>
-                  <td>{{ customerName(entry.row) }}</td>
-                  <td>
-                    {{ statusLabel(entry.row.verification_status) }}
+      <table class="data responsive">
+        <caption class="visually-hidden">
+          Líneas por verificar
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Pre-reserva</th>
+            <th scope="col">Estado</th>
+            <th scope="col">Servicio</th>
+            <th scope="col">Fecha servicio</th>
+            <th scope="col">Pasajeros</th>
+            <th scope="col">Proveedor</th>
+            <th scope="col">Cliente</th>
+            <th scope="col">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (entry of entries(); track entryKey(entry)) {
+            @if (entry.kind === 'group') {
+              <tr class="group-row">
+                <td colspan="8">
+                  <span class="group-label">{{ entry.label }}</span>
+                  <span class="group-detail">{{ entry.detail }}</span>
+                </td>
+              </tr>
+            } @else {
+              <tr [class.is-open]="outcomeItem()?.item_id === entry.row.item_id">
+                <td class="cell-ref ref">
+                  <a [routerLink]="['/sales/pre-reservations', entry.row.pre_reservation_id]">
+                    {{ entry.row.reference }}
+                  </a>
+                </td>
+                <td class="cell-status">
+                  <span class="badges">
+                    <app-status-badge
+                      domain="availability"
+                      [status]="entry.row.verification_status"
+                    />
                     @if (entry.row.hold_expired) {
-                      <span> · Retención vencida</span>
-                    } @else if (entry.row.verification_started_at) {
-                      <span>
-                        · En gestión por {{ entry.row.assigned_operator_name || 'operador' }}</span
-                      >
+                      <app-status-badge
+                        [label]="derived.holdExpired.label"
+                        [tone]="derived.holdExpired.tone"
+                      />
                     }
-                  </td>
-                  <td class="row-actions">
-                    <button
-                      type="button"
-                      (click)="start(entry.row)"
-                      [disabled]="
-                        entry.row.verification_started_at !== null ||
-                        busyItemId() === entry.row.item_id
-                      "
-                    >
-                      Iniciar gestión
-                    </button>
-                    <button
-                      type="button"
-                      (click)="toggleOutcome(entry.row)"
-                      [disabled]="busyItemId() === entry.row.item_id"
-                    >
-                      Registrar resultado
-                    </button>
-                  </td>
-                </tr>
-                @if (outcomeItem(); as openRow) {
-                  @if (openRow.item_id === entry.row.item_id) {
-                    <tr class="outcome-row">
-                      <td colspan="8">
-                        <app-verification-outcome-form
-                          [item]="openRow"
-                          (saved)="onOutcomeSaved()"
-                          (cancelled)="closeOutcome()"
-                        />
-                      </td>
-                    </tr>
+                  </span>
+                </td>
+                <td class="cell-wide service">
+                  @if (entry.row.is_alternative) {
+                    <span class="tag">Alternativa</span>
                   }
+                  {{ entry.row.item_label }}
+                </td>
+                <td data-label="Fecha">{{ formatDay(entry.row.start_date) }}</td>
+                <td data-label="Pasajeros">{{ pax(entry.row) }}</td>
+                <td data-label="Proveedor">
+                  @if (entry.row.provider_name; as providerName) {
+                    {{ providerName }}
+                    @if (contactLinks(entry.row); as links) {
+                      @if (links.tel) {
+                        <a [href]="links.tel">Llamar</a>
+                      }
+                      @if (links.whatsapp) {
+                        <a [href]="links.whatsapp" target="_blank" rel="noopener noreferrer">
+                          WhatsApp
+                        </a>
+                      }
+                      @if (links.mailto) {
+                        <a [href]="links.mailto">Correo</a>
+                      }
+                    }
+                  } @else {
+                    Sin proveedor
+                  }
+                </td>
+                <td data-label="Cliente">{{ customerName(entry.row) }}</td>
+                <td class="cell-action row-actions">
+                  <button
+                    type="button"
+                    (click)="start(entry.row)"
+                    [disabled]="
+                      entry.row.verification_started_at !== null ||
+                      busyItemId() === entry.row.item_id
+                    "
+                    [attr.aria-describedby]="
+                      entry.row.verification_started_at
+                        ? 'queue-started-' + entry.row.item_id
+                        : null
+                    "
+                  >
+                    Iniciar gestión
+                  </button>
+                  <button
+                    type="button"
+                    [attr.aria-expanded]="outcomeItem()?.item_id === entry.row.item_id"
+                    (click)="toggleOutcome(entry.row)"
+                    [disabled]="busyItemId() === entry.row.item_id"
+                  >
+                    Registrar resultado
+                  </button>
+                  @if (entry.row.verification_started_at) {
+                    <span class="disabled-reason" [id]="'queue-started-' + entry.row.item_id">
+                      @if (entry.row.hold_expired) {
+                        Gestión ya iniciada.
+                      } @else {
+                        En gestión por {{ entry.row.assigned_operator_name || 'un operador' }}.
+                      }
+                    </span>
+                  }
+                </td>
+              </tr>
+              @if (outcomeItem(); as openRow) {
+                @if (openRow.item_id === entry.row.item_id) {
+                  <tr class="outcome-row">
+                    <td colspan="8" [id]="'queue-outcome-' + openRow.item_id">
+                      <app-verification-outcome-form
+                        [item]="openRow"
+                        [offerNext]="true"
+                        (saved)="onOutcomeSaved()"
+                        (savedAndNext)="onOutcomeSavedNext(openRow)"
+                        (cancelled)="closeOutcome()"
+                      />
+                    </td>
+                  </tr>
                 }
               }
             }
-          </tbody>
-        </table>
-      </div>
+          }
+        </tbody>
+      </table>
     </app-data-table>
   `,
   styles: `
     .group-row td {
       background: var(--color-surface-sunken);
+    }
+
+    .group-label {
       font-weight: 600;
+    }
+
+    .group-detail {
+      margin-left: 0.6rem;
+      color: var(--color-text-muted);
+      font-size: var(--text-sm);
+    }
+
+    tr.is-open td {
+      background: var(--color-primary-tint);
+    }
+
+    .row-actions {
+      white-space: nowrap;
+    }
+
+    .row-actions .disabled-reason {
+      display: block;
+      margin-top: 0.3rem;
+      white-space: normal;
     }
 
     .tag {
@@ -248,6 +318,25 @@ type QueueEntry =
 
     .row-actions button + button {
       margin-left: 0.4rem;
+    }
+
+    @media (max-width: 959.98px) {
+      .group-row {
+        background: var(--color-surface-sunken);
+      }
+
+      .outcome-row {
+        background: var(--color-surface-muted);
+      }
+
+      .row-actions button + button {
+        margin-left: 0;
+      }
+
+      .row-actions .disabled-reason {
+        flex-basis: 100%;
+        margin-top: 0;
+      }
     }
 
     td a + a {
@@ -266,12 +355,16 @@ export class VerificationQueueComponent {
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly toast = inject(ToastService);
+  private readonly injector = inject(Injector);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
   private readonly params = toSignal(this.route.queryParamMap, { requireSync: true });
   protected readonly query = computed(() => parseListQuery(this.params()));
   protected readonly statusOptions = STATUS_OPTIONS;
-  protected readonly statusLabel = (status: VerificationQueueRow['verification_status']) =>
-    AVAILABILITY_STATUS_LABELS[status];
+  protected readonly groupingOptions = QUEUE_GROUPING_OPTIONS;
+  protected readonly grouping = computed(() => parseQueueGrouping(this.query().group));
+  protected readonly derived = DERIVED_BADGES;
   protected readonly searchDraft = signal('');
   protected readonly loading = signal(true);
   protected readonly error = signal<string | null>(null);
@@ -285,29 +378,10 @@ export class VerificationQueueComponent {
   protected readonly filteredActive = computed(() => hasActiveListFilters(this.query()));
   private appliedQ = '';
 
-  /** Body entries in render order; inserts provider headers when the grouping filter is on. */
-  protected readonly entries = computed<QueueEntry[]>(() => {
-    const grouped = this.query().group === 'provider';
-    const rows = this.rows();
-    if (!grouped) {
-      return rows.map((row) => ({ kind: 'row' as const, row }));
-    }
-    const result: QueueEntry[] = [];
-    let lastKey: string | null = null;
-    for (const row of rows) {
-      const key = row.provider_id ?? 'none';
-      if (key !== lastKey) {
-        lastKey = key;
-        result.push({
-          kind: 'group',
-          key: `group:${key}`,
-          label: row.provider_name ?? 'Sin proveedor',
-        });
-      }
-      result.push({ kind: 'row', row });
-    }
-    return result;
-  });
+  /** Body entries in render order, with a header per group when grouping is on (B-32). */
+  protected readonly entries = computed<QueueEntry[]>(() =>
+    groupQueueEntries(this.rows(), this.grouping()),
+  );
 
   private readonly commitSearch = debounce((value: string) => {
     this.write(withListFilterChange(this.query(), { q: value.trim() }));
@@ -342,18 +416,11 @@ export class VerificationQueueComponent {
   }
 
   protected formatDay(value: string): string {
-    const [year, month, day] = value.slice(0, 10).split('-');
-    if (!year || !month || !day) {
-      return value;
-    }
-    return `${day}/${month}/${year}`;
+    return formatCalendarDay(value);
   }
 
   protected pax(row: VerificationQueueRow): string {
-    const adults = `${row.adults} ${row.adults === 1 ? 'adulto' : 'adultos'}`;
-    const children =
-      row.children > 0 ? ` · ${row.children} ${row.children === 1 ? 'niño' : 'niños'}` : '';
-    return `${adults}${children}`;
+    return formatParty(row.adults, row.children);
   }
 
   protected customerName(row: VerificationQueueRow): string {
@@ -393,8 +460,8 @@ export class VerificationQueueComponent {
   }
 
   protected onGroup(event: Event): void {
-    const checked = (event.target as HTMLInputElement).checked;
-    this.write(withListFilterChange(this.query(), { group: checked ? 'provider' : '' }));
+    const value = parseQueueGrouping((event.target as HTMLSelectElement).value);
+    this.write(withListFilterChange(this.query(), { group: value }));
   }
 
   protected onPage(page: number): void {
@@ -432,6 +499,36 @@ export class VerificationQueueComponent {
   protected onOutcomeSaved(): void {
     this.outcomeItem.set(null);
     void this.load(this.query());
+  }
+
+  /**
+   * «Guardar y siguiente» (B-32): the outcome was recorded by the form with the same RPC as
+   * «Guardar»; re-read the page and open the next pending line, keeping the operator's place.
+   */
+  protected async onOutcomeSavedNext(saved: VerificationQueueRow): Promise<void> {
+    const previous = this.rows();
+    this.outcomeItem.set(null);
+    await this.load(this.query());
+    if (this.error()) {
+      return;
+    }
+    const next = nextPendingItem(previous, saved.item_id, this.rows());
+    if (!next) {
+      this.toast.success('Resultado guardado. No quedan líneas pendientes en esta página.');
+      return;
+    }
+    this.toast.success(`Resultado guardado. Siguiente: ${next.item_label}.`);
+    this.outcomeItem.set(next);
+    afterNextRender(
+      () => {
+        const cell = this.host.nativeElement.querySelector<HTMLElement>(
+          `#queue-outcome-${CSS.escape(next.item_id)}`,
+        );
+        cell?.scrollIntoView({ block: 'nearest' });
+        cell?.querySelector<HTMLElement>('input, select, textarea')?.focus();
+      },
+      { injector: this.injector },
+    );
   }
 
   protected closeOutcome(): void {

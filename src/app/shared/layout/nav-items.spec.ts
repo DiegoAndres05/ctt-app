@@ -22,6 +22,7 @@ describe('visibleNavItems', () => {
       'settings',
       'users',
       'roles',
+      'quotation-terms',
       'audit',
       'cms',
       'experiences',

@@ -1,4 +1,3 @@
-import { DatePipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -39,6 +38,10 @@ import {
   withListFilterChange,
   type ListQuery,
 } from '../../../../shared/components/data-table/list-query';
+import { formatCalendarDay, AppDatePipe } from '../../../../shared/format/dates';
+import { formatParty } from '../../../../shared/format/labels';
+import { StatusBadgeComponent } from '../../../../shared/components/status-badge/status-badge.component';
+import { DERIVED_BADGES } from '../../../../shared/components/status-badge/status-badge.model';
 
 const STATUSES: RequestStatus[] = ['received', 'in_review', 'discarded', 'pre_reservation'];
 const CHANNELS: RequestChannel[] = ['web', 'whatsapp', 'phone', 'in_person'];
@@ -46,7 +49,7 @@ const CHANNELS: RequestChannel[] = ['web', 'whatsapp', 'phone', 'in_person'];
 @Component({
   selector: 'app-request-list',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, RouterLink, DataTableComponent, AlertComponent],
+  imports: [RouterLink, DataTableComponent, AlertComponent, AppDatePipe, StatusBadgeComponent],
   template: `
     @if (notice()) {
       <app-alert kind="info">Llegó una solicitud nueva.</app-alert>
@@ -110,37 +113,45 @@ const CHANNELS: RequestChannel[] = ['web', 'whatsapp', 'phone', 'in_person'];
         </label>
       </div>
 
-      <table class="data">
+      <table class="data responsive">
+        <caption class="visually-hidden">
+          Solicitudes
+        </caption>
         <thead>
           <tr>
-            <th>Referencia</th>
-            <th>Cliente</th>
-            <th>Canal</th>
-            <th>Estado</th>
-            <th>Fechas de viaje</th>
-            <th>Viajeros</th>
-            <th>Responsable</th>
-            <th>Recibida</th>
+            <th scope="col">Referencia</th>
+            <th scope="col">Cliente</th>
+            <th scope="col">Canal</th>
+            <th scope="col">Estado</th>
+            <th scope="col">Fechas de viaje</th>
+            <th scope="col">Viajeros</th>
+            <th scope="col">Responsable</th>
+            <th scope="col">Recibida</th>
           </tr>
         </thead>
         <tbody>
           @for (row of rows(); track row.id) {
             <tr>
-              <td>
+              <td class="cell-ref ref">
                 <a [routerLink]="['/sales/requests', row.id]">{{ row.reference }}</a>
               </td>
-              <td>{{ displayName(row) }}</td>
-              <td>{{ channelLabel(row.channel) }}</td>
-              <td>
-                {{ statusLabel(row.status) }}
-                @if (row.contact_review_required) {
-                  <span> · Datos a revisar</span>
-                }
+              <td data-label="Cliente">{{ displayName(row) }}</td>
+              <td data-label="Canal">{{ channelLabel(row.channel) }}</td>
+              <td class="cell-status">
+                <span class="badges">
+                  <app-status-badge domain="request" [status]="row.status" />
+                  @if (row.contact_review_required) {
+                    <app-status-badge
+                      [label]="derived.contactReview.label"
+                      [tone]="derived.contactReview.tone"
+                    />
+                  }
+                </span>
               </td>
-              <td>{{ travelDates(row) }}</td>
-              <td>{{ travelers(row) }}</td>
-              <td>{{ row.assignee_name || '—' }}</td>
-              <td>{{ row.created_at | date: 'short' }}</td>
+              <td data-label="Viaje">{{ travelDates(row) }}</td>
+              <td data-label="Viajeros">{{ travelers(row) }}</td>
+              <td data-label="Responsable">{{ row.assignee_name || '—' }}</td>
+              <td data-label="Recibida">{{ row.created_at | appDate: 'datetime' }}</td>
             </tr>
           }
         </tbody>
@@ -159,6 +170,7 @@ export class RequestListComponent {
   private readonly params = toSignal(this.route.queryParamMap, { requireSync: true });
   protected readonly query = computed(() => parseListQuery(this.params()));
   protected readonly statuses = STATUSES;
+  protected readonly derived = DERIVED_BADGES;
   protected readonly channels = CHANNELS;
   protected readonly statusLabel = (status: RequestStatus) => REQUEST_STATUS_LABELS[status];
   protected readonly channelLabel = (channel: RequestChannel) => REQUEST_CHANNEL_LABELS[channel];
@@ -227,8 +239,8 @@ export class RequestListComponent {
   }
 
   protected travelDates(row: RequestListRow): string {
-    const start = formatDay(row.travel_start_date);
-    const end = formatDay(row.travel_end_date);
+    const start = formatCalendarDay(row.travel_start_date);
+    const end = formatCalendarDay(row.travel_end_date);
     if (start === '—' && end === '—') {
       return '—';
     }
@@ -242,8 +254,7 @@ export class RequestListComponent {
   }
 
   protected travelers(row: RequestListRow): string {
-    const adults = `${row.adults} adultos`;
-    return row.children > 0 ? `${adults}, ${row.children} niños` : adults;
+    return formatParty(row.adults, row.children);
   }
 
   protected onSearch(event: Event): void {
@@ -320,15 +331,4 @@ export class RequestListComponent {
       this.assignees.set([]);
     }
   }
-}
-
-function formatDay(value: string | null): string {
-  if (!value) {
-    return '—';
-  }
-  const [year, month, day] = value.slice(0, 10).split('-');
-  if (!year || !month || !day) {
-    return value;
-  }
-  return `${day}/${month}/${year}`;
 }

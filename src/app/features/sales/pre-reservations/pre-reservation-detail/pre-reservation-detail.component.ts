@@ -1,4 +1,3 @@
-import { DatePipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -14,9 +13,7 @@ import { AuthService } from '../../../../core/auth/services/auth.service';
 import type { AssigneeOption } from '../../../../core/customers/services/request.service';
 import { customerDisplayName } from '../../../../core/customers/models/customer.model';
 import {
-  PRE_RESERVATION_STATUS_LABELS,
   quoteEligibilityReason,
-  type PreReservation,
   type PreReservationDetail,
   type PreReservationItem,
   type VerificationTimes,
@@ -51,6 +48,33 @@ import {
   type PreReservationItemDraft,
 } from '../pre-reservation-create/pre-reservation-payload';
 import { BackLinkComponent } from '../../../../shared/components/back-link/back-link.component';
+import { formatCalendarDay, AppDatePipe } from '../../../../shared/format/dates';
+import { MoneyPipe } from '../../../../shared/format/money';
+import { StatusBadgeComponent } from '../../../../shared/components/status-badge/status-badge.component';
+import { DERIVED_BADGES } from '../../../../shared/components/status-badge/status-badge.model';
+import { ActionMenuComponent } from '../../../../shared/components/action-menu/action-menu.component';
+import { ConfirmDialogComponent } from '../../../../shared/components/confirm-dialog/confirm-dialog.component';
+import { ConfirmService } from '../../../../shared/components/confirm-dialog/confirm.service';
+import { DrawerComponent } from '../../../../shared/components/drawer/drawer.component';
+import { PageHeaderComponent } from '../../../../shared/components/page-header/page-header.component';
+import { ToastService } from '../../../../shared/components/toast/toast.service';
+import type { QuotationListRow } from '../../../../core/quotations/models/quotation.model';
+import { QuotationService } from '../../../../core/quotations/services/quotation.service';
+import {
+  buildCaseTrail,
+  liveQuotations,
+  pickCaseQuotation,
+  type CaseNode,
+} from '../../shared/case-trail';
+import { CaseTrailService } from '../../shared/case-trail.service';
+import { CaseTimelineComponent } from '../../shared/case-timeline.component';
+import {
+  canAuthorizeQuoteException,
+  preReservationPrimaryAction,
+  preReservationWaitingNote,
+} from '../../shared/primary-action';
+
+type DialogKind = 'cancel' | 'override' | 'withdraw';
 
 /** One rendered table row: a main line followed by its indented alternatives. */
 interface ServiceRow {
@@ -74,26 +98,131 @@ interface ServiceRow {
   selector: 'app-pre-reservation-detail',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    ActionMenuComponent,
     BackLinkComponent,
-    DatePipe,
+    CaseTimelineComponent,
+    ConfirmDialogComponent,
+    DrawerComponent,
+    MoneyPipe,
+    PageHeaderComponent,
     RouterLink,
     AlertComponent,
     SpinnerComponent,
     VerificationOutcomeFormComponent,
+    AppDatePipe,
+    StatusBadgeComponent,
   ],
   template: `
     <div class="stack">
-      <app-back-link to="/sales/pre-reservations" label="Volver a pre-reservas" />
-
-      @if (loading()) {
+      @if (loading() && !detail()) {
+        <app-back-link to="/sales/pre-reservations" label="Volver a pre-reservas" />
         <app-spinner label="Cargando pre-reserva…" />
       } @else if (loadError(); as failure) {
+        <app-back-link to="/sales/pre-reservations" label="Volver a pre-reservas" />
         <app-alert kind="error">{{ failure.message }}</app-alert>
       } @else if (detail(); as current) {
-        <header class="heading">
-          <h1>{{ current.reference }}</h1>
-          <p>{{ statusLabel(current.status) }}</p>
-        </header>
+        <app-page-header
+          eyebrow="Pre-reserva"
+          [title]="current.reference"
+          backTo="/sales/pre-reservations"
+          backLabel="Volver a pre-reservas"
+        >
+          <app-status-badge pageBadges domain="pre-reservation" [status]="current.status" />
+          @if (current.quote_eligible && current.status !== 'verified') {
+            <app-status-badge
+              pageBadges
+              [label]="derived.quoteReady.label"
+              [tone]="derived.quoteReady.tone"
+            />
+          }
+          <p pageMeta class="meta-line">
+            @if (current.customer; as linkedCustomer) {
+              <span>
+                Cliente:
+                <a [routerLink]="['/sales/customers', linkedCustomer.id]">{{
+                  customerName(linkedCustomer)
+                }}</a>
+              </span>
+            }
+            <span>Responsable: {{ current.agent?.full_name || '—' }}</span>
+            @if (current.expires_at) {
+              <span>Vence {{ current.expires_at | appDate: 'datetime' }}</span>
+            }
+            @if (waitingNote(); as note) {
+              <span class="waiting">{{ note }}</span>
+            }
+          </p>
+          <div pageActions class="page-actions">
+            @if (primary(); as action) {
+              @switch (action.id) {
+                @case ('pre-reservation.create-quotation') {
+                  <a
+                    class="primary button-link"
+                    [routerLink]="['/sales/quotations/new']"
+                    [queryParams]="{ preReservationId: current.id }"
+                  >
+                    {{ action.label }}
+                  </a>
+                }
+                @case ('pre-reservation.view-quotation') {
+                  <a
+                    class="primary button-link"
+                    [routerLink]="['/sales/quotations', liveQuotation()?.versionId]"
+                  >
+                    {{ action.label }}
+                  </a>
+                }
+                @case ('pre-reservation.go-to-verification') {
+                  <a class="primary button-link" routerLink="/sales/verification">
+                    {{ action.label }}
+                  </a>
+                }
+                @case ('pre-reservation.authorize-exception') {
+                  <button
+                    type="button"
+                    class="primary"
+                    [disabled]="busy()"
+                    (click)="openOverride()"
+                  >
+                    {{ action.label }}…
+                  </button>
+                }
+              }
+            }
+          </div>
+          @if (current.status !== 'cancelled') {
+            <app-action-menu pageActions>
+              @if (current.quote_eligible && primary()?.id === 'pre-reservation.view-quotation') {
+                <a
+                  class="menu-item"
+                  [routerLink]="['/sales/quotations/new']"
+                  [queryParams]="{ preReservationId: current.id }"
+                >
+                  Crear otra cotización
+                </a>
+              }
+              <button type="button" class="menu-item" (click)="openAddService()">
+                Agregar servicio…
+              </button>
+              @if (canVerify()) {
+                <button type="button" class="menu-item" [disabled]="busy()" (click)="assignToMe()">
+                  Asignarme la verificación
+                </button>
+              }
+              @if (
+                canAuthorizeOverride(current) &&
+                primary()?.id !== 'pre-reservation.authorize-exception'
+              ) {
+                <button type="button" class="menu-item" (click)="openOverride()">
+                  Autorizar excepción…
+                </button>
+              }
+            </app-action-menu>
+          }
+          @if (trail().length > 0) {
+            <app-case-timeline pageTimeline [nodes]="trail()" />
+          }
+        </app-page-header>
 
         @switch (current.status) {
           @case ('verified') {
@@ -132,34 +261,51 @@ interface ServiceRow {
         }
 
         @if (actionError(); as failure) {
-          <app-alert kind="error">{{ failure.message }}</app-alert>
+          @if (!dialog() && !addOpen()) {
+            <app-alert kind="error">{{ failure.message }}</app-alert>
+          }
         }
 
         <section class="section" [class.is-disabled]="current.status === 'cancelled'">
           <h2>Resumen</h2>
-          <p>
-            Solicitud:
-            @if (current.request; as linkedRequest) {
-              <a [routerLink]="['/sales/requests', linkedRequest.id]">
-                {{ linkedRequest.reference }}
-              </a>
-            } @else {
-              {{ current.request_id }}
-            }
-          </p>
-          <p>
-            Cliente:
-            @if (current.customer; as linkedCustomer) {
-              <a [routerLink]="['/sales/customers', linkedCustomer.id]">
-                {{ customerName(linkedCustomer) }}
-              </a>
-            } @else {
-              —
-            }
-          </p>
-          <p>Responsable: {{ current.agent?.full_name || '—' }}</p>
-          <p>Creada: {{ current.created_at | date: 'short' }}</p>
-          <p>Vence: {{ current.expires_at ? (current.expires_at | date: 'short') : '—' }}</p>
+          <dl class="facts">
+            <div>
+              <dt>Solicitud</dt>
+              <dd>
+                @if (current.request; as linkedRequest) {
+                  <a [routerLink]="['/sales/requests', linkedRequest.id]">
+                    {{ linkedRequest.reference }}
+                  </a>
+                } @else {
+                  {{ current.request_id }}
+                }
+              </dd>
+            </div>
+            <div>
+              <dt>Cliente</dt>
+              <dd>
+                @if (current.customer; as linkedCustomer) {
+                  <a [routerLink]="['/sales/customers', linkedCustomer.id]">
+                    {{ customerName(linkedCustomer) }}
+                  </a>
+                } @else {
+                  —
+                }
+              </dd>
+            </div>
+            <div>
+              <dt>Responsable</dt>
+              <dd>{{ current.agent?.full_name || '—' }}</dd>
+            </div>
+            <div>
+              <dt>Creada</dt>
+              <dd>{{ current.created_at | appDate: 'datetime' }}</dd>
+            </div>
+            <div>
+              <dt>Vence</dt>
+              <dd>{{ current.expires_at | appDate: 'datetime' }}</dd>
+            </div>
+          </dl>
 
           <label for="detail-operator">Operador asignado</label>
           <select
@@ -177,11 +323,6 @@ interface ServiceRow {
           <p class="hint">
             Puedes dejarlo sin asignar; quien gestione la verificación aparecerá en el detalle.
           </p>
-          @if (canVerify() && current.status !== 'cancelled') {
-            <div class="actions">
-              <button type="button" (click)="assignToMe()" [disabled]="busy()">Asignarme</button>
-            </div>
-          }
         </section>
 
         <section class="section" [class.is-disabled]="current.status === 'cancelled'">
@@ -234,12 +375,13 @@ interface ServiceRow {
                         —
                       }
                     </td>
-                    <td>{{ availabilityLabel(row.item.verification_status) }}</td>
                     <td>
-                      {{
-                        row.item.hold_expires_at ? (row.item.hold_expires_at | date: 'short') : '—'
-                      }}
+                      <app-status-badge
+                        domain="availability"
+                        [status]="row.item.verification_status"
+                      />
                     </td>
+                    <td>{{ row.item.hold_expires_at | appDate: 'datetime' }}</td>
                     <td>{{ row.item.verifier?.full_name || '—' }}</td>
                     <td class="row-actions">
                       @if (canAdjust(current)) {
@@ -251,6 +393,9 @@ interface ServiceRow {
                               row.item.verification_started_at !== null ||
                               busyItemId() === row.item.id
                             "
+                            [attr.aria-describedby]="
+                              row.item.verification_started_at ? 'started-' + row.item.id : null
+                            "
                           >
                             Iniciar gestión
                           </button>
@@ -261,6 +406,11 @@ interface ServiceRow {
                           >
                             Registrar resultado
                           </button>
+                          @if (row.item.verification_started_at) {
+                            <span class="disabled-reason" [id]="'started-' + row.item.id">
+                              Gestión ya iniciada.
+                            </span>
+                          }
                         }
                         @if (!row.item.withdrawn_at && row.alternative) {
                           <button
@@ -300,45 +450,25 @@ interface ServiceRow {
               </tbody>
             </table>
           </div>
-
-          @if (withdrawTarget(); as target) {
-            <div class="withdraw-prompt">
-              <h3>Retirar línea</h3>
-              <p class="muted">{{ target.item_label }}</p>
-              <label class="req" for="withdraw-reason">Motivo del retiro</label>
-              <textarea
-                id="withdraw-reason"
-                rows="2"
-                [value]="withdrawReason()"
-                (input)="onWithdrawReason($event)"
-              ></textarea>
-              <div class="actions">
-                <button
-                  type="button"
-                  (click)="confirmWithdraw(target)"
-                  [disabled]="busyItemId() === target.id"
-                >
-                  Retirar línea
-                </button>
-                <button
-                  type="button"
-                  (click)="closeWithdraw()"
-                  [disabled]="busyItemId() === target.id"
-                >
-                  Cancelar
-                </button>
-              </div>
-            </div>
-          }
         </section>
 
-        <section class="section" [class.is-disabled]="current.status === 'cancelled'">
-          <h2>Agregar servicio</h2>
-          @if (current.status === 'cancelled') {
-            <p>Pre-reserva cancelada: no admite más servicios.</p>
-          } @else {
-            <fieldset class="plain item-row">
-              <legend>Nuevo servicio</legend>
+        <app-drawer
+          [open]="addOpen()"
+          title="Agregar servicio"
+          [description]="
+            'Pre-reserva ' +
+            current.reference +
+            '. El servicio nuevo queda pendiente de verificación.'
+          "
+          [busy]="busy()"
+          (closed)="addOpen.set(false)"
+        >
+          @if (actionError(); as failure) {
+            <app-alert kind="error">{{ failure.message }}</app-alert>
+          }
+          @if (current.status !== 'cancelled') {
+            <fieldset class="plain add-service">
+              <legend class="visually-hidden">Nuevo servicio</legend>
 
               <label for="ad-kind">Tipo</label>
               <select id="ad-kind" [value]="addDraft().kind" (change)="onAddKind($event)">
@@ -478,53 +608,77 @@ interface ServiceRow {
             @if (addIssue('items'); as message) {
               <p class="field-error">{{ message }}</p>
             }
-            <div class="actions">
-              <button type="button" class="primary" (click)="addService()" [disabled]="busy()">
-                Agregar servicio
-              </button>
-            </div>
           }
-        </section>
+          <button drawerActions type="button" (click)="addOpen.set(false)" [disabled]="busy()">
+            Volver
+          </button>
+          <button
+            drawerActions
+            type="button"
+            class="primary"
+            (click)="addService()"
+            [disabled]="busy()"
+          >
+            Agregar servicio
+          </button>
+        </app-drawer>
 
         <section class="section">
-          <h2>Cotización</h2>
+          <h2>Cotizaciones</h2>
           @if (current.quote_eligible) {
             <p>Lista para cotizar.</p>
-            <div class="actions">
-              <a
-                class="primary button-link"
-                [routerLink]="['/sales/quotations/new']"
-                [queryParams]="{ preReservationId: current.id }"
-              >
-                Crear cotización
-              </a>
-            </div>
           } @else {
             <p>No elegible para cotizar: {{ ineligibleReason(current) }}.</p>
           }
-          <p>La cotización se genera desde el módulo de cotizaciones.</p>
+          @if (quotationsError()) {
+            <p class="hint">No se pudieron leer las cotizaciones de esta pre-reserva.</p>
+          } @else if (quotations().length === 0) {
+            <p class="hint">Todavía no tiene cotizaciones.</p>
+          } @else {
+            @if (current.quote_eligible && liveQuotationCount() > 0) {
+              <app-alert kind="warning">
+                @if (liveQuotationCount() === 1) {
+                  Ya tiene una cotización vigente. Revísala antes de crear otra.
+                } @else {
+                  Ya tiene {{ liveQuotationCount() }} cotizaciones vigentes. Revísalas antes de
+                  crear otra.
+                }
+              </app-alert>
+            }
+            <div class="table-wrap">
+              <table class="data">
+                <thead>
+                  <tr>
+                    <th scope="col">Cotización</th>
+                    <th scope="col">Estado</th>
+                    <th scope="col" class="num">Total</th>
+                    <th scope="col">Creada</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (row of quotations(); track row.version_id) {
+                    <tr>
+                      <td>
+                        <a [routerLink]="['/sales/quotations', row.version_id]">
+                          {{ row.reference ?? 'Borrador' }} v{{ row.version_number }}
+                        </a>
+                      </td>
+                      <td><app-status-badge domain="quotation" [status]="row.status" /></td>
+                      <td class="num">{{ row.total | money: row.currency }}</td>
+                      <td>{{ row.created_at | appDate }}</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          }
+          <p class="hint">La propuesta para el cliente se prepara y se envía desde Cotizaciones.</p>
 
           @if (current.quote_override_at; as overrideAt) {
             <p>
               Excepción autorizada por {{ current.override_by?.full_name || 'un administrador' }} el
-              {{ overrideAt | date: 'short' }}.
+              {{ overrideAt | appDate: 'datetime' }}.
             </p>
-          }
-
-          @if (canAuthorizeOverride(current)) {
-            <label class="req" for="override-reason">Motivo de la excepción</label>
-            <textarea
-              id="override-reason"
-              rows="2"
-              [value]="overrideReason()"
-              (input)="onOverrideReason($event)"
-            ></textarea>
-            <p class="hint">La excepción quedará registrada en la auditoría.</p>
-            <div class="actions">
-              <button type="button" (click)="authorizeException()" [disabled]="busy()">
-                Autorizar excepción
-              </button>
-            </div>
           }
         </section>
 
@@ -539,7 +693,7 @@ interface ServiceRow {
               @for (event of history(); track event.id) {
                 <li>
                   <strong>{{ eventLabel(event.event_kind) }}</strong>
-                  · {{ event.created_at | date: 'short' }} · {{ event.actor_name || '—' }}
+                  · {{ event.created_at | appDate: 'datetime' }} · {{ event.actor_name || '—' }}
                   @if (event.from_status || event.to_status) {
                     <span> · {{ eventTransition(event) }}</span>
                   }
@@ -586,27 +740,136 @@ interface ServiceRow {
           }
         </section>
 
-        <section class="section" [class.is-disabled]="current.status === 'cancelled'">
-          <h2>Cancelar pre-reserva</h2>
-          @if (current.status === 'cancelled') {
-            <p>Esta pre-reserva ya está cancelada.</p>
-          } @else {
+        @if (current.status !== 'cancelled') {
+          <section class="section danger-zone" aria-labelledby="pre-danger-title">
+            <h2 id="pre-danger-title">Zona de peligro</h2>
+            <div class="danger-row">
+              <div>
+                <p class="danger-title">Cancelar pre-reserva</p>
+                <p class="hint">Pasa a «Cancelada» y no se podrá reactivar.</p>
+              </div>
+              <button
+                type="button"
+                class="danger"
+                (click)="openDialog('cancel')"
+                [disabled]="busy()"
+              >
+                Cancelar pre-reserva…
+              </button>
+            </div>
+          </section>
+        }
+
+        <app-confirm-dialog
+          [open]="dialog() === 'cancel'"
+          [title]="'¿Cancelar la pre-reserva ' + current.reference + '?'"
+          confirmLabel="Cancelar pre-reserva"
+          cancelLabel="Volver sin cancelar"
+          [busy]="busy()"
+          [confirmDisabled]="!cancelReason().trim()"
+          (confirmed)="confirmCancel()"
+          (dismissed)="closeDialog()"
+        >
+          <dl class="facts">
+            <div>
+              <dt>Estado actual</dt>
+              <dd><app-status-badge domain="pre-reservation" [status]="current.status" /></dd>
+            </div>
+            <div>
+              <dt>Servicios</dt>
+              <dd>{{ activeLineCount() }}</dd>
+            </div>
+          </dl>
+          @if (actionError(); as failure) {
+            <app-alert kind="error">{{ failure.message }}</app-alert>
+          }
+          <app-alert kind="warning">La pre-reserva no se podrá reactivar.</app-alert>
+          <div class="field">
             <label class="req" for="cancel-reason">Motivo de la cancelación</label>
             <textarea
               id="cancel-reason"
-              rows="2"
+              rows="3"
               [value]="cancelReason()"
               (input)="onCancelReason($event)"
             ></textarea>
-            <p class="hint">¿Cancelar esta pre-reserva? No se podrá reactivar.</p>
-            <div class="actions">
-              <button type="button" (click)="confirmCancel()" [disabled]="busy()">
-                Cancelar pre-reserva
-              </button>
+          </div>
+        </app-confirm-dialog>
+
+        <app-confirm-dialog
+          [open]="dialog() === 'override'"
+          title="Autorizar excepción para cotizar"
+          confirmLabel="Autorizar excepción"
+          tone="primary"
+          [busy]="busy()"
+          [confirmDisabled]="!overrideReason().trim()"
+          (confirmed)="authorizeException()"
+          (dismissed)="closeDialog()"
+        >
+          <dl class="facts">
+            <div>
+              <dt>Pre-reserva</dt>
+              <dd>{{ current.reference }}</dd>
             </div>
+            <div>
+              <dt>Estado actual</dt>
+              <dd><app-status-badge domain="pre-reservation" [status]="current.status" /></dd>
+            </div>
+          </dl>
+          @if (actionError(); as failure) {
+            <app-alert kind="error">{{ failure.message }}</app-alert>
           }
-        </section>
+          <p>
+            Permite cotizar aunque no cumpla las reglas. La excepción quedará registrada en la
+            auditoría.
+          </p>
+          <div class="field">
+            <label class="req" for="override-reason">Motivo de la excepción</label>
+            <textarea
+              id="override-reason"
+              rows="3"
+              [value]="overrideReason()"
+              (input)="onOverrideReason($event)"
+            ></textarea>
+          </div>
+        </app-confirm-dialog>
+
+        <app-confirm-dialog
+          [open]="dialog() === 'withdraw'"
+          title="¿Retirar este servicio?"
+          confirmLabel="Retirar línea"
+          [busy]="withdrawTarget() !== null && busyItemId() === withdrawTarget()?.id"
+          [confirmDisabled]="!withdrawReason().trim()"
+          (confirmed)="confirmWithdraw()"
+          (dismissed)="closeWithdraw()"
+        >
+          @if (withdrawTarget(); as target) {
+            <dl class="facts">
+              <div>
+                <dt>Servicio</dt>
+                <dd>{{ target.item_label }}</dd>
+              </div>
+              <div>
+                <dt>Fechas</dt>
+                <dd>{{ itemDates(target) }}</dd>
+              </div>
+            </dl>
+          }
+          @if (actionError(); as failure) {
+            <app-alert kind="error">{{ failure.message }}</app-alert>
+          }
+          <p>La línea y sus alternativas dejan de contar para la pre-reserva.</p>
+          <div class="field">
+            <label class="req" for="withdraw-reason">Motivo del retiro</label>
+            <textarea
+              id="withdraw-reason"
+              rows="3"
+              [value]="withdrawReason()"
+              (input)="onWithdrawReason($event)"
+            ></textarea>
+          </div>
+        </app-confirm-dialog>
       } @else {
+        <app-back-link to="/sales/pre-reservations" label="Volver a pre-reservas" />
         <p>No encontramos esta pre-reserva.</p>
       }
     </div>
@@ -617,15 +880,9 @@ interface ServiceRow {
       gap: 0.85rem;
     }
 
-    .heading {
-      display: flex;
-      align-items: baseline;
-      gap: 1rem;
-    }
-
-    .heading h1,
-    .heading p {
-      margin: 0;
+    .waiting {
+      color: var(--color-info);
+      font-weight: 600;
     }
 
     .table-wrap {
@@ -668,24 +925,9 @@ interface ServiceRow {
       background: var(--color-surface-muted);
     }
 
-    .withdraw-prompt {
-      margin-top: 0.85rem;
-      padding: 0.85rem;
-      border: 1px solid var(--color-border-strong);
-      border-radius: 0.5rem;
+    .add-service {
       display: grid;
-      gap: 0.5rem;
-    }
-
-    .withdraw-prompt h3,
-    .withdraw-prompt p {
-      margin: 0;
-    }
-
-    .item-row {
-      padding: 0.75rem;
-      border: 1px solid var(--color-border);
-      border-radius: 0.35rem;
+      gap: 0.4rem;
     }
 
     .events {
@@ -701,6 +943,10 @@ export class PreReservationDetailComponent {
   private readonly preReservations = inject(PreReservationService);
   private readonly verifications = inject(AvailabilityVerificationService);
   private readonly auth = inject(AuthService);
+  private readonly quotationsApi = inject(QuotationService);
+  private readonly confirm = inject(ConfirmService);
+  private readonly toast = inject(ToastService);
+  private readonly cases = inject(CaseTrailService);
 
   readonly id = input.required<string>();
 
@@ -724,12 +970,52 @@ export class PreReservationDetailComponent {
   protected readonly overrideReason = signal('');
   protected readonly cancelReason = signal('');
   protected readonly today = todayIso();
+  protected readonly dialog = signal<DialogKind | null>(null);
+  protected readonly addOpen = signal(false);
+  /** Quotations of this pre-reservation (B-23), from `quotation_list`. */
+  protected readonly quotations = signal<QuotationListRow[]>([]);
+  protected readonly quotationsError = signal(false);
+  protected readonly trail = signal<CaseNode[]>([]);
+  protected readonly derived = DERIVED_BADGES;
+  protected readonly liveQuotationCount = computed(() => liveQuotations(this.quotations()).length);
+  /** The quotation that represents the case, while it is still live (accepted first). */
+  protected readonly liveQuotation = computed(() => {
+    const picked = pickCaseQuotation(liveQuotations(this.quotations()));
+    return picked
+      ? {
+          versionId: picked.version_id,
+          reference: picked.reference ? `${picked.reference} v${picked.version_number}` : null,
+        }
+      : null;
+  });
+  protected readonly activeLineCount = computed(
+    () => (this.detail()?.items ?? []).filter((item) => !item.withdrawn_at).length,
+  );
+  /** Header primary (audit §8.7). */
+  protected readonly primary = computed(() => {
+    const current = this.detail();
+    return current
+      ? preReservationPrimaryAction({
+          status: current.status,
+          quoteEligible: current.quote_eligible,
+          role: this.auth.role(),
+          liveQuotation: this.liveQuotation(),
+        })
+      : null;
+  });
+  protected readonly waitingNote = computed(() => {
+    const current = this.detail();
+    return current
+      ? preReservationWaitingNote({
+          status: current.status,
+          quoteEligible: current.quote_eligible,
+          role: this.auth.role(),
+        })
+      : null;
+  });
+  private caseRequest = 0;
   /** Bookables and operators load once per component instance (see `loadAux`). */
   private auxLoaded = false;
-  protected readonly statusLabel = (status: PreReservation['status']) =>
-    PRE_RESERVATION_STATUS_LABELS[status];
-  protected readonly availabilityLabel = (status: PreReservationItem['verification_status']) =>
-    AVAILABILITY_STATUS_LABELS[status];
   protected readonly eventLabel = (kind: AvailabilityEventKind) =>
     AVAILABILITY_EVENT_KIND_LABELS[kind];
   protected readonly methodLabel = (method: ProviderContactMethod) => CONTACT_METHOD_LABELS[method];
@@ -772,11 +1058,11 @@ export class PreReservationDetailComponent {
   }
 
   protected itemDates(item: PreReservationItem): string {
-    const start = formatDay(item.start_date);
+    const start = formatCalendarDay(item.start_date);
     if (!item.end_date) {
       return start;
     }
-    return `${start} – ${formatDay(item.end_date)}`;
+    return `${start} – ${formatCalendarDay(item.end_date)}`;
   }
 
   protected itemPax(item: PreReservationItem): string {
@@ -797,11 +1083,26 @@ export class PreReservationDetailComponent {
 
   /** «Autorizar excepción» is admin-only and never offered on verified/cancelled rows (contracts §6.3). */
   protected canAuthorizeOverride(current: PreReservationDetail): boolean {
-    return (
-      hasRoleAtLeast(this.auth.role(), 'admin') &&
-      current.status !== 'verified' &&
-      current.status !== 'cancelled'
-    );
+    return canAuthorizeQuoteException(current.status, this.auth.role());
+  }
+
+  protected openAddService(): void {
+    this.actionError.set(null);
+    this.addIssues.set([]);
+    this.addOpen.set(true);
+  }
+
+  protected openOverride(): void {
+    this.openDialog('override');
+  }
+
+  protected openDialog(kind: DialogKind): void {
+    this.actionError.set(null);
+    this.dialog.set(kind);
+  }
+
+  protected closeDialog(): void {
+    this.dialog.set(null);
   }
 
   /** Why the row is not quotable yet; `quote_eligible` owns the rule (R-008). */
@@ -849,7 +1150,10 @@ export class PreReservationDetailComponent {
     if (!id) {
       return;
     }
-    await this.runAction(() => this.preReservations.assignOperator(id, value || null));
+    await this.runAction(
+      () => this.preReservations.assignOperator(id, value || null),
+      value ? 'Operador asignado.' : 'La pre-reserva quedó sin operador asignado.',
+    );
   }
 
   /** «Asignarme»: operators and admins take the verification of this pre-reservation. */
@@ -859,7 +1163,10 @@ export class PreReservationDetailComponent {
     if (!userId || !id) {
       return;
     }
-    await this.runAction(() => this.preReservations.assignOperator(id, userId));
+    await this.runAction(
+      () => this.preReservations.assignOperator(id, userId),
+      'Te asignaste la verificación.',
+    );
   }
 
   protected onAddKind(event: Event): void {
@@ -976,9 +1283,15 @@ export class PreReservationDetailComponent {
       alternative_of_item_id: targetIndex === undefined ? null : (targets[targetIndex]?.id ?? null),
     };
 
-    if (await this.runAction(() => this.preReservations.addItem(current.id, item))) {
+    if (
+      await this.runAction(
+        () => this.preReservations.addItem(current.id, item),
+        `Servicio «${draftLabel(this.bookables(), draft)}» agregado.`,
+      )
+    ) {
       this.addDraft.set(emptyItemDraft());
       this.addIssues.set([]);
+      this.addOpen.set(false);
     }
   }
 
@@ -997,11 +1310,14 @@ export class PreReservationDetailComponent {
       this.actionError.set(toAppError({ message: 'OVERRIDE_REASON_REQUIRED' }));
       return;
     }
-    if (!window.confirm('La excepción quedará registrada en la auditoría.')) {
-      return;
-    }
-    if (await this.runAction(() => this.preReservations.authorizeOverride(current.id, reason))) {
+    if (
+      await this.runAction(
+        () => this.preReservations.authorizeOverride(current.id, reason),
+        'Excepción autorizada. Ya se puede cotizar.',
+      )
+    ) {
       this.overrideReason.set('');
+      this.dialog.set(null);
     }
   }
 
@@ -1020,11 +1336,14 @@ export class PreReservationDetailComponent {
       this.actionError.set(toAppError({ message: 'CANCEL_REASON_REQUIRED' }));
       return;
     }
-    if (!window.confirm('¿Cancelar esta pre-reserva? No se podrá reactivar.')) {
-      return;
-    }
-    if (await this.runAction(() => this.preReservations.cancel(current.id, reason))) {
+    if (
+      await this.runAction(
+        () => this.preReservations.cancel(current.id, reason),
+        `Pre-reserva ${current.reference} cancelada.`,
+      )
+    ) {
       this.cancelReason.set('');
+      this.dialog.set(null);
     }
   }
 
@@ -1040,7 +1359,7 @@ export class PreReservationDetailComponent {
 
   /** Records the first provider contact on a line (RPC `start_item_verification`). */
   protected async startVerification(item: PreReservationItem): Promise<void> {
-    await this.run(item.id, () => this.verifications.start(item.id));
+    await this.run(item.id, () => this.verifications.start(item.id), 'Gestión iniciada.');
   }
 
   /** Deploys the shared outcome form under the row. */
@@ -1067,21 +1386,37 @@ export class PreReservationDetailComponent {
 
   /** Promotes an alternative to main, replacing the line it pointed at. */
   protected async promote(item: PreReservationItem): Promise<void> {
-    if (!window.confirm('¿Promover esta alternativa a servicio principal?')) {
+    const main = this.detail()?.items.find((line) => line.id === item.alternative_of_item_id);
+    const confirmed = await this.confirm.ask({
+      title: '¿Promover esta alternativa?',
+      message: 'La alternativa pasa a ser el servicio principal y reemplaza a la línea original.',
+      details: [
+        { label: 'Alternativa', value: `${item.item_label} · ${this.itemDates(item)}` },
+        ...(main ? [{ label: 'Reemplaza a', value: main.item_label }] : []),
+      ],
+      confirmLabel: 'Promover alternativa',
+      tone: 'primary',
+    });
+    if (!confirmed) {
       return;
     }
-    await this.run(item.id, () => this.preReservations.promoteItem(item.id));
+    await this.run(
+      item.id,
+      () => this.preReservations.promoteItem(item.id),
+      'Alternativa promovida a servicio principal.',
+    );
   }
 
   protected openWithdraw(item: PreReservationItem): void {
     this.withdrawTarget.set(item);
     this.withdrawReason.set('');
-    this.actionError.set(null);
+    this.openDialog('withdraw');
   }
 
   protected closeWithdraw(): void {
     this.withdrawTarget.set(null);
     this.withdrawReason.set('');
+    this.dialog.set(null);
   }
 
   protected onWithdrawReason(event: Event): void {
@@ -1089,39 +1424,58 @@ export class PreReservationDetailComponent {
   }
 
   /** Withdraws a line with its live alternatives; the reason is mandatory (contracts §4). */
-  protected async confirmWithdraw(item: PreReservationItem): Promise<void> {
+  protected async confirmWithdraw(): Promise<void> {
+    const item = this.withdrawTarget();
+    if (!item) {
+      return;
+    }
     const reason = this.withdrawReason().trim();
     if (!reason) {
       this.actionError.set({ code: 'VALIDATION_ERROR', message: 'Indica el motivo del retiro.' });
       return;
     }
-    await this.run(item.id, () => this.preReservations.withdrawItem(item.id, reason));
-    this.closeWithdraw();
+    if (
+      await this.run(
+        item.id,
+        () => this.preReservations.withdrawItem(item.id, reason),
+        `Línea «${item.item_label}» retirada.`,
+      )
+    ) {
+      this.closeWithdraw();
+    }
   }
 
   /** Runs one row action, surfacing its error and reloading the detail on success. */
-  private async run(itemId: string, action: () => Promise<void>): Promise<void> {
+  private async run(
+    itemId: string,
+    action: () => Promise<void>,
+    success: string,
+  ): Promise<boolean> {
     this.busyItemId.set(itemId);
     this.actionError.set(null);
     try {
       await action();
       this.outcomeItem.set(null);
+      this.toast.success(success);
       this.reload();
+      return true;
     } catch (failure) {
       this.actionError.set(toAppError(failure));
+      return false;
     } finally {
       this.busyItemId.set(null);
     }
   }
 
   /** Runs a header-level action (assign, add line, exception, cancel); true when it succeeded. */
-  private async runAction(action: () => Promise<void>): Promise<boolean> {
+  private async runAction(action: () => Promise<void>, success: string): Promise<boolean> {
     this.busy.set(true);
     this.actionError.set(null);
     try {
       await action();
       this.outcomeItem.set(null);
       this.withdrawTarget.set(null);
+      this.toast.success(success);
       this.reload();
       return true;
     } catch (failure) {
@@ -1145,6 +1499,9 @@ export class PreReservationDetailComponent {
       // Bookables/operators feed the «Agregar servicio» form and the operator selector.
       await this.loadAux();
       this.detail.set(header);
+      if (header) {
+        void this.loadQuotations(header);
+      }
       if (events !== undefined) {
         this.history.set(events);
       }
@@ -1156,6 +1513,36 @@ export class PreReservationDetailComponent {
       this.detail.set(null);
     } finally {
       this.loading.set(false);
+    }
+  }
+
+  /** B-23 + timeline: the quotations of this pre-reservation, then the rest of the case. */
+  private async loadQuotations(header: PreReservationDetail): Promise<void> {
+    const request = ++this.caseRequest;
+    let rows: QuotationListRow[] = [];
+    try {
+      rows = await this.quotationsApi.listForPreReservation(header.id);
+      this.quotationsError.set(false);
+    } catch {
+      this.quotationsError.set(true);
+    }
+    if (request !== this.caseRequest) {
+      return;
+    }
+    this.quotations.set(rows);
+    const loaded = await this.cases.fromPreReservation(
+      { id: header.id, reference: header.reference, status: header.status },
+      header.request
+        ? {
+            id: header.request.id,
+            reference: header.request.reference,
+            status: header.request.status,
+          }
+        : null,
+      rows,
+    );
+    if (request === this.caseRequest) {
+      this.trail.set(buildCaseTrail(loaded.parts, 'pre-reservation'));
     }
   }
 
@@ -1195,17 +1582,6 @@ export class PreReservationDetailComponent {
     this.operators.set(operators);
     this.auxLoaded = true;
   }
-}
-
-function formatDay(value: string | null): string {
-  if (!value) {
-    return '—';
-  }
-  const [year, month, day] = value.slice(0, 10).split('-');
-  if (!year || !month || !day) {
-    return value;
-  }
-  return `${day}/${month}/${year}`;
 }
 
 /**
@@ -1248,4 +1624,10 @@ function toQueueRow(detail: PreReservationDetail, item: PreReservationItem): Ver
     customer_is_anonymized: detail.customer?.is_anonymized ?? false,
     item_created_at: item.created_at,
   };
+}
+
+/** Name of the product or add-on picked in the «Agregar servicio» draft, for the toast. */
+function draftLabel(bookables: readonly BookableOption[], draft: PreReservationItemDraft): string {
+  const id = draft.kind === 'product' ? draft.productId : draft.addonId;
+  return bookables.find((option) => option.id === id)?.name ?? 'nuevo';
 }

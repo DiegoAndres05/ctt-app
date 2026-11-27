@@ -26,7 +26,10 @@ export interface VerificationQueueQuery {
   providerId?: string;
   /** Collaborator uuid; `me` is resolved by the caller. */
   assignee?: string;
-  /** `provider` orders the queue grouped by provider name. */
+  /**
+   * `provider` orders the queue by provider name, `pre-reservation` by reference; anything
+   * else (including `date`) keeps the service-date order.
+   */
   group?: string;
   page: number;
 }
@@ -101,6 +104,9 @@ export class AvailabilityVerificationService {
         .order('provider_name', { nullsFirst: false })
         .order('start_date')
         .order('item_created_at');
+    } else if (input.group === 'pre-reservation') {
+      // Read order only (B-32): the lines of one pre-reservation come together.
+      query = query.order('reference').order('start_date').order('item_created_at');
     } else {
       query = query.order('start_date').order('item_created_at');
     }

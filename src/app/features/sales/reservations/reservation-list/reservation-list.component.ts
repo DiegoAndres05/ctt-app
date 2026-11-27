@@ -1,4 +1,3 @@
-import { DatePipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -20,6 +19,9 @@ import {
 } from '../../../../core/reservations/models/reservation.model';
 import { ReservationService } from '../../../../core/reservations/services/reservation.service';
 import { DataTableComponent } from '../../../../shared/components/data-table/data-table.component';
+import { StatusBadgeComponent } from '../../../../shared/components/status-badge/status-badge.component';
+import { formatDateRange } from '../../../../shared/format/dates';
+import { MoneyPipe } from '../../../../shared/format/money';
 import {
   LIST_SEARCH_DEBOUNCE_MS,
   debounce,
@@ -42,7 +44,7 @@ const STATUSES: ReservationStatus[] = [
 @Component({
   selector: 'app-reservation-list',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, RouterLink, DataTableComponent],
+  imports: [MoneyPipe, RouterLink, DataTableComponent, StatusBadgeComponent],
   template: `
     <app-data-table
       title="Reservas"
@@ -78,33 +80,33 @@ const STATUSES: ReservationStatus[] = [
         </label>
       </div>
 
-      <table class="data">
+      <table class="data responsive">
+        <caption class="visually-hidden">
+          Reservas
+        </caption>
         <thead>
           <tr>
-            <th>Localizador</th>
-            <th>Cliente</th>
-            <th>Estado</th>
-            <th>Viaje</th>
-            <th>Total</th>
-            <th>Saldo</th>
+            <th scope="col">Localizador</th>
+            <th scope="col">Cliente</th>
+            <th scope="col">Estado</th>
+            <th scope="col">Viaje</th>
+            <th scope="col" class="num">Total</th>
+            <th scope="col" class="num">Saldo</th>
           </tr>
         </thead>
         <tbody>
           @for (row of rows(); track row.version_id) {
             <tr>
-              <td>
+              <td class="cell-ref ref">
                 <a [routerLink]="['/sales/reservations', row.version_id]">{{ row.reference }}</a>
               </td>
-              <td>{{ displayName(row) }}</td>
-              <td>{{ statusLabel(row.status) }}</td>
-              <td>
-                {{ row.travel_start_date | date: 'mediumDate' }}
-                @if (row.travel_end_date) {
-                  – {{ row.travel_end_date | date: 'mediumDate' }}
-                }
+              <td data-label="Cliente">{{ displayName(row) }}</td>
+              <td class="cell-status">
+                <app-status-badge domain="reservation" [status]="row.status" />
               </td>
-              <td>{{ row.total }} {{ row.currency }}</td>
-              <td>{{ row.balance }} {{ row.currency }}</td>
+              <td data-label="Viaje">{{ travelDates(row) }}</td>
+              <td class="num" data-label="Total">{{ row.total | money: row.currency }}</td>
+              <td class="num" data-label="Saldo">{{ row.balance | money: row.currency }}</td>
             </tr>
           }
         </tbody>
@@ -163,6 +165,10 @@ export class ReservationListComponent {
       last_name: row.customer_last_name,
       is_anonymized: row.customer_is_anonymized,
     });
+  }
+
+  protected travelDates(row: ReservationListRow): string {
+    return formatDateRange(row.travel_start_date, row.travel_end_date);
   }
 
   protected onSearch(event: Event): void {

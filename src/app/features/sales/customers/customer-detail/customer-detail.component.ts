@@ -1,4 +1,3 @@
-import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, effect, inject, input, signal } from '@angular/core';
 import { form, FormField } from '@angular/forms/signals';
 import { RouterLink } from '@angular/router';
@@ -23,6 +22,11 @@ import { SpinnerComponent } from '../../../../shared/components/spinner/spinner.
 import type { UnsavedChangesHost } from '../../../../shared/components/unsaved-changes.guard';
 import { NotesSectionComponent } from '../../shared/notes-section.component';
 import { BackLinkComponent } from '../../../../shared/components/back-link/back-link.component';
+import { AppDatePipe } from '../../../../shared/format/dates';
+import { ConfirmService } from '../../../../shared/components/confirm-dialog/confirm.service';
+import { PageHeaderComponent } from '../../../../shared/components/page-header/page-header.component';
+import { StatusBadgeComponent } from '../../../../shared/components/status-badge/status-badge.component';
+import { ToastService } from '../../../../shared/components/toast/toast.service';
 
 interface CustomerDraft {
   firstName: string;
@@ -41,23 +45,37 @@ const DOCUMENT_TYPES = Object.keys(DOCUMENT_TYPE_LABELS) as DocumentType[];
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     BackLinkComponent,
-    DatePipe,
     RouterLink,
     FormField,
     AlertComponent,
     SpinnerComponent,
     NotesSectionComponent,
+    AppDatePipe,
+    PageHeaderComponent,
+    StatusBadgeComponent,
   ],
   template: `
     <div class="stack">
-      <app-back-link to="/sales/customers" label="Volver a clientes" />
-
       @if (loading()) {
+        <app-back-link to="/sales/customers" label="Volver a clientes" />
         <app-spinner label="Cargando cliente…" />
       } @else if (loadError(); as failure) {
+        <app-back-link to="/sales/customers" label="Volver a clientes" />
         <app-alert kind="error">{{ failure.message }}</app-alert>
       } @else if (customer(); as current) {
-        <h1>{{ display() }}</h1>
+        <app-page-header
+          eyebrow="Cliente"
+          [title]="display()"
+          backTo="/sales/customers"
+          backLabel="Volver a clientes"
+        >
+          @if (current.is_anonymized) {
+            <app-status-badge pageBadges label="Anonimizado" tone="muted" />
+          }
+          <p pageMeta>
+            {{ history().length }} {{ history().length === 1 ? 'solicitud' : 'solicitudes' }}
+          </p>
+        </app-page-header>
 
         @if (current.is_anonymized) {
           <app-alert kind="info">Este cliente fue anonimizado.</app-alert>
@@ -195,7 +213,7 @@ const DOCUMENT_TYPES = Object.keys(DOCUMENT_TYPE_LABELS) as DocumentType[];
                       </td>
                       <td>{{ channelLabel(row.channel) }}</td>
                       <td>{{ statusLabel(row.status) }}</td>
-                      <td>{{ row.created_at | date: 'short' }}</td>
+                      <td>{{ row.created_at | appDate: 'datetime' }}</td>
                     </tr>
                   }
                 </tbody>
@@ -216,25 +234,30 @@ const DOCUMENT_TYPES = Object.keys(DOCUMENT_TYPE_LABELS) as DocumentType[];
         <app-notes-section [target]="{ customerId: current.id }" [readOnly]="locked()" />
 
         @if (canAnonymize()) {
-          <section class="section">
-            <h2>Privacidad</h2>
-            <p>
+          <section class="section danger-zone" aria-labelledby="customer-danger-title">
+            <h2 id="customer-danger-title">Zona de peligro · Privacidad</h2>
+            <p class="hint">
               Anonimizar borra el nombre, el contacto y los textos que escribió el cliente. El
               historial comercial se conserva. Esta acción no se puede deshacer.
             </p>
-            <label class="req" for="anonymize-reason">Motivo</label>
-            <textarea
-              id="anonymize-reason"
-              rows="2"
-              [value]="reason()"
-              (input)="onReason($event)"
-            ></textarea>
-            <button type="button" (click)="anonymize()" [disabled]="saving()">
-              Anonimizar cliente
-            </button>
+            <div class="field">
+              <label class="req" for="anonymize-reason">Motivo</label>
+              <textarea
+                id="anonymize-reason"
+                rows="2"
+                [value]="reason()"
+                (input)="onReason($event)"
+              ></textarea>
+            </div>
+            <div class="actions">
+              <button type="button" class="danger" (click)="anonymize()" [disabled]="saving()">
+                Anonimizar cliente…
+              </button>
+            </div>
           </section>
         }
       } @else {
+        <app-back-link to="/sales/customers" label="Volver a clientes" />
         <p>No encontramos este cliente.</p>
       }
     </div>
@@ -251,6 +274,8 @@ export class CustomerDetailComponent implements UnsavedChangesHost {
   private readonly customers = inject(CustomerService);
   private readonly requests = inject(RequestService);
   private readonly auth = inject(AuthService);
+  private readonly confirm = inject(ConfirmService);
+  private readonly toast = inject(ToastService);
 
   readonly id = input.required<string>();
 
@@ -332,6 +357,7 @@ export class CustomerDetailComponent implements UnsavedChangesHost {
         document_number: emptyToNull(this.draft().documentNumber),
       });
       this.apply(updated);
+      this.toast.success('Cambios del cliente guardados.');
     } catch (failure) {
       this.error.set(toAppError(failure));
     } finally {
@@ -345,13 +371,26 @@ export class CustomerDetailComponent implements UnsavedChangesHost {
       this.error.set(toAppError({ message: 'VALIDATION_ERROR' }));
       return;
     }
-    if (!window.confirm('Esta acción no se puede deshacer. ¿Anonimizar este cliente?')) {
+    const confirmed = await this.confirm.ask({
+      title: '¿Anonimizar este cliente?',
+      message:
+        'Se borran el nombre, el contacto y los textos que escribió. El historial comercial se conserva. No se puede deshacer.',
+      details: [
+        { label: 'Cliente', value: this.display() },
+        { label: 'Solicitudes', value: String(this.history().length) },
+        { label: 'Motivo', value: reason },
+      ],
+      confirmLabel: 'Anonimizar cliente',
+      tone: 'danger',
+    });
+    if (!confirmed) {
       return;
     }
     this.saving.set(true);
     this.error.set(null);
     try {
       await this.customers.anonymize(this.id(), reason);
+      this.toast.success('Cliente anonimizado.');
       this.allowLeave = true;
       await this.load(this.id());
       this.allowLeave = false;

@@ -18,7 +18,7 @@ const MIN_PASSWORD_LENGTH = 8;
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [BackLinkComponent, FormField, RouterLink, AlertComponent],
   template: `
-    <main class="page">
+    <div class="page">
       <header class="page-head">
         <app-back-link to="/settings/users" label="Volver a usuarios" />
         <h1>Nuevo colaborador</h1>
@@ -87,7 +87,7 @@ const MIN_PASSWORD_LENGTH = 8;
           <a class="button-link" routerLink="/settings/users">Cancelar</a>
         </div>
       </form>
-    </main>
+    </div>
   `,
   styles: `
     .page {

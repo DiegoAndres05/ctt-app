@@ -14,6 +14,7 @@ import { AlertComponent } from '../../../shared/components/alert/alert.component
 import { SpinnerComponent } from '../../../shared/components/spinner/spinner.component';
 import type { UnsavedChangesHost } from '../../../shared/components/unsaved-changes.guard';
 import { BackLinkComponent } from '../../../shared/components/back-link/back-link.component';
+import { ConfirmService } from '../../../shared/components/confirm-dialog/confirm.service';
 
 const EMPTY_DRAFT = { id: '', nameEs: '', nameEn: '' };
 
@@ -27,7 +28,7 @@ const EMPTY_DRAFT = { id: '', nameEs: '', nameEn: '' };
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [BackLinkComponent, FormField, AlertComponent, SpinnerComponent],
   template: `
-    <main class="page">
+    <div class="page">
       <header class="page-head">
         <app-back-link to="/cms/settings" label="Volver a ajustes del catálogo" />
         <h1>Categorías públicas</h1>
@@ -155,7 +156,7 @@ const EMPTY_DRAFT = { id: '', nameEs: '', nameEn: '' };
       @if (notice(); as message) {
         <app-alert kind="success">{{ message }}</app-alert>
       }
-    </main>
+    </div>
   `,
   styles: `
     .page {
@@ -206,6 +207,7 @@ const EMPTY_DRAFT = { id: '', nameEs: '', nameEn: '' };
 export class PublicCategoriesComponent implements UnsavedChangesHost {
   private readonly api = inject(PublicListingService);
   private readonly config = inject(PublicAgencyConfigService);
+  private readonly confirm = inject(ConfirmService);
   private readonly auth = inject(AuthService);
 
   protected readonly categories = signal<PublicCategory[]>([]);
@@ -307,9 +309,13 @@ export class PublicCategoriesComponent implements UnsavedChangesHost {
   protected async onDelete(category: PublicCategory): Promise<void> {
     this.actionError.set(null);
     this.notice.set(null);
-    if (
-      !confirm(`¿Eliminar la categoría «${category.name_es}»? Esta acción no se puede deshacer.`)
-    ) {
+    const confirmed = await this.confirm.ask({
+      title: `¿Eliminar la categoría «${category.name_es}»?`,
+      message: 'Esta acción no se puede deshacer.',
+      confirmLabel: 'Eliminar categoría',
+      tone: 'danger',
+    });
+    if (!confirmed) {
       return;
     }
     try {

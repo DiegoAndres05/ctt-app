@@ -8,7 +8,6 @@ import {
   signal,
   untracked,
 } from '@angular/core';
-import { DatePipe } from '@angular/common';
 import { form, FormField, required, submit } from '@angular/forms/signals';
 import { todayLocal } from '../../../../core/dates/today-local';
 import { toAppError, type AppError } from '../../../../core/error/error-handler';
@@ -20,6 +19,8 @@ import type {
 import { PricingService } from '../../../../core/catalog/services/pricing.service';
 import { AlertComponent } from '../../../../shared/components/alert/alert.component';
 import { SpinnerComponent } from '../../../../shared/components/spinner/spinner.component';
+import { AppDatePipe } from '../../../../shared/format/dates';
+import { MoneyPipe } from '../../../../shared/format/money';
 
 type PricingKind = 'base' | 'season';
 
@@ -30,7 +31,7 @@ type PricingKind = 'base' | 'season';
 @Component({
   selector: 'app-pricing-editor',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, FormField, AlertComponent, SpinnerComponent],
+  imports: [FormField, AlertComponent, SpinnerComponent, AppDatePipe, MoneyPipe],
   template: `
     <section class="card">
       <h2>Precios</h2>
@@ -48,7 +49,7 @@ type PricingKind = 'base' | 'season';
                   <th>Tipo</th>
                   <th>Cobro</th>
                   <th>Moneda</th>
-                  <th>Monto</th>
+                  <th class="num">Monto</th>
                   <th>Temporada</th>
                   <th>Vigente desde</th>
                 </tr>
@@ -59,15 +60,15 @@ type PricingKind = 'base' | 'season';
                     <td>{{ scheme.season_start ? 'Temporada' : 'Base' }}</td>
                     <td>{{ chargeLabel(scheme.charge_type) }}</td>
                     <td>{{ scheme.currency }}</td>
-                    <td>{{ scheme.base_amount }}</td>
+                    <td class="num">{{ scheme.base_amount | money: scheme.currency }}</td>
                     <td>
                       @if (scheme.season_start && scheme.season_end) {
-                        {{ scheme.season_start }} – {{ scheme.season_end }}
+                        {{ scheme.season_start | appDate }} – {{ scheme.season_end | appDate }}
                       } @else {
                         —
                       }
                     </td>
-                    <td>{{ scheme.valid_from | date: 'short' }}</td>
+                    <td>{{ scheme.valid_from | appDate: 'datetime' }}</td>
                   </tr>
                 }
               </tbody>
@@ -137,7 +138,7 @@ type PricingKind = 'base' | 'season';
           </div>
           @if (resolved(); as price) {
             <p class="notice">
-              {{ price.amount }} {{ price.currency }} ({{
+              {{ price.amount | money: price.currency }} ({{
                 price.source === 'season' ? 'temporada' : 'base'
               }})
             </p>

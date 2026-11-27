@@ -26,6 +26,7 @@ import { AlertComponent } from '../../../../shared/components/alert/alert.compon
 import { SpinnerComponent } from '../../../../shared/components/spinner/spinner.component';
 import type { UnsavedChangesHost } from '../../../../shared/components/unsaved-changes.guard';
 import { BackLinkComponent } from '../../../../shared/components/back-link/back-link.component';
+import { MoneyPipe } from '../../../../shared/format/money';
 
 interface PassengerDraft {
   first_name: string;
@@ -37,7 +38,7 @@ interface PassengerDraft {
 @Component({
   selector: 'app-reservation-confirm',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [BackLinkComponent, RouterLink, AlertComponent, SpinnerComponent],
+  imports: [BackLinkComponent, RouterLink, AlertComponent, SpinnerComponent, MoneyPipe],
   template: `
     <div class="stack">
       <app-back-link to="/sales/reservations" label="Volver a reservas" />
@@ -69,7 +70,8 @@ interface PassengerDraft {
           </a>
         } @else {
           <p>
-            Cotización {{ quote.reference ?? quote.id }} · {{ quote.total }} {{ quote.currency }} ·
+            Cotización {{ quote.reference ?? quote.id }} ·
+            <span class="amount">{{ quote.total | money: quote.currency }}</span> ·
             {{ expectedPax() }} pasajeros
           </p>
           <p>El depósito no se cobra en línea. Registre el abono ya recibido.</p>
@@ -79,7 +81,7 @@ interface PassengerDraft {
               <h2>Depósito recibido</h2>
               <div class="form-grid">
                 <label class="field req">
-                  <span>Monto del depósito</span>
+                  <span>Monto del depósito ({{ quote.currency }})</span>
                   <input
                     type="number"
                     min="0.01"

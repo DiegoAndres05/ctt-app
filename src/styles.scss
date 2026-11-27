@@ -22,6 +22,10 @@
   --color-surface-sunken: #f1f5f9;
   --color-border: #e7edf4;
   --color-border-strong: #dbe3ee;
+  /* Edge of inputs, selects, textareas and secondary buttons: ≥ 3:1 on every surface
+     (3.63:1 on white, 3.45:1 on the page background, 3.31:1 on sunken) — WCAG 1.4.11. */
+  --color-border-control: #7c8799;
+  --color-border-control-hover: #64748b;
 
   /* Status */
   --color-danger: #b42318;
@@ -40,6 +44,33 @@
   --color-attention: #c2410c;
   --color-attention-border: #fdba74;
 
+  /*
+   * State tones for <app-status-badge> (audit §8.6). Text on its own background is ≥ 4.5:1:
+   * neutral 9.45 · info 6.16 · progress 8.19 · success 6.76 · warning 6.84 · danger 6.05 ·
+   * muted 7.58.
+   */
+  --status-neutral-fg: #334155;
+  --status-neutral-bg: #f1f5f9;
+  --status-neutral-border: #cbd5e1;
+  --status-info-fg: var(--color-info);
+  --status-info-bg: var(--color-info-bg);
+  --status-info-border: var(--color-info-border);
+  --status-progress-fg: #5b21b6;
+  --status-progress-bg: #f5f3ff;
+  --status-progress-border: #ddd6fe;
+  --status-success-fg: var(--color-success);
+  --status-success-bg: var(--color-success-bg);
+  --status-success-border: var(--color-success-border);
+  --status-warning-fg: var(--color-warning);
+  --status-warning-bg: var(--color-warning-bg);
+  --status-warning-border: var(--color-warning-border);
+  --status-danger-fg: var(--color-danger);
+  --status-danger-bg: var(--color-danger-bg);
+  --status-danger-border: var(--color-danger-border);
+  --status-muted-fg: #475569;
+  --status-muted-bg: #fff;
+  --status-muted-border: #cbd5e1;
+
   /* Shape */
   --radius-sm: 0.375rem;
   --radius-md: 0.5rem;
@@ -56,6 +87,94 @@
   --motion-slow: 240ms;
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --ease-exit: cubic-bezier(0.3, 0, 1, 1);
+
+  /*
+   * System scale (audit §8.2, B-27). New code uses these; the tokens above stay as aliases so
+   * nothing already on screen moves. Values reproduce the sizes in use today, collapsed onto
+   * seven type steps and a 4-px spacing grid.
+   */
+
+  /* Typography — system-ui keeps the bundle light (no web font); mono is for references. */
+  --font-sans: system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace;
+  --text-xs: 0.75rem; /* 12 px — captions, eyebrows */
+  --text-sm: 0.8125rem; /* 13 px — table headers, badges, hints */
+  --text-md: 0.875rem; /* 14 px — dense UI text, labels */
+  --text-base: 0.925rem; /* 14.8 px — body and table cells (current body size) */
+  --text-lg: 1rem; /* 16 px — section titles, inputs on phones */
+  --text-xl: 1.25rem; /* 20 px */
+  --text-2xl: 1.5rem; /* 24 px */
+  --text-3xl: 1.75rem; /* 28 px — page title */
+  --leading-tight: 1.2;
+  --leading-normal: 1.45;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* Spacing — base 4 px. */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+
+  /* Shape and elevation — shadows only on floating layers (drawer, menu, dialog). */
+  --radius-control: var(--radius-md);
+  --radius-container: var(--radius-lg);
+  --radius-pill: 999px;
+  --shadow-raised: var(--shadow-card);
+  --shadow-overlay: 0 8px 24px rgb(15 23 42 / 12%);
+  --shadow-popover: 0 12px 32px rgb(15 23 42 / 14%);
+
+  /* Layers */
+  --z-sticky: 10;
+  --z-backdrop: 20;
+  --z-drawer: 30;
+  --z-popover: 35;
+  --z-dialog: 40;
+  --z-toast: 50;
+  --z-skip-link: 60;
+
+  /* Density and targets (WCAG 2.5.8 ≥ 24 px; design target 36 px). */
+  --row-height-dense: 2.5rem;
+  --target-min: 2.25rem;
+
+  /* Semantic aliases with the audit's names, mapped onto the palette above. */
+  --bg-canvas: var(--color-bg);
+  --bg-surface: var(--color-surface);
+  --bg-subtle: var(--color-surface-sunken);
+  --fg-default: var(--color-text);
+  --fg-muted: var(--color-text-muted);
+  --fg-subtle: var(--color-text-subtle);
+  --border-default: var(--color-border);
+  --accent: var(--color-primary);
+  --accent-hover: var(--color-primary-hover);
+  --accent-subtle: var(--color-primary-tint);
+  --fg-on-accent: #fff;
+
+  /* Sidebar (dark navigation surface). */
+  --nav-bg: #202830;
+  --nav-fg: #e7eef5;
+  --nav-fg-strong: #e7fff8;
+  --nav-fg-soft: #d5dee8;
+  --nav-fg-muted: #9aa8b6;
+  --nav-fg-faint: #8b97a6;
+  --nav-fg-label: #c5d0dc;
+  --nav-hover: #2a3441;
+  --nav-pressed: #323e4c;
+  --nav-raised: #24303c;
+  --nav-active: #449084;
+  --nav-active-hover: #3c8478;
+  --nav-accent: #9ee6d4;
+  --nav-brand-bg: #16352f;
+  --nav-brand-fg: #5dbea6;
+  --nav-chip-bg: #1a3f38;
+  --nav-chip-fg: #d7fff4;
+  --nav-online: #3dce7a;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -154,7 +273,7 @@ button,
   line-height: 1.2;
   padding: 0.5rem 0.9rem;
   border-radius: var(--radius-md);
-  border: 1px solid var(--color-border-strong);
+  border: 1px solid var(--color-border-control);
   background: var(--color-surface);
   color: var(--color-text);
   cursor: pointer;
@@ -271,7 +390,7 @@ textarea {
   color: var(--color-text);
   min-height: var(--control-height);
   padding: 0.5rem 0.7rem;
-  border: 1px solid var(--color-border-strong);
+  border: 1px solid var(--color-border-control);
   border-radius: var(--radius-md);
   width: 100%;
   max-width: 36rem;
@@ -314,7 +433,7 @@ input[type='file'] {
 input:hover:not(:disabled, :focus),
 select:hover:not(:disabled, :focus),
 textarea:hover:not(:disabled, :focus) {
-  border-color: var(--color-text-subtle);
+  border-color: var(--color-border-control-hover);
 }
 
 input:focus,
@@ -467,7 +586,7 @@ fieldset,
   align-items: center;
   gap: 0.45rem;
   padding: 0.4rem 0.75rem;
-  border: 1px solid var(--color-border-strong);
+  border: 1px solid var(--color-border-control);
   border-radius: 999px;
   background: var(--color-surface);
   font-weight: 500;
@@ -992,4 +1111,587 @@ button.link:disabled {
 
 button.link.danger {
   color: var(--color-danger);
+}
+
+/*
+ * Status badges (<app-status-badge>, audit §8.6). The label is always text; the dot only
+ * reinforces the tone (filled for live states, a ring for closed ones), so the state reads
+ * without colour.
+ */
+.status-badge {
+  --badge-fg: var(--status-neutral-fg);
+  --badge-bg: var(--status-neutral-bg);
+  --badge-border: var(--status-neutral-border);
+
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  max-width: 100%;
+  padding: 0.12rem 0.55rem 0.12rem 0.45rem;
+  border: 1px solid var(--badge-border);
+  border-radius: 999px;
+  background: var(--badge-bg);
+  color: var(--badge-fg);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.status-badge::before {
+  content: '';
+  flex: none;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: currentColor;
+}
+
+.status-badge[data-tone='info'] {
+  --badge-fg: var(--status-info-fg);
+  --badge-bg: var(--status-info-bg);
+  --badge-border: var(--status-info-border);
+}
+
+.status-badge[data-tone='progress'] {
+  --badge-fg: var(--status-progress-fg);
+  --badge-bg: var(--status-progress-bg);
+  --badge-border: var(--status-progress-border);
+}
+
+.status-badge[data-tone='success'] {
+  --badge-fg: var(--status-success-fg);
+  --badge-bg: var(--status-success-bg);
+  --badge-border: var(--status-success-border);
+}
+
+.status-badge[data-tone='warning'] {
+  --badge-fg: var(--status-warning-fg);
+  --badge-bg: var(--status-warning-bg);
+  --badge-border: var(--status-warning-border);
+}
+
+.status-badge[data-tone='danger'] {
+  --badge-fg: var(--status-danger-fg);
+  --badge-bg: var(--status-danger-bg);
+  --badge-border: var(--status-danger-border);
+}
+
+.status-badge[data-tone='muted'] {
+  --badge-fg: var(--status-muted-fg);
+  --badge-bg: var(--status-muted-bg);
+  --badge-border: var(--status-muted-border);
+}
+
+.status-badge[data-tone='muted']::before {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px currentColor;
+}
+
+/* A state badge plus its derived flags (e.g. «Datos a revisar») wrap as one group. */
+.badges {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  align-items: center;
+}
+
+/* Detail headers: the state badge sits on the title line. */
+.title-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.75rem;
+  align-items: center;
+}
+
+.title-status > :is(h1, h2) {
+  margin: 0;
+}
+
+/*
+ * Amounts: tabular figures so digits line up, right-aligned in table columns.
+ * Use `.num` on <th>/<td> of an amount column and on standalone amounts (<dd class="num">).
+ */
+.num,
+.amount {
+  font-variant-numeric: tabular-nums;
+}
+
+table.data :is(th, td).num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Skip link: first stop of the keyboard, hidden until it gets focus. */
+.skip-link {
+  position: fixed;
+  z-index: 60;
+  top: 0.5rem;
+  left: 0.5rem;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-md);
+  background: var(--color-primary);
+  color: #fff;
+  font-weight: 600;
+  transform: translateY(-200%);
+  transition: transform var(--motion-fast) var(--ease-standard);
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: none;
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+/* The main landmark takes programmatic focus from the skip link without drawing a ring. */
+main[tabindex='-1']:focus {
+  outline: none;
+}
+
+/* Amount summary (Subtotal · Impuestos · Ajustes · Total): labels left, figures right. */
+dl.totals {
+  display: grid;
+  gap: 0.3rem;
+  max-width: 24rem;
+  margin: 0;
+}
+
+dl.totals > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+dl.totals dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+dl.totals > div:last-child {
+  padding-top: 0.3rem;
+  border-top: 1px solid var(--color-border);
+  font-weight: 700;
+}
+
+/* Row headers inside a data table read as the row's label, not as a column header. */
+table.data tbody th[scope='row'] {
+  background: transparent;
+  color: var(--color-text);
+  font-size: inherit;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  border-bottom-color: var(--color-surface-sunken);
+}
+
+/*
+ * Detail pages (audit §7.4–7.7). Items of <app-action-menu>: full-width rows, the destructive
+ * ones in red. They are projected by each page, so they live here and not in the menu.
+ */
+.menu-item {
+  justify-content: flex-start;
+  justify-self: stretch;
+  width: 100%;
+  border-color: transparent;
+  background: transparent;
+  font-weight: 500;
+  text-align: left;
+}
+
+.menu-item:hover:not(:disabled),
+a.menu-item:hover {
+  border-color: transparent;
+  background: var(--color-surface-sunken);
+}
+
+.menu-item.danger {
+  color: var(--color-danger);
+}
+
+.menu-item.danger:hover:not(:disabled) {
+  border-color: transparent;
+  background: var(--color-danger-bg);
+}
+
+.menu-separator {
+  height: 1px;
+  margin: 0.25rem 0.35rem;
+  background: var(--color-border);
+}
+
+/* Main column + side column (payments, customer) from 1200 px; one column below. */
+.detail-layout {
+  display: grid;
+  gap: 1rem;
+  align-items: start;
+}
+
+.detail-layout > * {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+@media (min-width: 1200px) {
+  .detail-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(18rem, 24rem);
+  }
+}
+
+/* «Zona de peligro»: destructive actions, last on the page, one row each. */
+.danger-zone {
+  border-color: var(--color-danger-border);
+}
+
+.danger-zone > h2 {
+  color: var(--color-danger);
+}
+
+.danger-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.danger-zone > h2 + .danger-row,
+.danger-zone > .hint + .danger-row {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.danger-title {
+  font-weight: 600;
+}
+
+/* Section title with an action at its right («Pagos · Registrar abono»). */
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.section-head > h2 {
+  margin: 0;
+}
+
+/* One line of facts under a detail title; the separator trails each item so a wrapped line
+   never starts with «·». */
+.meta-line {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+}
+
+.meta-line > :not(:last-child)::after {
+  content: '·';
+  margin: 0 0.5rem;
+}
+
+/* Wrapper for header actions chosen with @if/@switch: its children join the header's row. */
+.page-actions {
+  display: contents;
+}
+
+/* References (SOL-/PRE-/COT-/RSV-): one line, tabular figures, never split at the hyphen. */
+.ref {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/*
+ * Dense list below 960 px (audit H-13, B-14). A `table.data.responsive` turns every row into a
+ * compact block: reference and state on the first line, the remaining cells as «label value»
+ * pairs (from `data-label`) in two columns on tablets and one on phones, and the row action
+ * at the end. The markup stays one table, so screen readers keep the table semantics on wide
+ * screens and the same cells, in the same order, on narrow ones.
+ *   td.cell-ref     reference / record link   → first line, left
+ *   td.cell-status  status badges              → first line, right
+ *   td.cell-action  row actions                → last line, full width
+ *   td.cell-wide    long text (service, notes) → full width
+ */
+@media (max-width: 959.98px) {
+  table.data.responsive,
+  table.data.responsive tbody {
+    display: block;
+  }
+
+  table.data.responsive thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  table.data.responsive tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-1) var(--space-4);
+    padding: var(--space-3) var(--space-4);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  table.data.responsive tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  table.data.responsive tbody :is(td, th) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-2);
+    align-items: baseline;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    text-align: left;
+  }
+
+  table.data.responsive tbody tr:hover :is(td, th) {
+    background: transparent;
+  }
+
+  table.data.responsive tbody tr:hover {
+    background: var(--color-surface-muted);
+  }
+
+  table.data.responsive tbody td[data-label]::before {
+    content: attr(data-label);
+    flex: none;
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-regular);
+  }
+
+  table.data.responsive tbody td.num {
+    justify-content: flex-start;
+    text-align: left;
+  }
+
+  table.data.responsive tbody .cell-ref {
+    grid-column: 1;
+    grid-row: 1;
+    font-size: var(--text-lg);
+  }
+
+  table.data.responsive tbody .cell-status {
+    grid-column: 2;
+    grid-row: 1;
+    justify-content: flex-end;
+    justify-self: end;
+    align-items: center;
+  }
+
+  table.data.responsive tbody .cell-ref + .cell-status,
+  table.data.responsive tbody .cell-status {
+    margin-bottom: var(--space-1);
+  }
+
+  table.data.responsive tbody .cell-wide,
+  table.data.responsive tbody .cell-action,
+  table.data.responsive tbody td[colspan] {
+    grid-column: 1 / -1;
+  }
+
+  table.data.responsive tbody .cell-action {
+    margin-top: var(--space-2);
+    gap: var(--space-2);
+  }
+
+  /* Group headers and expanded rows (forms) keep their full width. */
+  table.data.responsive tbody tr:has(> td[colspan]) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  table.data.responsive tbody tr:has(> td[colspan]):hover {
+    background: transparent;
+  }
+
+  .table-wrap:has(> table.data.responsive) {
+    overflow-x: visible;
+  }
+}
+
+@media (max-width: 599.98px) {
+  table.data.responsive tbody td:not(.cell-ref, .cell-status) {
+    grid-column: 1 / -1;
+  }
+
+  table.data.responsive tbody .cell-action > :is(button, .btn, .button-link) {
+    flex: 1 1 auto;
+  }
+}
+
+/* List filters take the whole row; on phones each control is full width (B-31). */
+.filters > .filters-bar {
+  flex: 1 1 100%;
+}
+
+@media (min-width: 641px) {
+  .filters-bar label:has(input[type='search']) {
+    flex: 1 1 16rem;
+  }
+
+  .filters-bar label:has(input[type='search']) input {
+    max-width: none;
+  }
+}
+
+/*
+ * A disabled control with its reason next to it (B-31): `aria-describedby` points at this
+ * text, so the reason is read and seen, not only hovered.
+ */
+.disabled-reason {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+/*
+ * Print (audit H-31, B-28). Quotations, reservations and vouchers print as documents: no
+ * shell, navigation, buttons, filters, danger zones or team-only notes (a printed proposal
+ * may reach the client); black on white; page breaks avoid splitting a table row, a totals
+ * block or a heading from its content.
+ */
+@media print {
+  @page {
+    margin: 16mm 14mm;
+  }
+
+  :root {
+    --color-bg: #fff;
+  }
+
+  html,
+  body {
+    background: #fff;
+    color: #000;
+    font-size: 10.5pt;
+    line-height: 1.4;
+  }
+
+  .skip-link,
+  .sidebar-slot,
+  .backdrop,
+  .topbar,
+  .denied,
+  app-verified-notice,
+  app-toast-host,
+  app-confirm-host,
+  app-drawer,
+  app-back-link,
+  app-action-menu,
+  app-global-search,
+  .danger-zone,
+  .filters-bar,
+  .filters,
+  .pager,
+  .form-actions,
+  .actions,
+  .page-actions,
+  .internal-note,
+  app-notes-section,
+  button,
+  .btn,
+  .button-link,
+  .no-print {
+    display: none !important;
+  }
+
+  .shell,
+  .main,
+  .content {
+    display: block !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+  }
+
+  .content > router-outlet + * {
+    animation: none !important;
+  }
+
+  .section,
+  .card,
+  .table-wrap,
+  .filters-bar {
+    border-color: #bbb;
+    box-shadow: none !important;
+  }
+
+  .table-wrap {
+    overflow: visible !important;
+  }
+
+  .detail-layout {
+    display: block !important;
+  }
+
+  .detail-layout > * + *,
+  .section + .section {
+    margin-top: 8pt;
+  }
+
+  h1 {
+    font-size: 18pt;
+  }
+
+  h2 {
+    font-size: 12pt;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  table.data {
+    font-size: 9.5pt;
+  }
+
+  table.data thead {
+    display: table-header-group;
+  }
+
+  table.data tr,
+  dl.totals,
+  dl.facts > div,
+  .status-badge {
+    break-inside: avoid;
+  }
+
+  table.data th {
+    background: #f2f2f2 !important;
+  }
+
+  .status-badge {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* Read-only controls print as their value, without the control chrome. */
+  input,
+  select,
+  textarea {
+    border: 0 !important;
+    padding: 0 !important;
+    min-height: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+    resize: none;
+  }
 }

@@ -25,7 +25,7 @@ import { BackLinkComponent } from '../../../../shared/components/back-link/back-
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [BackLinkComponent, FormField, RouterLink, AlertComponent, SpinnerComponent],
   template: `
-    <main class="page">
+    <div class="page">
       <app-back-link to="/cms/settings/addons" label="Volver a adicionales" />
 
       @if (loading()) {
@@ -71,7 +71,7 @@ import { BackLinkComponent } from '../../../../shared/components/back-link/back-
           </div>
         </form>
       }
-    </main>
+    </div>
   `,
   styles: `
     .page {

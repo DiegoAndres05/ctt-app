@@ -154,6 +154,36 @@ export class QuotationService {
   }
 
   /**
+   * Every version listed for a pre-reservation (`quotation_list`, oldest first). Read-only:
+   * shown on the pre-reservation and in «Nueva cotización» so nobody quotes twice by mistake;
+   * `create_quotation_draft` keeps deciding on its own.
+   */
+  async listForPreReservation(preReservationId: string): Promise<QuotationListRow[]> {
+    const { data, error } = await this.supabase.client
+      .from('quotation_list')
+      .select('*')
+      .eq('pre_reservation_id', preReservationId)
+      .order('created_at', { ascending: true });
+    if (error) {
+      throw toAppError(error);
+    }
+    return (data ?? []) as QuotationListRow[];
+  }
+
+  /** The `quotation_list` row of one version: links it to its pre-reservation and customer. */
+  async getListRow(versionId: string): Promise<QuotationListRow | null> {
+    const { data, error } = await this.supabase.client
+      .from('quotation_list')
+      .select('*')
+      .eq('version_id', versionId)
+      .maybeSingle();
+    if (error) {
+      throw toAppError(error);
+    }
+    return (data as QuotationListRow | null) ?? null;
+  }
+
+  /**
    * Version + family reference + lines + adjustments (contracts §1). Read-only: the
    * editor paints these amounts and never recomputes them.
    */

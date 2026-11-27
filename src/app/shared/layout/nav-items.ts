@@ -118,6 +118,13 @@ export const NAV_TREE: readonly NavItem[] = [
         adminOnly: true,
       },
       {
+        id: 'quotation-terms',
+        label: 'Condiciones de cotización',
+        path: '/settings/quotation-terms',
+        minRole: 'admin',
+        adminOnly: true,
+      },
+      {
         id: 'audit',
         label: 'Auditoría',
         path: '/settings/audit',

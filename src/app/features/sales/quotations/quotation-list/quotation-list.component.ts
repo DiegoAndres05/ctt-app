@@ -1,4 +1,3 @@
-import { DatePipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -20,6 +19,9 @@ import {
 } from '../../../../core/quotations/models/quotation.model';
 import { QuotationService } from '../../../../core/quotations/services/quotation.service';
 import { DataTableComponent } from '../../../../shared/components/data-table/data-table.component';
+import { StatusBadgeComponent } from '../../../../shared/components/status-badge/status-badge.component';
+import { AppDatePipe } from '../../../../shared/format/dates';
+import { MoneyPipe } from '../../../../shared/format/money';
 import {
   LIST_SEARCH_DEBOUNCE_MS,
   debounce,
@@ -49,7 +51,7 @@ const STATUSES: QuotationStatus[] = [
 @Component({
   selector: 'app-quotation-list',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, RouterLink, DataTableComponent],
+  imports: [AppDatePipe, MoneyPipe, RouterLink, DataTableComponent, StatusBadgeComponent],
   template: `
     <app-data-table
       title="Cotizaciones"
@@ -89,30 +91,35 @@ const STATUSES: QuotationStatus[] = [
         </label>
       </div>
 
-      <table class="data">
+      <table class="data responsive">
+        <caption class="visually-hidden">
+          Cotizaciones
+        </caption>
         <thead>
           <tr>
-            <th>Referencia</th>
-            <th>Cliente</th>
-            <th>Estado</th>
-            <th>Vigencia</th>
-            <th>Total y moneda</th>
-            <th>Versión</th>
+            <th scope="col">Referencia</th>
+            <th scope="col">Cliente</th>
+            <th scope="col">Estado</th>
+            <th scope="col">Vigencia</th>
+            <th scope="col" class="num">Total</th>
+            <th scope="col">Versión</th>
           </tr>
         </thead>
         <tbody>
           @for (row of rows(); track row.version_id) {
             <tr>
-              <td>
+              <td class="cell-ref ref">
                 <a [routerLink]="['/sales/quotations', row.version_id]">
                   {{ row.reference ?? 'Sin emitir' }}
                 </a>
               </td>
-              <td>{{ displayName(row) }}</td>
-              <td>{{ statusLabel(row.status) }}</td>
-              <td>{{ row.valid_until ? (row.valid_until | date: 'short') : '—' }}</td>
-              <td>{{ row.total }} {{ row.currency }}</td>
-              <td>v{{ row.version_number }}</td>
+              <td data-label="Cliente">{{ displayName(row) }}</td>
+              <td class="cell-status">
+                <app-status-badge domain="quotation" [status]="row.status" />
+              </td>
+              <td data-label="Vigencia">{{ row.valid_until | appDate: 'datetime' }}</td>
+              <td class="num" data-label="Total">{{ row.total | money: row.currency }}</td>
+              <td data-label="Versión">v{{ row.version_number }}</td>
             </tr>
           }
         </tbody>

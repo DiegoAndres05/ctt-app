@@ -79,7 +79,8 @@ const USER_FACING_MESSAGES: Readonly<Record<AuthErrorCode, string>> = {
   LISTING_NOT_AVAILABLE: 'Uno de los productos no está disponible para solicitudes.',
   RATE_LIMITED: 'Se recibieron demasiadas solicitudes. Inténtalo más tarde.',
   INVALID_STATUS_TRANSITION: 'Ese cambio de estado no está permitido.',
-  PRE_RESERVATION_REQUIRES_CONVERSION: 'La pre-reserva se crea desde el módulo de pre-reservas.',
+  PRE_RESERVATION_REQUIRES_CONVERSION:
+    'Esta solicitud avanza creando una pre-reserva desde su detalle o desde Pre-reservas.',
   DISCARD_REASON_REQUIRED: 'Indica el motivo para descartar la solicitud.',
   REQUEST_CLOSED: 'La solicitud está cerrada y ya no admite cambios de gestión.',
   ASSIGNEE_NOT_IN_ORGANIZATION: 'El colaborador elegido no está activo en tu organización.',

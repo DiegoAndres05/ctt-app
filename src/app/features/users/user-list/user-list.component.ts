@@ -1,4 +1,3 @@
-import { DatePipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -27,6 +26,7 @@ import {
   type ListQuery,
 } from '../../../shared/components/data-table/list-query';
 import { UserService, type UserListRow } from '../services/user.service';
+import { AppDatePipe } from '../../../shared/format/dates';
 
 /**
  * Organization roster. Admin-only via `roleGuard`; last access comes from `login_success`.
@@ -34,7 +34,7 @@ import { UserService, type UserListRow } from '../services/user.service';
 @Component({
   selector: 'app-user-list',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, RouterLink, DataTableComponent],
+  imports: [RouterLink, DataTableComponent, AppDatePipe],
   template: `
     <app-data-table
       title="Usuarios"
@@ -106,7 +106,7 @@ import { UserService, type UserListRow } from '../services/user.service';
                   · cambio de contraseña pendiente
                 }
               </td>
-              <td>{{ user.last_access_at ? (user.last_access_at | date: 'short') : '—' }}</td>
+              <td>{{ user.last_access_at | appDate: 'datetime' }}</td>
             </tr>
           }
         </tbody>

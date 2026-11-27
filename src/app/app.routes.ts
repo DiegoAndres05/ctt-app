@@ -15,11 +15,13 @@ import { unsavedChangesGuard } from './shared/components/unsaved-changes.guard';
 const publicRoutes: Routes = [
   {
     path: 'login',
+    title: 'Iniciar sesión',
     loadComponent: () =>
       import('./features/auth/login/login.component').then((m) => m.LoginComponent),
   },
   {
     path: 'register',
+    title: 'Registrar agencia',
     loadComponent: () =>
       import('./features/auth/register/register.component').then((m) => m.RegisterComponent),
   },
@@ -27,6 +29,8 @@ const publicRoutes: Routes = [
   // resolves the opaque token and returns no customer data (contracts §4 and §6).
   {
     path: 'q/:token',
+    title: 'Propuesta de viaje',
+    data: { titleSuffix: false },
     loadComponent: () =>
       import('./features/public-quotation/public-quotation.component').then(
         (m) => m.PublicQuotationComponent,
@@ -34,6 +38,8 @@ const publicRoutes: Routes = [
   },
   {
     path: 'r/:token',
+    title: 'Voucher de viaje',
+    data: { titleSuffix: false },
     loadComponent: () =>
       import('./features/public-voucher/public-voucher.component').then(
         (m) => m.PublicVoucherComponent,
@@ -50,6 +56,7 @@ const protectedRoutes: Routes = [
   {
     path: 'change-password',
     canActivate: [authGuard, passwordChangeGuard],
+    title: 'Cambiar contraseña',
     loadComponent: () =>
       import('./features/auth/change-password/change-password.component').then(
         (m) => m.ChangePasswordComponent,
@@ -63,6 +70,7 @@ const protectedRoutes: Routes = [
     children: [
       {
         path: 'dashboard',
+        title: 'Dashboard',
         loadComponent: () =>
           import('./features/dashboard/dashboard.component').then((m) => m.DashboardComponent),
       },
@@ -73,6 +81,7 @@ const protectedRoutes: Routes = [
           { path: '', pathMatch: 'full', redirectTo: 'funnel' },
           {
             path: 'funnel',
+            title: 'Reporte de embudo',
             loadComponent: () =>
               import('./features/analytics/funnel/funnel-report.component').then(
                 (m) => m.FunnelReportComponent,
@@ -81,6 +90,7 @@ const protectedRoutes: Routes = [
           {
             path: 'ops',
             canActivate: [roleGuard('operator')],
+            title: 'Reporte de tiempos',
             loadComponent: () =>
               import('./features/analytics/ops/ops-report.component').then(
                 (m) => m.OpsReportComponent,
@@ -89,6 +99,7 @@ const protectedRoutes: Routes = [
           {
             path: 'products',
             canActivate: [roleGuard('operator')],
+            title: 'Reporte de productos',
             loadComponent: () =>
               import('./features/analytics/sales/sales-report.component').then(
                 (m) => m.SalesReportComponent,
@@ -107,6 +118,7 @@ const protectedRoutes: Routes = [
               {
                 path: '',
                 pathMatch: 'full',
+                title: 'Solicitudes',
                 loadComponent: () =>
                   import('./features/sales/requests/request-list/request-list.component').then(
                     (m) => m.RequestListComponent,
@@ -115,6 +127,7 @@ const protectedRoutes: Routes = [
               {
                 path: 'new',
                 canDeactivate: [unsavedChangesGuard],
+                title: 'Nueva solicitud',
                 loadComponent: () =>
                   import('./features/sales/requests/request-intake/request-intake.component').then(
                     (m) => m.RequestIntakeComponent,
@@ -122,6 +135,7 @@ const protectedRoutes: Routes = [
               },
               {
                 path: ':id',
+                title: 'Solicitud',
                 loadComponent: () =>
                   import('./features/sales/requests/request-detail/request-detail.component').then(
                     (m) => m.RequestDetailComponent,
@@ -136,6 +150,7 @@ const protectedRoutes: Routes = [
               {
                 path: '',
                 pathMatch: 'full',
+                title: 'Pre-reservas',
                 loadComponent: () =>
                   import('./features/sales/pre-reservations/pre-reservation-list/pre-reservation-list.component').then(
                     (m) => m.PreReservationListComponent,
@@ -144,6 +159,7 @@ const protectedRoutes: Routes = [
               {
                 path: 'new',
                 canDeactivate: [unsavedChangesGuard],
+                title: 'Nueva pre-reserva',
                 loadComponent: () =>
                   import('./features/sales/pre-reservations/pre-reservation-create/pre-reservation-create.component').then(
                     (m) => m.PreReservationCreateComponent,
@@ -151,6 +167,7 @@ const protectedRoutes: Routes = [
               },
               {
                 path: ':id',
+                title: 'Pre-reserva',
                 loadComponent: () =>
                   import('./features/sales/pre-reservations/pre-reservation-detail/pre-reservation-detail.component').then(
                     (m) => m.PreReservationDetailComponent,
@@ -165,6 +182,7 @@ const protectedRoutes: Routes = [
               {
                 path: '',
                 pathMatch: 'full',
+                title: 'Cotizaciones',
                 loadComponent: () =>
                   import('./features/sales/quotations/quotation-list/quotation-list.component').then(
                     (m) => m.QuotationListComponent,
@@ -173,6 +191,7 @@ const protectedRoutes: Routes = [
               {
                 path: 'new',
                 canDeactivate: [unsavedChangesGuard],
+                title: 'Nueva cotización',
                 loadComponent: () =>
                   import('./features/sales/quotations/quotation-editor/quotation-editor.component').then(
                     (m) => m.QuotationEditorComponent,
@@ -181,6 +200,7 @@ const protectedRoutes: Routes = [
               {
                 path: ':versionId',
                 canDeactivate: [unsavedChangesGuard],
+                title: 'Cotización',
                 loadComponent: () =>
                   import('./features/sales/quotations/quotation-editor/quotation-editor.component').then(
                     (m) => m.QuotationEditorComponent,
@@ -195,6 +215,7 @@ const protectedRoutes: Routes = [
               {
                 path: '',
                 pathMatch: 'full',
+                title: 'Reservas',
                 loadComponent: () =>
                   import('./features/sales/reservations/reservation-list/reservation-list.component').then(
                     (m) => m.ReservationListComponent,
@@ -203,6 +224,7 @@ const protectedRoutes: Routes = [
               {
                 path: 'new',
                 canDeactivate: [unsavedChangesGuard],
+                title: 'Confirmar reserva',
                 loadComponent: () =>
                   import('./features/sales/reservations/reservation-confirm/reservation-confirm.component').then(
                     (m) => m.ReservationConfirmComponent,
@@ -210,6 +232,7 @@ const protectedRoutes: Routes = [
               },
               {
                 path: ':id',
+                title: 'Reserva',
                 loadComponent: () =>
                   import('./features/sales/reservations/reservation-detail/reservation-detail.component').then(
                     (m) => m.ReservationDetailComponent,
@@ -220,6 +243,7 @@ const protectedRoutes: Routes = [
           {
             path: 'verification',
             canActivate: [roleGuard('operator')],
+            title: 'Verificación de disponibilidad',
             loadComponent: () =>
               import('./features/sales/verification/verification-queue/verification-queue.component').then(
                 (m) => m.VerificationQueueComponent,
@@ -231,6 +255,7 @@ const protectedRoutes: Routes = [
               {
                 path: '',
                 pathMatch: 'full',
+                title: 'Clientes',
                 loadComponent: () =>
                   import('./features/sales/customers/customer-list/customer-list.component').then(
                     (m) => m.CustomerListComponent,
@@ -239,6 +264,7 @@ const protectedRoutes: Routes = [
               {
                 path: ':id',
                 canDeactivate: [unsavedChangesGuard],
+                title: 'Cliente',
                 loadComponent: () =>
                   import('./features/sales/customers/customer-detail/customer-detail.component').then(
                     (m) => m.CustomerDetailComponent,
@@ -258,6 +284,7 @@ const protectedRoutes: Routes = [
               {
                 path: '',
                 pathMatch: 'full',
+                title: 'Usuarios',
                 loadComponent: () =>
                   import('./features/users/user-list/user-list.component').then(
                     (m) => m.UserListComponent,
@@ -266,6 +293,7 @@ const protectedRoutes: Routes = [
               {
                 path: 'new',
                 canDeactivate: [unsavedChangesGuard],
+                title: 'Nuevo usuario',
                 loadComponent: () =>
                   import('./features/users/user-create/user-create.component').then(
                     (m) => m.UserCreateComponent,
@@ -273,6 +301,7 @@ const protectedRoutes: Routes = [
               },
               {
                 path: ':id',
+                title: 'Usuario',
                 loadComponent: () =>
                   import('./features/users/user-detail/user-detail.component').then(
                     (m) => m.UserDetailComponent,
@@ -283,13 +312,25 @@ const protectedRoutes: Routes = [
           {
             path: 'roles',
             canActivate: [roleGuard('admin')],
+            title: 'Roles y permisos',
             loadComponent: () =>
               import('./features/users/roles/roles-matrix.component').then(
                 (m) => m.RolesMatrixComponent,
               ),
           },
           {
+            // Organization-wide terms template (audit B-21): moved here from each quotation.
+            path: 'quotation-terms',
+            canDeactivate: [unsavedChangesGuard],
+            title: 'Condiciones de cotización',
+            loadComponent: () =>
+              import('./features/sales/quotations/quotation-terms/quotation-terms.component').then(
+                (m) => m.QuotationTermsComponent,
+              ),
+          },
+          {
             path: 'audit',
+            title: 'Auditoría',
             loadComponent: () =>
               import('./features/audit/audit-log/audit-log.component').then(
                 (m) => m.AuditLogComponent,
@@ -308,6 +349,7 @@ const protectedRoutes: Routes = [
                 path: '',
                 pathMatch: 'full',
                 data: { productType: 'experience' },
+                title: 'Experiencias',
                 loadComponent: () =>
                   import('./features/catalog/products/product-list/product-list.component').then(
                     (m) => m.ProductListComponent,
@@ -318,6 +360,7 @@ const protectedRoutes: Routes = [
                 canActivate: [roleGuard('operator')],
                 canDeactivate: [unsavedChangesGuard],
                 data: { productType: 'experience' },
+                title: 'Nueva experiencia',
                 loadComponent: () =>
                   import('./features/catalog/products/product-editor/product-editor.component').then(
                     (m) => m.ProductEditorComponent,
@@ -327,6 +370,7 @@ const protectedRoutes: Routes = [
                 path: ':id',
                 canDeactivate: [unsavedChangesGuard],
                 data: { productType: 'experience' },
+                title: 'Experiencia',
                 loadComponent: () =>
                   import('./features/catalog/products/product-editor/product-editor.component').then(
                     (m) => m.ProductEditorComponent,
@@ -342,6 +386,7 @@ const protectedRoutes: Routes = [
                 path: '',
                 pathMatch: 'full',
                 data: { productType: 'accommodation' },
+                title: 'Alojamientos',
                 loadComponent: () =>
                   import('./features/catalog/products/product-list/product-list.component').then(
                     (m) => m.ProductListComponent,
@@ -352,6 +397,7 @@ const protectedRoutes: Routes = [
                 canActivate: [roleGuard('operator')],
                 canDeactivate: [unsavedChangesGuard],
                 data: { productType: 'accommodation' },
+                title: 'Nuevo alojamiento',
                 loadComponent: () =>
                   import('./features/catalog/products/product-editor/product-editor.component').then(
                     (m) => m.ProductEditorComponent,
@@ -361,6 +407,7 @@ const protectedRoutes: Routes = [
                 path: ':id',
                 canDeactivate: [unsavedChangesGuard],
                 data: { productType: 'accommodation' },
+                title: 'Alojamiento',
                 loadComponent: () =>
                   import('./features/catalog/products/product-editor/product-editor.component').then(
                     (m) => m.ProductEditorComponent,
@@ -375,6 +422,7 @@ const protectedRoutes: Routes = [
               {
                 path: '',
                 pathMatch: 'full',
+                title: 'Paquetes',
                 loadComponent: () =>
                   import('./features/catalog/packages/package-list/package-list.component').then(
                     (m) => m.PackageListComponent,
@@ -384,6 +432,7 @@ const protectedRoutes: Routes = [
                 path: 'new',
                 canActivate: [roleGuard('operator')],
                 canDeactivate: [unsavedChangesGuard],
+                title: 'Nuevo paquete',
                 loadComponent: () =>
                   import('./features/catalog/packages/package-builder/package-builder.component').then(
                     (m) => m.PackageBuilderComponent,
@@ -392,6 +441,7 @@ const protectedRoutes: Routes = [
               {
                 path: ':id',
                 canDeactivate: [unsavedChangesGuard],
+                title: 'Paquete',
                 loadComponent: () =>
                   import('./features/catalog/packages/package-builder/package-builder.component').then(
                     (m) => m.PackageBuilderComponent,
@@ -407,6 +457,7 @@ const protectedRoutes: Routes = [
               {
                 path: '',
                 pathMatch: 'full',
+                title: 'Blog',
                 loadComponent: () =>
                   import('./features/blog/blog-list/blog-list.component').then(
                     (m) => m.BlogListComponent,
@@ -415,6 +466,7 @@ const protectedRoutes: Routes = [
               {
                 path: ':id',
                 canDeactivate: [unsavedChangesGuard],
+                title: 'Artículo del blog',
                 loadComponent: () =>
                   import('./features/blog/blog-editor/blog-editor.component').then(
                     (m) => m.BlogEditorComponent,
@@ -429,6 +481,7 @@ const protectedRoutes: Routes = [
               {
                 path: '',
                 pathMatch: 'full',
+                title: 'Ajustes del catálogo',
                 loadComponent: () =>
                   import('./features/catalog/catalog-settings/catalog-settings.component').then(
                     (m) => m.CatalogSettingsComponent,
@@ -437,6 +490,7 @@ const protectedRoutes: Routes = [
               {
                 path: 'categories',
                 canDeactivate: [unsavedChangesGuard],
+                title: 'Categorías',
                 loadComponent: () =>
                   import('./features/catalog/categories/category-list.component').then(
                     (m) => m.CategoryListComponent,
@@ -445,6 +499,7 @@ const protectedRoutes: Routes = [
               {
                 path: 'public-categories',
                 canDeactivate: [unsavedChangesGuard],
+                title: 'Categorías públicas',
                 loadComponent: () =>
                   import('./features/catalog/public-categories/public-categories.component').then(
                     (m) => m.PublicCategoriesComponent,
@@ -456,6 +511,7 @@ const protectedRoutes: Routes = [
                   {
                     path: '',
                     pathMatch: 'full',
+                    title: 'Adicionales',
                     loadComponent: () =>
                       import('./features/catalog/addons/addon-list/addon-list.component').then(
                         (m) => m.AddonListComponent,
@@ -464,6 +520,7 @@ const protectedRoutes: Routes = [
                   {
                     path: 'new',
                     canDeactivate: [unsavedChangesGuard],
+                    title: 'Nuevo adicional',
                     loadComponent: () =>
                       import('./features/catalog/addons/addon-form/addon-form.component').then(
                         (m) => m.AddonFormComponent,
@@ -472,6 +529,7 @@ const protectedRoutes: Routes = [
                   {
                     path: ':id',
                     canDeactivate: [unsavedChangesGuard],
+                    title: 'Adicional',
                     loadComponent: () =>
                       import('./features/catalog/addons/addon-form/addon-form.component').then(
                         (m) => m.AddonFormComponent,
@@ -482,6 +540,7 @@ const protectedRoutes: Routes = [
               {
                 path: 'public-taxonomies',
                 canDeactivate: [unsavedChangesGuard],
+                title: 'Tipos y amenidades',
                 loadComponent: () =>
                   import('./features/catalog/public-taxonomies/public-taxonomies.component').then(
                     (m) => m.PublicTaxonomiesComponent,
@@ -490,6 +549,7 @@ const protectedRoutes: Routes = [
               {
                 path: 'public-profile',
                 canDeactivate: [unsavedChangesGuard],
+                title: 'Perfil público',
                 loadComponent: () =>
                   import('./features/catalog/public-profile/public-profile.component').then(
                     (m) => m.PublicProfileComponent,
@@ -498,6 +558,7 @@ const protectedRoutes: Routes = [
               {
                 path: 'public-key',
                 canActivate: [roleGuard('admin')],
+                title: 'Clave pública',
                 loadComponent: () =>
                   import('./features/catalog/public-key/public-key.component').then(
                     (m) => m.PublicKeyComponent,
@@ -506,6 +567,7 @@ const protectedRoutes: Routes = [
               {
                 path: 'blog-migration',
                 canActivate: [roleGuard('admin')],
+                title: 'Migración del blog',
                 loadComponent: () =>
                   import('./features/blog/blog-migration/blog-migration.component').then(
                     (m) => m.BlogMigrationComponent,
@@ -514,6 +576,7 @@ const protectedRoutes: Routes = [
               {
                 path: 'cutover',
                 canActivate: [roleGuard('admin')],
+                title: 'Publicación del sitio',
                 loadComponent: () =>
                   import('./features/catalog/public-cutover/public-cutover.component').then(
                     (m) => m.PublicCutoverComponent,

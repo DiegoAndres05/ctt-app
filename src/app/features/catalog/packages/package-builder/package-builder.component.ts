@@ -55,7 +55,7 @@ interface BuilderItem {
   ],
   template: `
     <div class="editor-layout">
-      <main class="editor-main">
+      <div class="editor-main">
         <app-back-link to="/cms/packages" label="Volver a paquetes" />
 
         @if (loading()) {
@@ -179,7 +179,7 @@ interface BuilderItem {
             </form>
           }
         }
-      </main>
+      </div>
       <aside class="preview-column">
         <div class="locale-toggle" role="group" aria-label="Idioma de la vista previa">
           <button

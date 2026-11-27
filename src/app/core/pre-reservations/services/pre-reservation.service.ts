@@ -294,6 +294,19 @@ export class PreReservationService {
     return (data ?? []) as PreReservationListRow[];
   }
 
+  /** The `pre_reservation_list` row of one pre-reservation (status and request link). */
+  async getListRow(id: string): Promise<PreReservationListRow | null> {
+    const { data, error } = await this.supabase.client
+      .from('pre_reservation_list')
+      .select('*')
+      .eq('id', id)
+      .maybeSingle();
+    if (error) {
+      throw toAppError(error);
+    }
+    return (data as PreReservationListRow | null) ?? null;
+  }
+
   /** Header + relations + every line (withdrawn included) + quote eligibility. */
   async getById(id: string): Promise<PreReservationDetail | null> {
     await this.sweepExpired();

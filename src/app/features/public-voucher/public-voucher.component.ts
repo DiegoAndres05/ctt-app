@@ -1,4 +1,3 @@
-import { DatePipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -10,19 +9,17 @@ import {
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
 import { toAppError, type AppError } from '../../core/error/error-handler';
-import {
-  RESERVATION_STATUS_LABELS,
-  type PublicVoucher,
-  type ReservationStatus,
-} from '../../core/reservations/models/reservation.model';
+import type { PublicVoucher } from '../../core/reservations/models/reservation.model';
 import { ReservationService } from '../../core/reservations/services/reservation.service';
 import { AlertComponent } from '../../shared/components/alert/alert.component';
 import { SpinnerComponent } from '../../shared/components/spinner/spinner.component';
+import { formatDateRange } from '../../shared/format/dates';
+import { StatusBadgeComponent } from '../../shared/components/status-badge/status-badge.component';
 
 @Component({
   selector: 'app-public-voucher',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, AlertComponent, SpinnerComponent],
+  imports: [AlertComponent, SpinnerComponent, StatusBadgeComponent],
   template: `
     <main class="public-page">
       <article class="voucher">
@@ -33,14 +30,11 @@ import { SpinnerComponent } from '../../shared/components/spinner/spinner.compon
         } @else if (voucher(); as data) {
           @if (data.available) {
             <header>
-              <h1>Voucher {{ data.reference }}</h1>
-              <p>{{ statusLabel(data.status) }}</p>
-              <p>
-                {{ data.travel_start_date | date: 'mediumDate' }}
-                @if (data.travel_end_date) {
-                  – {{ data.travel_end_date | date: 'mediumDate' }}
-                }
-              </p>
+              <div class="title-status">
+                <h1>Voucher {{ data.reference }}</h1>
+                <app-status-badge domain="reservation" [status]="data.status" />
+              </div>
+              <p>Viaje: {{ range(data.travel_start_date, data.travel_end_date) }}</p>
             </header>
             <section>
               <h2>Pasajeros</h2>
@@ -55,11 +49,8 @@ import { SpinnerComponent } from '../../shared/components/spinner/spinner.compon
               <ul>
                 @for (item of data.items; track $index) {
                   <li>
-                    {{ item.title }} · {{ item.start_date | date: 'mediumDate' }}
-                    @if (item.end_date) {
-                      – {{ item.end_date | date: 'mediumDate' }}
-                    }
-                    · x{{ item.quantity }}
+                    {{ item.title }} · {{ range(item.start_date, item.end_date) }} · Cantidad:
+                    {{ item.quantity }}
                   </li>
                 }
               </ul>
@@ -98,6 +89,16 @@ import { SpinnerComponent } from '../../shared/components/spinner/spinner.compon
         padding: 0.5rem;
       }
     }
+    @media print {
+      .public-page {
+        display: block;
+        min-height: 0;
+        padding: 0;
+      }
+      .voucher {
+        width: auto;
+      }
+    }
   `,
 })
 export class PublicVoucherComponent {
@@ -107,7 +108,7 @@ export class PublicVoucherComponent {
   protected readonly loading = signal(true);
   protected readonly error = signal<AppError | null>(null);
   protected readonly voucher = signal<PublicVoucher | null>(null);
-  protected readonly statusLabel = (status: ReservationStatus) => RESERVATION_STATUS_LABELS[status];
+  protected readonly range = (start: string, end: string | null) => formatDateRange(start, end);
 
   constructor() {
     effect(() => {

@@ -171,9 +171,21 @@ function buildPayload(draft: OutcomeDraft): VerificationOutcomePayload {
       }
 
       <div class="form-actions">
-        <button class="primary" type="submit" [disabled]="outcomeForm().submitting()">
-          {{ outcomeForm().submitting() ? 'Guardando…' : 'Guardar resultado' }}
-        </button>
+        @if (offerNext()) {
+          <button
+            class="primary"
+            type="submit"
+            data-intent="next"
+            [disabled]="outcomeForm().submitting()"
+          >
+            {{ outcomeForm().submitting() ? 'Guardando…' : 'Guardar y siguiente' }}
+          </button>
+          <button type="submit" [disabled]="outcomeForm().submitting()">Guardar</button>
+        } @else {
+          <button class="primary" type="submit" [disabled]="outcomeForm().submitting()">
+            {{ outcomeForm().submitting() ? 'Guardando…' : 'Guardar resultado' }}
+          </button>
+        }
         <button type="button" (click)="cancelled.emit()">Cancelar</button>
       </div>
     </form>
@@ -195,7 +207,7 @@ function buildPayload(draft: OutcomeDraft): VerificationOutcomePayload {
       align-items: center;
       gap: 0.45rem;
       padding: 0.5rem 0.8rem;
-      border: 1px solid var(--color-border-strong);
+      border: 1px solid var(--color-border-control);
       border-radius: 999px;
       background: var(--color-surface);
       font-weight: 500;
@@ -219,7 +231,13 @@ export class VerificationOutcomeFormComponent {
   private appliedItemId = '';
 
   readonly item = input.required<VerificationQueueRow>();
+  /**
+   * Shows «Guardar y siguiente» (queue, B-32). It records with the same RPC call as «Guardar»
+   * and then emits `savedAndNext` instead of `saved`, so the parent opens the next line.
+   */
+  readonly offerNext = input(false);
   readonly saved = output<RecordOutcomeResult>();
+  readonly savedAndNext = output<RecordOutcomeResult>();
   readonly cancelled = output<void>();
 
   protected readonly outcomeStatuses = OUTCOME_STATUSES;
@@ -315,13 +333,19 @@ export class VerificationOutcomeFormComponent {
   protected async onSubmit(event: Event): Promise<void> {
     event.preventDefault();
     this.error.set(null);
+    const submitter = (event as SubmitEvent).submitter as HTMLElement | null;
+    const next = this.offerNext() && submitter?.dataset['intent'] === 'next';
     await submit(this.outcomeForm, async () => {
       try {
         const result = await this.verifications.record(
           this.item().item_id,
           buildPayload(this.draft()),
         );
-        this.saved.emit(result);
+        if (next) {
+          this.savedAndNext.emit(result);
+        } else {
+          this.saved.emit(result);
+        }
       } catch (failure) {
         this.error.set(toAppError(failure));
       }

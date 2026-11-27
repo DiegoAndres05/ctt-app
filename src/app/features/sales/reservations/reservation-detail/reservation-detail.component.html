@@ -1,0 +1,489 @@
+<div class="stack">
+  @if (loading()) {
+    <app-back-link to="/sales/reservations" label="Volver a reservas" />
+    <app-spinner label="Cargando reserva…" />
+  } @else if (detail(); as current) {
+    <app-page-header
+      eyebrow="Reserva"
+      [title]="current.reference"
+      backTo="/sales/reservations"
+      backLabel="Volver a reservas"
+    >
+      <app-status-badge pageBadges domain="reservation" [status]="current.status" />
+      @if (hasBalanceDue(current)) {
+        <app-status-badge
+          pageBadges
+          [label]="derived.balanceDue.label"
+          [tone]="derived.balanceDue.tone"
+        />
+      }
+      <p pageMeta class="meta-line">
+        <span>Versión {{ current.version_number }}</span>
+        <span>{{ travelDates(current) }}</span>
+        <span>{{ travellers() }}</span>
+        @if (customer(); as person) {
+          <span>
+            Cliente:
+            <a [routerLink]="['/sales/customers', person.id]">{{ person.name }}</a>
+          </span>
+        }
+      </p>
+      @if (primary(); as action) {
+        <button
+          pageActions
+          type="button"
+          class="primary"
+          [disabled]="saving()"
+          [attr.aria-busy]="saving() ? 'true' : null"
+          (click)="onPrimary()"
+        >
+          {{ action.label }}
+        </button>
+      }
+      <app-action-menu pageActions>
+        @if (primary()?.id !== 'reservation.record-payment') {
+          <button type="button" class="menu-item" (click)="openDrawer('payment')">
+            Registrar abono
+          </button>
+        }
+        <button type="button" class="menu-item" [disabled]="saving()" (click)="onCopyWhatsapp()">
+          Copiar voucher para WhatsApp
+        </button>
+        <button type="button" class="menu-item" (click)="onPrint()">Imprimir</button>
+      </app-action-menu>
+      @if (trail().length > 0) {
+        <app-case-timeline pageTimeline [nodes]="trail()" />
+      }
+    </app-page-header>
+
+    @if (error(); as failure) {
+      @if (!drawer() && !cancelDialogOpen() && !voidDialogOpen()) {
+        <app-alert kind="error">{{ failure.message }}</app-alert>
+      }
+    }
+
+    <div class="detail-layout">
+      <div>
+        <section class="section" aria-labelledby="services-title">
+          <h2 id="services-title">Servicios y proveedores</h2>
+          <ul class="services">
+            @for (item of current.items; track item.id) {
+              <li class="service">
+                <div class="service-info">
+                  <h3>{{ item.item_label }}</h3>
+                  <p class="meta">
+                    <span>{{ itemDates(item) }}</span>
+                    <app-status-badge domain="reservation-ops" [status]="item.ops_status" />
+                    @if (item.provider_notified_at) {
+                      <span
+                        >Orden enviada {{ item.provider_notified_at | appDate: 'datetime' }}</span
+                      >
+                    }
+                  </p>
+                </div>
+                @if (canOperate()) {
+                  <div class="actions service-actions">
+                    <button type="button" (click)="onCopyOrder(item)" [disabled]="saving()">
+                      Copiar orden
+                    </button>
+                    <button type="button" (click)="onMarkSent(item)" [disabled]="saving()">
+                      Marcar enviada
+                    </button>
+                    <button
+                      type="button"
+                      class="link"
+                      (click)="openDrawer('reassign', item)"
+                      [disabled]="saving()"
+                    >
+                      Reasignar proveedor…
+                    </button>
+                  </div>
+                }
+              </li>
+            }
+          </ul>
+        </section>
+
+        <section class="section" aria-labelledby="passengers-title">
+          <h2 id="passengers-title">Pasajeros</h2>
+          <ul class="plain-list">
+            @for (pax of current.passengers; track pax.id) {
+              <li>
+                <strong>{{ pax.first_name }} {{ pax.last_name }}</strong>
+                <span class="muted">
+                  · {{ documentLabel(pax.document_type) }} {{ pax.document_number }}</span
+                >
+              </li>
+            }
+          </ul>
+        </section>
+
+        <section class="section" aria-labelledby="voucher-title">
+          <h2 id="voucher-title">Voucher</h2>
+          @if (voucherToken(); as token) {
+            <p class="voucher-link">
+              Enlace:
+              <a [href]="publicLink(token)" target="_blank" rel="noopener">{{
+                publicLink(token)
+              }}</a>
+            </p>
+          } @else {
+            <app-alert kind="info">
+              El enlace del voucher se mostró al confirmar. Un administrador puede reemitirlo.
+            </app-alert>
+            @if (isAdmin()) {
+              <div class="actions">
+                <button type="button" (click)="onRotate()" [disabled]="saving()">
+                  Reemitir voucher
+                </button>
+              </div>
+            }
+          }
+          <div class="actions">
+            <button type="button" (click)="onCopyWhatsapp()" [disabled]="saving()">
+              Copiar para WhatsApp
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <aside>
+        <section class="section" aria-labelledby="payments-title">
+          <div class="section-head">
+            <h2 id="payments-title">Pagos</h2>
+            @if (primary()?.id !== 'reservation.record-payment') {
+              <button type="button" (click)="openDrawer('payment')" [disabled]="saving()">
+                Registrar abono
+              </button>
+            }
+          </div>
+          <dl class="totals">
+            <div>
+              <dt>Total</dt>
+              <dd>{{ current.total | money: current.currency }}</dd>
+            </div>
+            <div>
+              <dt>Pagado</dt>
+              <dd>{{ current.paid_total | money: current.currency }}</dd>
+            </div>
+            <div [class.due]="hasBalanceDue(current)">
+              <dt>Saldo</dt>
+              <dd>{{ current.balance | money: current.currency }}</dd>
+            </div>
+          </dl>
+
+          <h3>Abonos</h3>
+          @if (payments().length === 0) {
+            <p class="hint">Todavía no hay abonos registrados.</p>
+          } @else {
+            <ul class="payments">
+              @for (payment of payments(); track payment.id) {
+                <li>
+                  <div class="payment-row">
+                    <span class="num payment-amount">{{
+                      payment.amount | money: payment.currency
+                    }}</span>
+                    <span class="muted">{{ payment.paid_on | appDate }}</span>
+                  </div>
+                  <p class="hint">
+                    {{ methodLabel(payment.method) }}
+                    @if (payment.transfer_reference) {
+                      · Ref. {{ payment.transfer_reference }}
+                    }
+                  </p>
+                  @if (payment.receipt_path) {
+                    <button
+                      type="button"
+                      class="link"
+                      [disabled]="openingReceipt() === payment.id"
+                      (click)="onOpenReceipt(payment)"
+                    >
+                      Ver comprobante
+                    </button>
+                  }
+                </li>
+              }
+            </ul>
+          }
+        </section>
+      </aside>
+    </div>
+
+    @if (!isTerminal() || isAdmin()) {
+      <section class="section danger-zone" aria-labelledby="danger-zone-title">
+        <h2 id="danger-zone-title">Zona de peligro</h2>
+        @if (!isTerminal()) {
+          <div class="danger-row">
+            <div>
+              <p class="danger-title">Nueva versión (fechas)</p>
+              <p class="hint">
+                Crea otra versión con fechas nuevas; conserva el total y los pagos. La actual queda
+                «Superada».
+              </p>
+            </div>
+            <button type="button" (click)="openDrawer('version')" [disabled]="saving()">
+              Nueva versión…
+            </button>
+          </div>
+          <div class="danger-row">
+            <div>
+              <p class="danger-title">Cancelar reserva</p>
+              <p class="hint">La reserva pasa a «Cancelada». No se puede deshacer.</p>
+            </div>
+            <button class="danger" type="button" (click)="openCancel()" [disabled]="saving()">
+              Cancelar reserva…
+            </button>
+          </div>
+        }
+        @if (isAdmin()) {
+          <div class="danger-row">
+            <div>
+              <p class="danger-title">Anular voucher</p>
+              <p class="hint">El enlace público actual deja de funcionar.</p>
+            </div>
+            <button class="danger" type="button" (click)="openVoid()" [disabled]="saving()">
+              Anular voucher…
+            </button>
+          </div>
+        }
+      </section>
+    }
+
+    <app-drawer
+      [open]="drawer() === 'payment'"
+      title="Registrar abono"
+      [description]="
+        'Reserva ' + current.reference + ' · saldo ' + (current.balance | money: current.currency)
+      "
+      [busy]="saving()"
+      (closed)="closeDrawer()"
+    >
+      @if (error(); as failure) {
+        <app-alert kind="error">{{ failure.message }}</app-alert>
+      }
+      <form
+        id="payment-form"
+        class="form-grid"
+        (submit)="$event.preventDefault(); onRecordPayment()"
+      >
+        <div class="field">
+          <label for="pay-amount">Monto ({{ current.currency }})</label>
+          <input
+            id="pay-amount"
+            type="number"
+            min="0.01"
+            step="0.01"
+            inputmode="decimal"
+            [value]="payAmount()"
+            (input)="payAmount.set($any($event.target).value)"
+          />
+        </div>
+        <div class="field">
+          <label for="pay-on">Fecha de pago</label>
+          <input
+            id="pay-on"
+            type="date"
+            [value]="payOn()"
+            (input)="payOn.set($any($event.target).value)"
+          />
+        </div>
+        <div class="field">
+          <label for="pay-method">Método</label>
+          <select
+            id="pay-method"
+            [value]="payMethod()"
+            (change)="payMethod.set($any($event.target).value)"
+          >
+            @for (option of methods; track option) {
+              <option [value]="option">{{ methodLabel(option) }}</option>
+            }
+          </select>
+        </div>
+        <div class="field">
+          <label for="pay-ref">Referencia</label>
+          <input id="pay-ref" [value]="payRef()" (input)="payRef.set($any($event.target).value)" />
+        </div>
+        <div class="field span-all">
+          <label for="pay-receipt">Comprobante</label>
+          <input id="pay-receipt" type="file" (change)="onReceipt($event)" />
+        </div>
+      </form>
+      <button drawerActions type="button" (click)="closeDrawer()" [disabled]="saving()">
+        Volver
+      </button>
+      <button
+        drawerActions
+        type="submit"
+        form="payment-form"
+        class="primary"
+        [disabled]="saving()"
+        [attr.aria-busy]="saving() ? 'true' : null"
+      >
+        {{ saving() ? 'Registrando…' : 'Registrar abono' }}
+      </button>
+    </app-drawer>
+
+    <app-drawer
+      [open]="drawer() === 'version'"
+      title="Nueva versión (fechas)"
+      description="Se conserva el total y los pagos de la familia. La versión actual no se edita: queda «Superada»."
+      [busy]="saving()"
+      (closed)="closeDrawer()"
+    >
+      @if (error(); as failure) {
+        <app-alert kind="error">{{ failure.message }}</app-alert>
+      }
+      <form
+        id="version-form"
+        class="version-list"
+        (submit)="$event.preventDefault(); onNewVersion()"
+      >
+        @for (item of versionItems(); track item.id; let i = $index) {
+          <div class="field">
+            <label [for]="'version-start-' + item.id">{{ item.item_label }} · inicio</label>
+            <input
+              type="date"
+              [id]="'version-start-' + item.id"
+              [value]="item.start_date"
+              (input)="patchItemDate(i, 'start_date', $any($event.target).value)"
+            />
+          </div>
+        }
+      </form>
+      <button drawerActions type="button" (click)="closeDrawer()" [disabled]="saving()">
+        Volver
+      </button>
+      <button drawerActions type="submit" form="version-form" class="primary" [disabled]="saving()">
+        Crear versión
+      </button>
+    </app-drawer>
+
+    <app-drawer
+      [open]="drawer() === 'reassign'"
+      title="Reasignar proveedor"
+      [description]="reassignItem()?.item_label ?? null"
+      [busy]="saving()"
+      (closed)="closeDrawer()"
+    >
+      @if (error(); as failure) {
+        <app-alert kind="error">{{ failure.message }}</app-alert>
+      }
+      <form
+        id="reassign-form"
+        class="version-list"
+        (submit)="$event.preventDefault(); onReassign()"
+      >
+        <div class="field">
+          <label for="reassign-provider">Nuevo proveedor</label>
+          <select
+            id="reassign-provider"
+            [value]="reassignTarget()"
+            (change)="reassignTarget.set($any($event.target).value)"
+          >
+            <option value="">Elige…</option>
+            @for (provider of providers(); track provider.id) {
+              <option [value]="provider.id">{{ provider.name }}</option>
+            }
+          </select>
+        </div>
+        <div class="field">
+          <label for="reassign-reason">Motivo de reasignación</label>
+          <textarea
+            id="reassign-reason"
+            rows="3"
+            [value]="reassignReason()"
+            (input)="reassignReason.set($any($event.target).value)"
+          ></textarea>
+        </div>
+      </form>
+      <button drawerActions type="button" (click)="closeDrawer()" [disabled]="saving()">
+        Volver
+      </button>
+      <button
+        drawerActions
+        type="submit"
+        form="reassign-form"
+        class="primary"
+        [disabled]="saving() || !reassignTarget()"
+      >
+        Reasignar
+      </button>
+    </app-drawer>
+
+    <app-confirm-dialog
+      [open]="cancelDialogOpen()"
+      [title]="'¿Cancelar la reserva ' + current.reference + '?'"
+      confirmLabel="Cancelar reserva"
+      cancelLabel="Volver sin cancelar"
+      [busy]="saving()"
+      [confirmDisabled]="!canSubmitCancel()"
+      (confirmed)="onCancel()"
+      (dismissed)="cancelDialogOpen.set(false)"
+    >
+      <dl class="facts">
+        <div>
+          <dt>Estado actual</dt>
+          <dd><app-status-badge domain="reservation" [status]="current.status" /></dd>
+        </div>
+        <div>
+          <dt>Pagado</dt>
+          <dd class="num">{{ current.paid_total | money: current.currency }}</dd>
+        </div>
+      </dl>
+      @if (error(); as failure) {
+        <app-alert kind="error">{{ failure.message }}</app-alert>
+      }
+      <app-alert kind="warning">
+        La reserva pasará a «Cancelada» y no se podrá reactivar.
+      </app-alert>
+      <div class="field">
+        <label class="req" for="cancel-reason">Motivo</label>
+        <textarea
+          id="cancel-reason"
+          maxlength="500"
+          aria-describedby="cancel-reason-hint"
+          [value]="cancelReason()"
+          (input)="cancelReason.set($any($event.target).value)"
+        ></textarea>
+        <p class="hint" id="cancel-reason-hint">
+          Obligatorio, hasta 500 caracteres ({{ cancelReason().trim().length }}/500).
+        </p>
+      </div>
+      @if (current.status === 'in_progress') {
+        <div class="field">
+          <label class="req" for="cancel-contingency">Informe de contingencia</label>
+          <textarea
+            id="cancel-contingency"
+            [value]="contingency()"
+            (input)="contingency.set($any($event.target).value)"
+          ></textarea>
+          <p class="hint">Obligatorio para cancelar una reserva en ejecución.</p>
+        </div>
+      }
+    </app-confirm-dialog>
+
+    <app-confirm-dialog
+      [open]="voidDialogOpen()"
+      title="¿Anular el voucher?"
+      confirmLabel="Anular voucher"
+      [busy]="saving()"
+      (confirmed)="onVoid()"
+      (dismissed)="voidDialogOpen.set(false)"
+    >
+      @if (error(); as failure) {
+        <app-alert kind="error">{{ failure.message }}</app-alert>
+      }
+      <p>
+        El enlace público del voucher de {{ current.reference }} dejará de funcionar para el
+        viajero. Para enviar uno nuevo habrá que reemitirlo.
+      </p>
+    </app-confirm-dialog>
+  } @else {
+    <app-back-link to="/sales/reservations" label="Volver a reservas" />
+    @if (error(); as failure) {
+      <app-alert kind="error">{{ failure.message }}</app-alert>
+    } @else {
+      <app-alert kind="warning">No se encontró la reserva.</app-alert>
+    }
+  }
+</div>

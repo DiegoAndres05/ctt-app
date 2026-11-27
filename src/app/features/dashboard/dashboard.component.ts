@@ -34,14 +34,9 @@ import { toAppError, type AppError } from '../../core/error/error-handler';
 import { AlertComponent } from '../../shared/components/alert/alert.component';
 import { SpinnerComponent } from '../../shared/components/spinner/spinner.component';
 import { monthStart, today } from '../analytics/funnel/funnel-report.component';
-
-/** Cards on the home screen. Verified is the operational bottleneck; confirmed is the outcome. */
-const KPI_STAGES: readonly { stage: FunnelStageId; emphasis?: boolean }[] = [
-  { stage: 'requests' },
-  { stage: 'verified' },
-  { stage: 'quotations_issued' },
-  { stage: 'reservations_confirmed', emphasis: true },
-];
+import { formatMoney } from '../../shared/format/money';
+import { formatHours } from '../../shared/format/labels';
+import { dashboardPlan, kpiCaption } from './dashboard-plan';
 
 const ATTENTION_LIMIT = 5;
 
@@ -65,8 +60,8 @@ const ATTENTION_LIMIT = 5;
           }
         </div>
         <div class="actions">
-          <a class="btn primary" routerLink="/sales/requests/new">Nueva solicitud</a>
-          <a class="btn" routerLink="/reports/funnel">Ver embudo</a>
+          <a class="btn primary" [routerLink]="plan().primary.path">{{ plan().primary.label }}</a>
+          <a class="btn" [routerLink]="plan().secondary.path">{{ plan().secondary.label }}</a>
         </div>
       </header>
 
@@ -112,92 +107,106 @@ const ATTENTION_LIMIT = 5;
           </article>
 
           <div class="side">
-            <article class="card" [class.attention]="stale().length > 0">
-              <header class="card-head">
-                <h2>Atención</h2>
-                <a routerLink="/reports/ops">Tiempos</a>
-              </header>
-              @if (stale().length === 0) {
-                <p class="empty">Nada pendiente de atención.</p>
-              } @else {
-                <ul class="queue">
-                  @for (item of attention(); track item.id) {
-                    <li>
-                      <a [routerLink]="itemPath(item)">{{ item.reference }}</a>
-                      <span>{{ kindLabel(item.kind) }} · {{ statusText(item) }}</span>
-                      <small>{{ ageText(item.age_hours) }}</small>
-                    </li>
+            @for (panel of plan().panels; track panel) {
+              @switch (panel) {
+                @case ('attention') {
+                  <article class="card" [class.attention]="stale().length > 0">
+                    <header class="card-head">
+                      <h2>Requieren atención</h2>
+                      @if (commercial()) {
+                        <a routerLink="/reports/ops">Tiempos</a>
+                      }
+                    </header>
+                    @if (stale().length === 0) {
+                      <p class="empty">Ningún caso lleva días sin movimiento.</p>
+                    } @else {
+                      <ul class="queue">
+                        @for (item of attention(); track item.id) {
+                          <li>
+                            <a [routerLink]="itemPath(item)">{{ item.reference }}</a>
+                            <span>{{ kindLabel(item.kind) }} · {{ statusText(item) }}</span>
+                            <small>Sin movimiento hace {{ age(item.age_hours) }}</small>
+                          </li>
+                        }
+                      </ul>
+                      @if (attentionExtra() > 0) {
+                        @if (commercial()) {
+                          <a class="more" routerLink="/reports/ops"
+                            >{{ attentionExtra() }} más en el reporte de tiempos</a
+                          >
+                        } @else {
+                          <p class="meta more">Y {{ attentionExtra() }} más.</p>
+                        }
+                      }
+                    }
+                  </article>
+                }
+                @case ('income') {
+                  @if (commercial()) {
+                    <article class="card">
+                      <header class="card-head">
+                        <h2>Ingresos</h2>
+                        <a routerLink="/reports/products">Productos</a>
+                      </header>
+                      @if (financeError(); as message) {
+                        <app-alert kind="error">{{ message }}</app-alert>
+                      } @else if (sales().length === 0) {
+                        <p class="empty">Sin importes de reserva en este período.</p>
+                      } @else {
+                        @for (row of sales(); track row.currency) {
+                          <dl class="figures">
+                            <div>
+                              <dt>Ventas netas ({{ row.currency }})</dt>
+                              <dd>{{ money(row.net, row.currency) }}</dd>
+                            </div>
+                            <div>
+                              <dt>Recaudado ({{ row.currency }})</dt>
+                              <dd>{{ money(row.paid_total, row.currency) }}</dd>
+                            </div>
+                            <div>
+                              <dt>Saldo por cobrar ({{ row.currency }})</dt>
+                              <dd>{{ money(row.balance, row.currency) }}</dd>
+                            </div>
+                          </dl>
+                        }
+                      }
+                    </article>
                   }
-                </ul>
-                @if (attentionExtra() > 0) {
-                  <a class="more" routerLink="/reports/ops"
-                    >{{ attentionExtra() }} más en tiempos</a
-                  >
+                }
+                @case ('times') {
+                  <article class="card">
+                    <header class="card-head">
+                      <h2>Tiempos medios del mes</h2>
+                    </header>
+                    @if (times(); as timing) {
+                      @if (noMeasuredTimes(timing)) {
+                        <p class="empty">Todavía no hay tiempos medidos en este período.</p>
+                      } @else {
+                        <dl class="figures">
+                          <div>
+                            <dt>Respuesta a la solicitud</dt>
+                            <dd>{{ duration(timing.avg_request_response_hours) }}</dd>
+                          </div>
+                          <div>
+                            <dt>Verificación</dt>
+                            <dd>{{ duration(timing.avg_verification_hours) }}</dd>
+                          </div>
+                          <div>
+                            <dt>Emisión de cotización</dt>
+                            <dd>{{ duration(timing.avg_quotation_issue_hours) }}</dd>
+                          </div>
+                        </dl>
+                        <p class="meta">
+                          Medido sobre {{ countPhrase(timing.sample_request, 'solicitud', 'solicitudes') }} ·
+                          {{ countPhrase(timing.sample_verification, 'verificación', 'verificaciones') }} ·
+                          {{ countPhrase(timing.sample_quotation, 'cotización', 'cotizaciones') }}
+                        </p>
+                      }
+                    }
+                  </article>
                 }
               }
-            </article>
-
-            @if (commercial()) {
-              <article class="card">
-                <header class="card-head">
-                  <h2>Ingresos</h2>
-                  <a routerLink="/reports/products">Productos</a>
-                </header>
-                @if (financeError(); as message) {
-                  <app-alert kind="error">{{ message }}</app-alert>
-                } @else if (sales().length === 0) {
-                  <p class="empty">Sin importes de reserva en este período.</p>
-                } @else {
-                  @for (row of sales(); track row.currency) {
-                    <dl class="figures">
-                      <div>
-                        <dt>Neto {{ row.currency }}</dt>
-                        <dd>{{ money(row.net, row.currency) }}</dd>
-                      </div>
-                      <div>
-                        <dt>Recaudado</dt>
-                        <dd>{{ money(row.paid_total, row.currency) }}</dd>
-                      </div>
-                      <div>
-                        <dt>Saldo</dt>
-                        <dd>{{ money(row.balance, row.currency) }}</dd>
-                      </div>
-                    </dl>
-                  }
-                }
-              </article>
             }
-
-            <article class="card">
-              <header class="card-head">
-                <h2>Tiempos medios</h2>
-              </header>
-              @if (times(); as timing) {
-                @if (noMeasuredTimes(timing)) {
-                  <p class="empty">Todavía no hay tiempos medidos en este período.</p>
-                } @else {
-                  <dl class="figures">
-                    <div>
-                      <dt>Respuesta a la solicitud</dt>
-                      <dd>{{ hours(timing.avg_request_response_hours) }}</dd>
-                    </div>
-                    <div>
-                      <dt>Verificación</dt>
-                      <dd>{{ hours(timing.avg_verification_hours) }}</dd>
-                    </div>
-                    <div>
-                      <dt>Emisión de cotización</dt>
-                      <dd>{{ hours(timing.avg_quotation_issue_hours) }}</dd>
-                    </div>
-                  </dl>
-                  <p class="meta">
-                    Muestras: {{ timing.sample_request }} solicitudes ·
-                    {{ timing.sample_verification }} verificaciones ·
-                    {{ timing.sample_quotation }} cotizaciones
-                  </p>
-                }
-              }
-            </article>
           </div>
         </div>
 
@@ -232,7 +241,7 @@ const ATTENTION_LIMIT = 5;
     .home {
       display: grid;
       gap: 1rem;
-      color: #1e293b;
+      color: var(--color-text);
     }
     h1,
     h2,
@@ -246,7 +255,7 @@ const ATTENTION_LIMIT = 5;
       align-items: end;
     }
     .eyebrow {
-      color: #0f766e;
+      color: var(--color-primary);
       font-size: 0.9rem;
       font-weight: 600;
     }
@@ -256,7 +265,7 @@ const ATTENTION_LIMIT = 5;
       margin-top: 0.2rem;
     }
     .lede {
-      color: #64748b;
+      color: var(--color-text-muted);
       margin-top: 0.15rem;
     }
     .actions {
@@ -267,7 +276,7 @@ const ATTENTION_LIMIT = 5;
     /* Buttons come from the global system in styles.scss. */
     .kpi:focus-visible,
     .card a:focus-visible {
-      outline: 2px solid #0f766e;
+      outline: var(--focus-ring);
       outline-offset: 2px;
     }
     .kpis {
@@ -277,10 +286,10 @@ const ATTENTION_LIMIT = 5;
     }
     .kpi,
     .card {
-      background: #fff;
-      border: 1px solid #e7edf4;
-      border-radius: 0.75rem;
-      box-shadow: 0 1px 2px rgb(15 23 42 / 4%);
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-container);
+      box-shadow: var(--shadow-raised);
     }
     .kpi {
       display: grid;
@@ -288,7 +297,7 @@ const ATTENTION_LIMIT = 5;
       padding: 0.9rem 1rem 0.8rem;
       text-decoration: none;
       color: inherit;
-      border-bottom: 3px solid #99f6e4;
+      border-bottom: 3px solid var(--color-primary-accent);
     }
     .kpi strong {
       font-size: 1.85rem;
@@ -297,22 +306,22 @@ const ATTENTION_LIMIT = 5;
     }
     .kpi span,
     .kpi small {
-      color: #64748b;
+      color: var(--color-text-muted);
     }
     .kpi small {
       font-size: 0.8rem;
     }
     .kpi.emphasis {
-      background: #0f766e;
-      color: #fff;
-      border-bottom-color: #115e59;
+      background: var(--color-primary);
+      color: var(--fg-on-accent);
+      border-bottom-color: var(--color-primary-hover);
     }
     .kpi.emphasis span,
     .kpi.emphasis small {
-      color: #ccfbf1;
+      color: var(--color-primary-soft);
     }
     .kpi:hover {
-      border-color: #5eead4;
+      border-color: var(--color-primary-border);
     }
     .grid {
       display: grid;
@@ -339,7 +348,7 @@ const ATTENTION_LIMIT = 5;
     }
     .card-head a,
     .more {
-      color: #0f766e;
+      color: var(--color-primary);
       font-weight: 700;
       text-decoration: none;
     }
@@ -376,18 +385,18 @@ const ATTENTION_LIMIT = 5;
     .bar {
       height: 0.55rem;
       margin: 0.4rem 0 0.25rem;
-      background: #f1f5f9;
+      background: var(--color-surface-sunken);
       border-radius: 99px;
       overflow: hidden;
     }
     .card.attention {
-      border-color: #fdba74;
-      box-shadow: inset 3px 0 0 #c2410c;
+      border-color: var(--color-attention-border);
+      box-shadow: inset 3px 0 0 var(--color-attention);
     }
     .bar span {
       display: block;
       height: 100%;
-      background: #0f766e;
+      background: var(--color-primary);
       border-radius: inherit;
     }
     .meta,
@@ -395,7 +404,7 @@ const ATTENTION_LIMIT = 5;
     .queue span,
     .queue small,
     .figures dt {
-      color: #64748b;
+      color: var(--color-text-muted);
     }
     .meta,
     .empty,
@@ -411,10 +420,10 @@ const ATTENTION_LIMIT = 5;
       display: grid;
       gap: 0.1rem;
       padding-bottom: 0.55rem;
-      border-bottom: 1px solid #f1f5f9;
+      border-bottom: 1px solid var(--color-surface-sunken);
     }
     .queue a {
-      color: #0f766e;
+      color: var(--color-primary);
       font-weight: 700;
       text-decoration: none;
     }
@@ -441,7 +450,7 @@ const ATTENTION_LIMIT = 5;
     }
     .detail {
       grid-column: 1;
-      color: #64748b;
+      color: var(--color-text-muted);
       font-size: 0.85rem;
     }
     .rank strong {
@@ -491,6 +500,8 @@ export class DashboardComponent {
   protected readonly organization = signal<string | null>(null);
 
   protected readonly commercial = computed(() => hasRoleAtLeast(this.auth.role(), 'operator'));
+  /** Order and emphasis of cards and panels for the signed-in role (B-24). */
+  protected readonly plan = computed(() => dashboardPlan(this.auth.role()));
   protected readonly name = computed(() => this.auth.profile()?.full_name ?? '');
   protected readonly periodLabel = formatMonth(monthStart());
   protected readonly attention = computed(() => this.stale().slice(0, ATTENTION_LIMIT));
@@ -499,14 +510,14 @@ export class DashboardComponent {
   );
   protected readonly kpis = computed(() => {
     const stages = this.funnel()?.stages ?? [];
-    return KPI_STAGES.map((card) => {
+    return this.plan().kpis.map((card) => {
       const stage = stages.find((item) => item.stage === card.stage);
       return {
         stage: card.stage,
-        emphasis: card.emphasis === true,
+        emphasis: card.emphasis,
         label: stage?.label ?? card.stage,
         count: stage?.count ?? 0,
-        note: stageNote(stage),
+        note: kpiCaption(stage),
         path: this.stagePath(card.stage),
       };
     });
@@ -574,35 +585,22 @@ export class DashboardComponent {
     return item.status;
   }
 
-  protected ageText(hoursValue: number): string {
-    if (hoursValue >= 48) {
-      const days = Math.round(hoursValue / 24);
-      return this.countPhrase(days, 'día', 'días');
-    }
-    if (hoursValue >= 24) {
-      return '1 día';
-    }
-    return `${formatAmount(hoursValue)} h`;
+  /** Age of a stalled case in the unit a person scans (min, h or days). */
+  protected age(hoursValue: number): string {
+    return formatHours(hoursValue);
   }
 
   protected countPhrase(count: number, one: string, many: string): string {
     return `${formatAmount(count)} ${count === 1 ? one : many}`;
   }
 
-  protected hours(value: number | null): string {
-    return value == null ? '—' : `${formatAmount(value)} h`;
+  /** Average durations come in hours; small ones read as minutes instead of «0 h». */
+  protected duration(value: number | null): string {
+    return formatHours(value);
   }
 
   protected money(amount: number, currency: string): string {
-    try {
-      return new Intl.NumberFormat('es-CO', {
-        style: 'currency',
-        currency,
-        maximumFractionDigits: 2,
-      }).format(amount);
-    } catch {
-      return `${formatAmount(amount)} ${currency}`;
-    }
+    return formatMoney(amount, currency);
   }
 
   protected noMeasuredTimes(timing: OpsTimesReport): boolean {
@@ -666,13 +664,6 @@ const STAGE_PATHS: Record<FunnelStageId, string> = {
   quotations_issued: '/sales/quotations',
   reservations_confirmed: '/sales/reservations',
 };
-
-function stageNote(stage: FunnelStage | undefined): string {
-  if (!stage || stage.stage === 'requests') {
-    return 'Inicio del embudo';
-  }
-  return `Vs anterior ${formatRate(stage.conversion_from_previous)}`;
-}
 
 function formatMonth(iso: string): string {
   const [year, month] = iso.split('-').map(Number);

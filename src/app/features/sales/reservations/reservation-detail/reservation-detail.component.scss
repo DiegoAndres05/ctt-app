@@ -1,0 +1,102 @@
+.stack {
+  display: grid;
+  gap: 1rem;
+}
+
+.services,
+.payments,
+.plain-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.plain-list {
+  gap: 0.4rem;
+}
+
+.service {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+  padding: 0.85rem 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.service:first-child {
+  padding-top: 0.25rem;
+  border-top: 0;
+}
+
+.service-info {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.service h3 {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.service .meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.6rem;
+  align-items: center;
+  font-size: 0.875rem;
+}
+
+.voucher-link a {
+  overflow-wrap: anywhere;
+}
+
+.section h3 {
+  margin: 0.5rem 0 0;
+  font-size: 0.9rem;
+}
+
+dl.totals {
+  max-width: none;
+}
+
+dl.totals > .due dd {
+  color: var(--color-warning);
+}
+
+.payments {
+  gap: 0;
+}
+
+.payments > li {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.payments > li:first-child {
+  border-top: 0;
+}
+
+.payment-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.payment-amount {
+  font-weight: 700;
+}
+
+.payments button.link {
+  justify-self: start;
+}
+
+.version-list {
+  display: grid;
+  gap: 0.9rem;
+}
