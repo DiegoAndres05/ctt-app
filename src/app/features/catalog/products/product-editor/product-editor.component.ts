@@ -62,6 +62,7 @@ import {
   type PublicDraft,
 } from './listing-draft';
 import { publishGates } from './publish-gates';
+import { BackLinkComponent } from '../../../../shared/components/back-link/back-link.component';
 
 type EditorType = Exclude<ProductType, 'package'>;
 
@@ -88,6 +89,7 @@ interface AttrDraft {
   selector: 'app-product-editor',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    BackLinkComponent,
     DatePipe,
     FormField,
     RouterLink,
@@ -282,6 +284,12 @@ export class ProductEditorComponent implements UnsavedChangesHost {
     return (this.product()?.type ?? this.productType()) === 'accommodation'
       ? '/cms/accommodations'
       : '/cms/experiences';
+  }
+
+  protected backLabel(): string {
+    return (this.product()?.type ?? this.productType()) === 'accommodation'
+      ? 'Volver a alojamientos'
+      : 'Volver a experiencias';
   }
 
   protected screenTitle(): string {

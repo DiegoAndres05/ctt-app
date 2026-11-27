@@ -8,7 +8,6 @@ import {
   signal,
   untracked,
 } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { form, FormField, required, submit } from '@angular/forms/signals';
 import { AuthService } from '../../../core/auth/services/auth.service';
 import { toAppError, type AppError } from '../../../core/error/error-handler';
@@ -16,6 +15,7 @@ import type { AppRole, UserProfile, UserStatus } from '../../../core/auth/models
 import { UserService } from '../services/user.service';
 import { AlertComponent } from '../../../shared/components/alert/alert.component';
 import { SpinnerComponent } from '../../../shared/components/spinner/spinner.component';
+import { BackLinkComponent } from '../../../shared/components/back-link/back-link.component';
 
 /**
  * Collaborator detail: role and status changes (User Story 3).
@@ -23,10 +23,10 @@ import { SpinnerComponent } from '../../../shared/components/spinner/spinner.com
 @Component({
   selector: 'app-user-detail',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, FormField, RouterLink, AlertComponent, SpinnerComponent],
+  imports: [BackLinkComponent, DatePipe, FormField, AlertComponent, SpinnerComponent],
   template: `
     <main class="page">
-      <a routerLink="/settings/users">← Usuarios</a>
+      <app-back-link to="/settings/users" label="Volver a usuarios" />
 
       @if (loading()) {
         <app-spinner />

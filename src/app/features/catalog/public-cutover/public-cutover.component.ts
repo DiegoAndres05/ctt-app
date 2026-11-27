@@ -11,6 +11,7 @@ import { PublicListingService } from '../../../core/catalog/services/public-list
 import { PublicAgencyConfigService } from '../../../core/catalog/services/public-agency-config.service';
 import { AlertComponent } from '../../../shared/components/alert/alert.component';
 import { SpinnerComponent } from '../../../shared/components/spinner/spinner.component';
+import { BackLinkComponent } from '../../../shared/components/back-link/back-link.component';
 
 /**
  * Public site source (features 009 and 016). Administrator only (route guard + RPCs).
@@ -22,11 +23,11 @@ import { SpinnerComponent } from '../../../shared/components/spinner/spinner.com
 @Component({
   selector: 'app-public-cutover',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, RouterLink, AlertComponent, SpinnerComponent],
+  imports: [BackLinkComponent, DatePipe, RouterLink, AlertComponent, SpinnerComponent],
   template: `
     <main class="page">
       <header class="page-head">
-        <a routerLink="/cms/settings">Ajustes del catálogo</a>
+        <app-back-link to="/cms/settings" label="Volver a ajustes del catálogo" />
         <h1>Publicación del sitio</h1>
       </header>
 

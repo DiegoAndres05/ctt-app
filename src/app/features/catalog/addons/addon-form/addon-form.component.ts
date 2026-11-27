@@ -15,6 +15,7 @@ import { AddonService } from '../../../../core/catalog/services/addon.service';
 import { AlertComponent } from '../../../../shared/components/alert/alert.component';
 import { SpinnerComponent } from '../../../../shared/components/spinner/spinner.component';
 import type { UnsavedChangesHost } from '../../../../shared/components/unsaved-changes.guard';
+import { BackLinkComponent } from '../../../../shared/components/back-link/back-link.component';
 
 /**
  * Create or edit an add-on (User Story 2).
@@ -22,10 +23,10 @@ import type { UnsavedChangesHost } from '../../../../shared/components/unsaved-c
 @Component({
   selector: 'app-addon-form',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FormField, RouterLink, AlertComponent, SpinnerComponent],
+  imports: [BackLinkComponent, FormField, RouterLink, AlertComponent, SpinnerComponent],
   template: `
     <main class="page">
-      <a routerLink="/cms/settings/addons">Cancelar</a>
+      <app-back-link to="/cms/settings/addons" label="Volver a adicionales" />
 
       @if (loading()) {
         <app-spinner label="Cargando complemento…" />

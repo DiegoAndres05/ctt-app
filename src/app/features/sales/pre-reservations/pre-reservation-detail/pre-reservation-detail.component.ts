@@ -8,7 +8,7 @@ import {
   input,
   signal,
 } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { hasRoleAtLeast } from '../../../../core/auth/models/user.model';
 import { AuthService } from '../../../../core/auth/services/auth.service';
 import type { AssigneeOption } from '../../../../core/customers/services/request.service';
@@ -50,6 +50,7 @@ import {
   type PreReservationIssue,
   type PreReservationItemDraft,
 } from '../pre-reservation-create/pre-reservation-payload';
+import { BackLinkComponent } from '../../../../shared/components/back-link/back-link.component';
 
 /** One rendered table row: a main line followed by its indented alternatives. */
 interface ServiceRow {
@@ -73,6 +74,7 @@ interface ServiceRow {
   selector: 'app-pre-reservation-detail',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    BackLinkComponent,
     DatePipe,
     RouterLink,
     AlertComponent,
@@ -81,7 +83,7 @@ interface ServiceRow {
   ],
   template: `
     <div class="stack">
-      <button type="button" class="button-link" (click)="goBack()">Volver a pre-reservas</button>
+      <app-back-link to="/sales/pre-reservations" label="Volver a pre-reservas" />
 
       @if (loading()) {
         <app-spinner label="Cargando pre-reserva…" />
@@ -699,7 +701,6 @@ export class PreReservationDetailComponent {
   private readonly preReservations = inject(PreReservationService);
   private readonly verifications = inject(AvailabilityVerificationService);
   private readonly auth = inject(AuthService);
-  private readonly router = inject(Router);
 
   readonly id = input.required<string>();
 
@@ -764,15 +765,6 @@ export class PreReservationDetailComponent {
   /** Reload hook for the actions US3 adds (assign, verify, withdraw, promote…). */
   protected reload(): void {
     void this.load(this.id());
-  }
-
-  protected goBack(): void {
-    const state = history.state as { navigationId?: number } | null;
-    if (state && typeof state.navigationId === 'number' && state.navigationId > 1) {
-      history.back();
-      return;
-    }
-    void this.router.navigate(['/sales/pre-reservations']);
   }
 
   protected customerName(customer: NonNullable<PreReservationDetail['customer']>): string {

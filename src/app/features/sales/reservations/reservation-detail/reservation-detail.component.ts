@@ -9,7 +9,7 @@ import {
   untracked,
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { hasRoleAtLeast } from '../../../../core/auth/models/user.model';
 import { AuthService } from '../../../../core/auth/services/auth.service';
 import { todayLocal } from '../../../../core/dates/today-local';
@@ -32,14 +32,15 @@ import { ReservationService } from '../../../../core/reservations/services/reser
 import { AlertComponent } from '../../../../shared/components/alert/alert.component';
 import { ConfirmDialogComponent } from '../../../../shared/components/confirm-dialog/confirm-dialog.component';
 import { SpinnerComponent } from '../../../../shared/components/spinner/spinner.component';
+import { BackLinkComponent } from '../../../../shared/components/back-link/back-link.component';
 
 @Component({
   selector: 'app-reservation-detail',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, RouterLink, AlertComponent, ConfirmDialogComponent, SpinnerComponent],
+  imports: [BackLinkComponent, DatePipe, AlertComponent, ConfirmDialogComponent, SpinnerComponent],
   template: `
     <div class="stack">
-      <a class="button-link" routerLink="/sales/reservations">Volver a reservas</a>
+      <app-back-link to="/sales/reservations" label="Volver a reservas" />
 
       @if (loading()) {
         <app-spinner label="Cargando reserva…" />

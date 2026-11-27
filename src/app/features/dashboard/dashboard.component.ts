@@ -264,26 +264,7 @@ const ATTENTION_LIMIT = 5;
       flex-wrap: wrap;
       gap: 0.5rem;
     }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      padding: 0.55rem 0.9rem;
-      border-radius: 0.5rem;
-      border: 1px solid #dbe3ee;
-      background: #fff;
-      color: #1e293b;
-      text-decoration: none;
-      font-weight: 600;
-    }
-    .btn.primary {
-      background: #0f766e;
-      border-color: #0f766e;
-      color: #fff;
-    }
-    .btn:hover {
-      border-color: #0f766e;
-    }
-    .btn:focus-visible,
+    /* Buttons come from the global system in styles.scss. */
     .kpi:focus-visible,
     .card a:focus-visible {
       outline: 2px solid #0f766e;

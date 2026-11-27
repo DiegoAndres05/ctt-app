@@ -1,6 +1,6 @@
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, effect, inject, input, signal } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { AuthService } from '../../../../core/auth/services/auth.service';
 import { customerDisplayName } from '../../../../core/customers/models/customer.model';
 import {
@@ -25,14 +25,22 @@ import { toAppError, type AppError } from '../../../../core/error/error-handler'
 import { AlertComponent } from '../../../../shared/components/alert/alert.component';
 import { SpinnerComponent } from '../../../../shared/components/spinner/spinner.component';
 import { NotesSectionComponent } from '../../shared/notes-section.component';
+import { BackLinkComponent } from '../../../../shared/components/back-link/back-link.component';
 
 @Component({
   selector: 'app-request-detail',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, RouterLink, AlertComponent, SpinnerComponent, NotesSectionComponent],
+  imports: [
+    BackLinkComponent,
+    DatePipe,
+    RouterLink,
+    AlertComponent,
+    SpinnerComponent,
+    NotesSectionComponent,
+  ],
   template: `
     <div class="stack">
-      <button type="button" class="button-link" (click)="goBack()">Volver a solicitudes</button>
+      <app-back-link to="/sales/requests" label="Volver a solicitudes" />
 
       @if (loading()) {
         <app-spinner label="Cargando solicitud…" />
@@ -243,7 +251,6 @@ export class RequestDetailComponent {
   private readonly requests = inject(RequestService);
   private readonly preReservations = inject(PreReservationService);
   private readonly auth = inject(AuthService);
-  private readonly router = inject(Router);
 
   readonly id = input.required<string>();
 
@@ -313,15 +320,6 @@ export class RequestDetailComponent {
       return end;
     }
     return `${start} – ${end}`;
-  }
-
-  protected goBack(): void {
-    const state = history.state as { navigationId?: number } | null;
-    if (state && typeof state.navigationId === 'number' && state.navigationId > 1) {
-      history.back();
-      return;
-    }
-    void this.router.navigate(['/sales/requests']);
   }
 
   protected async onAssign(event: Event): Promise<void> {

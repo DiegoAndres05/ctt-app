@@ -85,15 +85,23 @@ const SECTIONS: readonly { label: string; ids: readonly string[] }[] = [
                       class="row"
                       [class.branch]="isGroupActive(item)"
                       [attr.aria-expanded]="isExpanded(item.id)"
+                      [attr.aria-controls]="'nav-group-' + item.id"
                       (click)="toggle(item.id)"
                     >
                       <ng-container [ngTemplateOutlet]="glyph" [ngTemplateOutletContext]="{ $implicit: item.id }" />
                       <span>{{ displayLabel(item) }}</span>
-                      <svg class="chevron" [class.open]="isExpanded(item.id)" viewBox="0 0 24 24">
+                      <svg class="chevron" [class.open]="isExpanded(item.id)" viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M9 6l6 6-6 6" />
                       </svg>
                     </button>
-                    @if (isExpanded(item.id)) {
+                    <!-- Always rendered so it can expand and collapse smoothly; inert while closed. -->
+                    <div
+                      class="children-wrap"
+                      [id]="'nav-group-' + item.id"
+                      [class.open]="isExpanded(item.id)"
+                      [attr.inert]="isExpanded(item.id) ? null : ''"
+                    >
+                      <div class="clip">
                       <ul class="children">
                         @for (child of children; track child.id) {
                           <li>
@@ -108,7 +116,8 @@ const SECTIONS: readonly { label: string; ids: readonly string[] }[] = [
                           </li>
                         }
                       </ul>
-                    }
+                      </div>
+                    </div>
                   }
                 } @else if (item.path) {
                   <a
@@ -224,8 +233,9 @@ const SECTIONS: readonly { label: string; ids: readonly string[] }[] = [
       display: grid;
       place-items: center;
       flex: 0 0 auto;
-      width: 2rem;
-      height: 2rem;
+      width: 2.25rem;
+      height: 2.25rem;
+      min-height: 0;
       margin-left: auto;
       border: 0;
       border-radius: 0.5rem;
@@ -261,10 +271,32 @@ const SECTIONS: readonly { label: string; ids: readonly string[] }[] = [
       font: inherit;
       font-size: 0.92rem;
       cursor: pointer;
+      transition:
+        background-color var(--motion-fast) var(--ease-standard),
+        color var(--motion-fast) var(--ease-standard);
     }
     .icon { width: 1.15rem; height: 1.15rem; flex: 0 0 auto; }
-    .chevron { width: 1rem; height: 1rem; margin-left: auto; color: #9aa8b6; }
+    .chevron {
+      width: 1rem;
+      height: 1rem;
+      margin-left: auto;
+      color: #9aa8b6;
+      transition: transform var(--motion-base) var(--ease-standard);
+    }
     .chevron.open { transform: rotate(90deg); }
+    /* Expand / collapse: animate the row track from 0 to the list's own height. */
+    .children-wrap {
+      display: grid;
+      grid-template-rows: 0fr;
+      visibility: hidden;
+      transition: grid-template-rows var(--motion-base) var(--ease-exit), visibility 0s var(--motion-base);
+    }
+    .children-wrap.open {
+      grid-template-rows: 1fr;
+      visibility: visible;
+      transition: grid-template-rows var(--motion-slow) var(--ease-standard);
+    }
+    .clip { min-height: 0; overflow: hidden; }
     .dot {
       margin-left: auto;
       width: 0.4rem;
@@ -278,10 +310,20 @@ const SECTIONS: readonly { label: string; ids: readonly string[] }[] = [
       border-left: 1px solid rgb(255 255 255 / 14%);
     }
     .children a { min-height: 2.15rem; padding-left: 0.7rem; font-size: 0.9rem; color: #d5dee8; }
-    .row.active, .children a.active { background: #449084; color: #fff; }
+    .row.active, .children a.active { background: #449084; color: #fff; font-weight: 600; }
+    .children a { position: relative; }
+    .children a.active::before {
+      content: '';
+      position: absolute;
+      inset: 0.45rem auto 0.45rem -0.45rem;
+      width: 3px;
+      border-radius: 3px;
+      background: #9ee6d4;
+    }
     .row.branch { color: #e7fff8; }
     .row:hover, .children a:hover, .icon-btn:hover { background: #2a3441; }
     .row.active:hover, .children a.active:hover { background: #3c8478; }
+    button.row:active, .icon-btn:active { background: #323e4c; }
     .row:focus-visible, .children a:focus-visible, .icon-btn:focus-visible {
       outline: 2px solid #9ee6d4;
       outline-offset: 2px;

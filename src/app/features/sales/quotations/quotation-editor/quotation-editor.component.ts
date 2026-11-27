@@ -47,6 +47,7 @@ import {
 import { AlertComponent } from '../../../../shared/components/alert/alert.component';
 import { SpinnerComponent } from '../../../../shared/components/spinner/spinner.component';
 import type { UnsavedChangesHost } from '../../../../shared/components/unsaved-changes.guard';
+import { BackLinkComponent } from '../../../../shared/components/back-link/back-link.component';
 
 /**
  * A breakdown line: the RPC identifies the row as `line_id`, the detail read as `id`.
@@ -99,10 +100,10 @@ const EMPTY_ADJUSTMENT = {
 @Component({
   selector: 'app-quotation-editor',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, FormField, RouterLink, AlertComponent, SpinnerComponent],
+  imports: [BackLinkComponent, DatePipe, FormField, RouterLink, AlertComponent, SpinnerComponent],
   template: `
     <div class="stack">
-      <a class="button-link" routerLink="/sales/quotations">Volver a cotizaciones</a>
+      <app-back-link to="/sales/quotations" label="Volver a cotizaciones" />
 
       @if (phase() === 'loading') {
         <app-spinner label="Cargando cotización…" />

@@ -25,6 +25,7 @@ import { ReservationService } from '../../../../core/reservations/services/reser
 import { AlertComponent } from '../../../../shared/components/alert/alert.component';
 import { SpinnerComponent } from '../../../../shared/components/spinner/spinner.component';
 import type { UnsavedChangesHost } from '../../../../shared/components/unsaved-changes.guard';
+import { BackLinkComponent } from '../../../../shared/components/back-link/back-link.component';
 
 interface PassengerDraft {
   first_name: string;
@@ -36,10 +37,10 @@ interface PassengerDraft {
 @Component({
   selector: 'app-reservation-confirm',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, AlertComponent, SpinnerComponent],
+  imports: [BackLinkComponent, RouterLink, AlertComponent, SpinnerComponent],
   template: `
     <div class="stack">
-      <a class="button-link" routerLink="/sales/reservations">Volver a reservas</a>
+      <app-back-link to="/sales/reservations" label="Volver a reservas" />
       <h1>Confirmar reserva</h1>
 
       @if (loading()) {

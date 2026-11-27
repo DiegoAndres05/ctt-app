@@ -1,5 +1,4 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { form, FormField, required, submit, validate } from '@angular/forms/signals';
 import { toAppError, type AppError } from '../../../core/error/error-handler';
 import type { PublicCategory } from '../../../core/catalog/models/public-listing.model';
@@ -14,6 +13,7 @@ import { hasRoleAtLeast } from '../../../core/auth/models/user.model';
 import { AlertComponent } from '../../../shared/components/alert/alert.component';
 import { SpinnerComponent } from '../../../shared/components/spinner/spinner.component';
 import type { UnsavedChangesHost } from '../../../shared/components/unsaved-changes.guard';
+import { BackLinkComponent } from '../../../shared/components/back-link/back-link.component';
 
 const EMPTY_DRAFT = { id: '', nameEs: '', nameEn: '' };
 
@@ -25,11 +25,11 @@ const EMPTY_DRAFT = { id: '', nameEs: '', nameEn: '' };
 @Component({
   selector: 'app-public-categories',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FormField, RouterLink, AlertComponent, SpinnerComponent],
+  imports: [BackLinkComponent, FormField, AlertComponent, SpinnerComponent],
   template: `
     <main class="page">
       <header class="page-head">
-        <a routerLink="/cms/settings">Ajustes del catálogo</a>
+        <app-back-link to="/cms/settings" label="Volver a ajustes del catálogo" />
         <h1>Categorías públicas</h1>
         <p class="hint">
           Los filtros con los que el viajero recorre tu catálogo público. Son de tu agencia: puedes

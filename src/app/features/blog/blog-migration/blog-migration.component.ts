@@ -5,6 +5,7 @@ import type { BlogSource } from '../../../core/blog/models/blog-article.model';
 import { BlogService, type BlogError } from '../../../core/blog/services/blog.service';
 import { AlertComponent } from '../../../shared/components/alert/alert.component';
 import { SpinnerComponent } from '../../../shared/components/spinner/spinner.component';
+import { BackLinkComponent } from '../../../shared/components/back-link/back-link.component';
 
 /** Splits the manifest textarea: one slug per line, trimmed, blanks and repeats dropped. */
 export function parseManifest(text: string): string[] {
@@ -27,11 +28,11 @@ export function parseManifest(text: string): string[] {
 @Component({
   selector: 'app-blog-migration',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, RouterLink, AlertComponent, SpinnerComponent],
+  imports: [BackLinkComponent, DatePipe, RouterLink, AlertComponent, SpinnerComponent],
   template: `
     <main class="page stack">
       <header class="page-head">
-        <a routerLink="/cms/settings">Ajustes del catálogo</a>
+        <app-back-link to="/cms/settings" label="Volver a ajustes del catálogo" />
         <h1>Migración del blog</h1>
         <p class="hint">
           Para agencias que ya tienen un blog (por ejemplo en WordPress). Copia sus artículos con el

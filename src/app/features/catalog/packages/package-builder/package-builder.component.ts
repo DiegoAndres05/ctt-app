@@ -28,6 +28,7 @@ import {
   type PreviewLocale,
 } from '../../../../shared/components/listing-preview/preview-listing.model';
 import type { UnsavedChangesHost } from '../../../../shared/components/unsaved-changes.guard';
+import { BackLinkComponent } from '../../../../shared/components/back-link/back-link.component';
 
 interface BuilderItem {
   component_product_id: string;
@@ -44,11 +45,18 @@ interface BuilderItem {
 @Component({
   selector: 'app-package-builder',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FormField, RouterLink, AlertComponent, SpinnerComponent, ListingPreviewCardComponent],
+  imports: [
+    BackLinkComponent,
+    FormField,
+    RouterLink,
+    AlertComponent,
+    SpinnerComponent,
+    ListingPreviewCardComponent,
+  ],
   template: `
     <div class="editor-layout">
       <main class="editor-main">
-        <a routerLink="/cms/packages">Cancelar</a>
+        <app-back-link to="/cms/packages" label="Volver a paquetes" />
 
         @if (loading()) {
           <app-spinner label="Cargando paquete…" />

@@ -7,6 +7,7 @@ import { toAppError, type AppError } from '../../../core/error/error-handler';
 import { AlertComponent } from '../../../shared/components/alert/alert.component';
 import { SpinnerComponent } from '../../../shared/components/spinner/spinner.component';
 import type { UnsavedChangesHost } from '../../../shared/components/unsaved-changes.guard';
+import { BackLinkComponent } from '../../../shared/components/back-link/back-link.component';
 
 /**
  * Operational categories used to tag products. Not the public site filters.
@@ -14,9 +15,10 @@ import type { UnsavedChangesHost } from '../../../shared/components/unsaved-chan
 @Component({
   selector: 'app-category-list',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FormField, RouterLink, AlertComponent, SpinnerComponent],
+  imports: [BackLinkComponent, FormField, RouterLink, AlertComponent, SpinnerComponent],
   template: `
     <section class="editor-main">
+      <app-back-link to="/cms/settings" label="Volver a ajustes del catálogo" />
       <h1>Categorías</h1>
       <p class="notice">Taxonomía interna del catálogo. No reemplaza las categorías públicas.</p>
 

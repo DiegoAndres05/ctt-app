@@ -6,6 +6,7 @@ import type { AppRole } from '../../../core/auth/models/user.model';
 import { UserService } from '../services/user.service';
 import { AlertComponent } from '../../../shared/components/alert/alert.component';
 import type { UnsavedChangesHost } from '../../../shared/components/unsaved-changes.guard';
+import { BackLinkComponent } from '../../../shared/components/back-link/back-link.component';
 
 const MIN_PASSWORD_LENGTH = 8;
 
@@ -15,11 +16,11 @@ const MIN_PASSWORD_LENGTH = 8;
 @Component({
   selector: 'app-user-create',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FormField, RouterLink, AlertComponent],
+  imports: [BackLinkComponent, FormField, RouterLink, AlertComponent],
   template: `
     <main class="page">
       <header class="page-head">
-        <a routerLink="/settings/users">← Usuarios</a>
+        <app-back-link to="/settings/users" label="Volver a usuarios" />
         <h1>Nuevo colaborador</h1>
         <p class="hint">
           Recibirá una contraseña temporal y deberá cambiarla en su primer inicio de sesión.

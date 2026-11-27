@@ -25,6 +25,7 @@ import {
   type IntakeDraft,
   type IntakeIssue,
 } from './intake-payload';
+import { BackLinkComponent } from '../../../../shared/components/back-link/back-link.component';
 
 interface ProductOption {
   id: string;
@@ -35,10 +36,11 @@ interface ProductOption {
 @Component({
   selector: 'app-request-intake',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FormField, RouterLink, AlertComponent],
+  imports: [BackLinkComponent, FormField, RouterLink, AlertComponent],
   template: `
     <div class="stack">
       <header class="page-head">
+        <app-back-link to="/sales/requests" label="Volver a solicitudes" />
         <h1>Nueva solicitud</h1>
         <p class="hint">Los campos con <span class="req-star">*</span> son obligatorios.</p>
       </header>

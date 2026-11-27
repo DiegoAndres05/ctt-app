@@ -1,6 +1,5 @@
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { form, FormField, required, submit } from '@angular/forms/signals';
 import { toAppError, type AppError } from '../../../core/error/error-handler';
 import {
@@ -19,6 +18,7 @@ import { hasRoleAtLeast } from '../../../core/auth/models/user.model';
 import { AlertComponent } from '../../../shared/components/alert/alert.component';
 import { SpinnerComponent } from '../../../shared/components/spinner/spinner.component';
 import type { UnsavedChangesHost } from '../../../shared/components/unsaved-changes.guard';
+import { BackLinkComponent } from '../../../shared/components/back-link/back-link.component';
 
 type SocialDraft = Record<SocialNetwork, string>;
 
@@ -100,11 +100,11 @@ export function toProfilePayload(
 @Component({
   selector: 'app-public-profile',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, FormField, RouterLink, AlertComponent, SpinnerComponent],
+  imports: [BackLinkComponent, DatePipe, FormField, AlertComponent, SpinnerComponent],
   template: `
     <main class="page">
       <header class="page-head">
-        <a routerLink="/cms/settings">Ajustes del catálogo</a>
+        <app-back-link to="/cms/settings" label="Volver a ajustes del catálogo" />
         <h1>Perfil público</h1>
         <p class="hint">
           Lo que tu página o vitrina muestra de la agencia junto al catálogo. Los campos vacíos no

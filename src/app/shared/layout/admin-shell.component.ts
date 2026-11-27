@@ -2,10 +2,14 @@ import {
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
+  ElementRef,
+  Injector,
+  afterNextRender,
   effect,
   inject,
   signal,
   untracked,
+  viewChild,
 } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
@@ -14,6 +18,7 @@ import { roleLabel } from '../../core/auth/models/user.model';
 import { AuthService } from '../../core/auth/services/auth.service';
 import { SupabaseService } from '../../core/auth/services/supabase.service';
 import { AlertComponent } from '../components/alert/alert.component';
+import { ListReturnMemory } from '../components/back-link/list-return-memory';
 import {
   SidebarNavComponent,
   readSidebarCollapsed,
@@ -31,34 +36,73 @@ const NARROW_QUERY = '(max-width: 959px)';
   selector: 'app-admin-shell',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [RouterOutlet, SidebarNavComponent, AlertComponent, VerifiedNoticeComponent],
+  host: {
+    '(document:keydown.escape)': 'onEscape()',
+  },
   template: `
-    <div class="shell" [class.collapsed]="collapsed() && !narrow()" [class.narrow]="narrow()">
-      @if (narrow() && drawerOpen()) {
+    <div
+      class="shell"
+      [class.collapsed]="collapsed() && !narrow()"
+      [class.narrow]="narrow()"
+      [class.drawer-open]="narrow() && drawerOpen()"
+    >
+      @if (narrow()) {
         <button
           type="button"
           class="backdrop"
-          aria-label="Cerrar menú"
-          (click)="drawerOpen.set(false)"
+          tabindex="-1"
+          aria-hidden="true"
+          [class.open]="drawerOpen()"
+          (click)="closeDrawer(true)"
         ></button>
       }
-      <div class="sidebar-slot" [class.open]="!narrow() || drawerOpen()">
+      <div
+        #sidebarSlot
+        id="app-sidebar"
+        class="sidebar-slot"
+        [class.open]="!narrow() || drawerOpen()"
+        [attr.inert]="narrow() && !drawerOpen() ? '' : null"
+      >
         <app-sidebar-nav
           [collapsed]="collapsed() && !narrow()"
           [collapsible]="!narrow()"
           [organizationName]="organizationName()"
-          (navigated)="drawerOpen.set(false)"
+          (navigated)="closeDrawer(false)"
           (collapseChange)="setCollapsed($event)"
           (signOut)="onSignOut()"
         />
       </div>
 
-      <div class="main">
+      <div class="main" [attr.inert]="narrow() && drawerOpen() ? '' : null">
         <header class="topbar">
           @if (narrow()) {
-            <button type="button" (click)="drawerOpen.set(!drawerOpen())">Menú</button>
+            <button
+              #menuButton
+              type="button"
+              class="menu-toggle"
+              aria-controls="app-sidebar"
+              [attr.aria-expanded]="drawerOpen()"
+              (click)="toggleDrawer()"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+              <span>Menú</span>
+            </button>
           } @else {
-            <button type="button" (click)="toggleCollapsed()">
-              {{ collapsed() ? 'Expandir menú' : 'Contraer menú' }}
+            <button
+              type="button"
+              class="menu-toggle"
+              aria-controls="app-sidebar"
+              [attr.aria-expanded]="!collapsed()"
+              (click)="toggleCollapsed()"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                @if (collapsed()) {
+                  <path d="M10 6l6 6-6 6" />
+                } @else {
+                  <path d="M14 6l-6 6 6 6" />
+                }
+              </svg>
+              <span>{{ collapsed() ? 'Expandir menú' : 'Contraer menú' }}</span>
             </button>
           }
 
@@ -70,7 +114,7 @@ const NARROW_QUERY = '(max-width: 959px)';
             </p>
           }
 
-          <button type="button" (click)="onSignOut()">Cerrar sesión</button>
+          <button type="button" class="sign-out" (click)="onSignOut()">Cerrar sesión</button>
         </header>
 
         @if (denied()) {
@@ -109,24 +153,68 @@ const NARROW_QUERY = '(max-width: 959px)';
       height: 100vh;
     }
 
+    /*
+     * Phone and tablet drawer. Closed, it slides out and becomes hidden (visibility waits for
+     * the slide to finish), so nothing inside can be tabbed to; open, it slides in at once.
+     */
     .narrow .sidebar-slot {
       position: fixed;
       z-index: 30;
       inset: 0 auto 0 0;
-      width: min(16rem, 92vw);
-      transform: translateX(-105%);
-      transition: transform 0.2s ease;
+      width: min(16rem, 86vw);
+      height: 100dvh;
+      transform: translateX(-100%);
+      opacity: 0.6;
+      visibility: hidden;
+      box-shadow: none;
+      transition:
+        transform var(--motion-base) var(--ease-exit),
+        opacity var(--motion-base) var(--ease-exit),
+        box-shadow var(--motion-base) var(--ease-exit),
+        visibility 0s linear var(--motion-base);
     }
 
     .narrow .sidebar-slot.open {
       transform: none;
+      opacity: 1;
+      visibility: visible;
+      box-shadow: 0 0 2.5rem rgb(15 23 42 / 28%);
+      transition:
+        transform var(--motion-slow) var(--ease-standard),
+        opacity var(--motion-slow) var(--ease-standard),
+        box-shadow var(--motion-slow) var(--ease-standard),
+        visibility 0s linear 0s;
     }
 
     .backdrop {
       position: fixed;
       inset: 0;
       z-index: 20;
+      /* Global buttons use justify-self: start, which shrinks a fixed grid child to 0 width. */
+      justify-self: stretch;
+      align-self: stretch;
+      min-height: 0;
+      padding: 0;
       border: 0;
+      border-radius: 0;
+      background: rgb(15 23 42 / 45%);
+      cursor: default;
+      opacity: 0;
+      visibility: hidden;
+      transition:
+        opacity var(--motion-base) var(--ease-exit),
+        visibility 0s linear var(--motion-base);
+    }
+
+    .backdrop.open {
+      opacity: 1;
+      visibility: visible;
+      transition:
+        opacity var(--motion-slow) var(--ease-standard),
+        visibility 0s linear 0s;
+    }
+
+    .backdrop:hover:not(:disabled) {
       background: rgb(15 23 42 / 45%);
     }
 
@@ -142,17 +230,17 @@ const NARROW_QUERY = '(max-width: 959px)';
       align-items: center;
       gap: 0.75rem;
       padding: 0.45rem 1.25rem;
-      background: #fff;
-      border-bottom: 1px solid #edf0f5;
-      min-height: 2rem;
+      background: var(--color-surface);
+      border-bottom: 1px solid var(--color-border);
+      min-height: 3.25rem;
     }
-    .topbar button {
-      border: 1px solid #e2e8f0;
-      background: #fff;
-      color: #1e293b;
-      border-radius: 0.5rem;
-      font-size: 0.95rem;
-      padding: 0.5rem 0.85rem;
+
+    .menu-toggle svg {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
     .identity {
@@ -163,13 +251,13 @@ const NARROW_QUERY = '(max-width: 959px)';
       flex: 1;
       min-width: 0;
       font-size: 0.85rem;
-      color: #536178;
+      color: var(--color-text-muted);
     }
 
     .identity span + span::before {
       content: '·';
       margin-right: 0.8rem;
-      color: #cbd5e1;
+      color: var(--color-text-subtle);
     }
 
     .denied,
@@ -181,6 +269,17 @@ const NARROW_QUERY = '(max-width: 959px)';
       padding-bottom: 0;
     }
 
+    /* Each screen fades in when it replaces the previous one (opacity only: no layout shift). */
+    .content > router-outlet + * {
+      animation: screen-in var(--motion-slow) var(--ease-standard);
+    }
+
+    @keyframes screen-in {
+      from {
+        opacity: 0;
+      }
+    }
+
     @media (max-width: 640px) {
       .topbar {
         padding: 0.45rem 0.75rem;
@@ -188,7 +287,7 @@ const NARROW_QUERY = '(max-width: 959px)';
       }
 
       .topbar button {
-        padding: 0.45rem 0.65rem;
+        padding-inline: 0.7rem;
         font-size: 0.875rem;
       }
 
@@ -215,6 +314,9 @@ export class AdminShellComponent {
   private readonly supabase = inject(SupabaseService);
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly injector = inject(Injector);
+  private readonly menuButton = viewChild<ElementRef<HTMLButtonElement>>('menuButton');
+  private readonly sidebarSlot = viewChild<ElementRef<HTMLElement>>('sidebarSlot');
 
   protected readonly roleLabel = roleLabel;
   protected readonly collapsed = signal(readSidebarCollapsed());
@@ -229,6 +331,9 @@ export class AdminShellComponent {
   protected readonly denied = () => this.query().get('denied') === '1';
 
   constructor() {
+    // Created with the shell so it sees every list visit before a detail screen asks for it.
+    inject(ListReturnMemory);
+
     const media = window.matchMedia(NARROW_QUERY);
     this.narrow.set(media.matches);
     const onChange = (event: MediaQueryListEvent) => {
@@ -245,7 +350,7 @@ export class AdminShellComponent {
         filter((event) => event instanceof NavigationEnd),
         takeUntilDestroyed(this.destroyRef),
       )
-      .subscribe(() => this.drawerOpen.set(false));
+      .subscribe(() => this.closeDrawer(false));
 
     effect(() => {
       const organizationId = this.auth.organizationId();
@@ -256,6 +361,43 @@ export class AdminShellComponent {
         void this.loadOrganization(organizationId);
       });
     });
+  }
+
+  /** Opens or closes the phone drawer; opening moves focus to its first link. */
+  protected toggleDrawer(): void {
+    if (this.drawerOpen()) {
+      this.closeDrawer(true);
+      return;
+    }
+    this.drawerOpen.set(true);
+    afterNextRender(
+      () => {
+        const first = this.sidebarSlot()?.nativeElement.querySelector<HTMLElement>(
+          'a[href], button:not([disabled])',
+        );
+        first?.focus();
+      },
+      { injector: this.injector },
+    );
+  }
+
+  /** Closes the drawer; `restoreFocus` returns focus to «Menú» (Escape, backdrop, toggle). */
+  protected closeDrawer(restoreFocus: boolean): void {
+    if (!this.drawerOpen()) {
+      return;
+    }
+    this.drawerOpen.set(false);
+    if (restoreFocus) {
+      afterNextRender(() => this.menuButton()?.nativeElement.focus(), {
+        injector: this.injector,
+      });
+    }
+  }
+
+  protected onEscape(): void {
+    if (this.narrow() && this.drawerOpen()) {
+      this.closeDrawer(true);
+    }
   }
 
   protected toggleCollapsed(): void {

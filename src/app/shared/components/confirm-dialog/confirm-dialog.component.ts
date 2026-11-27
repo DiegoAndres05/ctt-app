@@ -60,6 +60,28 @@ let nextId = 0;
       background: rgb(15 23 42 / 45%);
     }
 
+    /* Opening only: the dialog rises slightly while the backdrop fades in. */
+    .confirm-dialog[open] {
+      animation: dialog-in var(--motion-base) var(--ease-standard);
+    }
+
+    .confirm-dialog[open]::backdrop {
+      animation: backdrop-in var(--motion-base) var(--ease-standard);
+    }
+
+    @keyframes dialog-in {
+      from {
+        opacity: 0;
+        transform: translateY(0.5rem) scale(0.98);
+      }
+    }
+
+    @keyframes backdrop-in {
+      from {
+        opacity: 0;
+      }
+    }
+
     h2 {
       margin: 0 0 0.75rem;
       font-size: 1.1rem;
@@ -78,16 +100,7 @@ let nextId = 0;
       margin-top: 1.25rem;
     }
 
-    button.danger-solid {
-      background: var(--color-danger);
-      border-color: var(--color-danger);
-      color: #fff;
-    }
-
-    button.danger-solid:hover:not(:disabled) {
-      background: #912018;
-      border-color: #912018;
-    }
+    /* button.danger-solid is part of the global button system (styles.scss). */
   `,
 })
 export class ConfirmDialogComponent {

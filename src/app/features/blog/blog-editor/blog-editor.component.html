@@ -1,6 +1,6 @@
 <main class="page stack">
   <header class="page-head">
-    <a routerLink="/cms/blog">Blog</a>
+    <app-back-link to="/cms/blog" label="Volver al blog" />
     <h1>{{ isNew() ? 'Nuevo artículo' : current().title || draft().slug || 'Artículo' }}</h1>
     @if (!isNew()) {
       <div class="status-line">

@@ -22,6 +22,7 @@ import { AlertComponent } from '../../../../shared/components/alert/alert.compon
 import { SpinnerComponent } from '../../../../shared/components/spinner/spinner.component';
 import type { UnsavedChangesHost } from '../../../../shared/components/unsaved-changes.guard';
 import { NotesSectionComponent } from '../../shared/notes-section.component';
+import { BackLinkComponent } from '../../../../shared/components/back-link/back-link.component';
 
 interface CustomerDraft {
   firstName: string;
@@ -39,6 +40,7 @@ const DOCUMENT_TYPES = Object.keys(DOCUMENT_TYPE_LABELS) as DocumentType[];
   selector: 'app-customer-detail',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    BackLinkComponent,
     DatePipe,
     RouterLink,
     FormField,
@@ -48,7 +50,7 @@ const DOCUMENT_TYPES = Object.keys(DOCUMENT_TYPE_LABELS) as DocumentType[];
   ],
   template: `
     <div class="stack">
-      <a routerLink="/sales/customers">Volver a clientes</a>
+      <app-back-link to="/sales/customers" label="Volver a clientes" />
 
       @if (loading()) {
         <app-spinner label="Cargando cliente…" />

@@ -1,5 +1,4 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { form, FormField, required, submit, validate } from '@angular/forms/signals';
 import { toAppError, type AppError } from '../../../core/error/error-handler';
 import {
@@ -14,6 +13,7 @@ import { hasRoleAtLeast } from '../../../core/auth/models/user.model';
 import { AlertComponent } from '../../../shared/components/alert/alert.component';
 import { SpinnerComponent } from '../../../shared/components/spinner/spinner.component';
 import type { UnsavedChangesHost } from '../../../shared/components/unsaved-changes.guard';
+import { BackLinkComponent } from '../../../shared/components/back-link/back-link.component';
 
 const KIND_COPY: Readonly<
   Record<TaxonomyKind, { tab: string; singular: string; create: string; example: string }>
@@ -41,11 +41,11 @@ const EMPTY_DRAFT = { code: '', nameEs: '', nameEn: '' };
 @Component({
   selector: 'app-public-taxonomies',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FormField, RouterLink, AlertComponent, SpinnerComponent],
+  imports: [BackLinkComponent, FormField, AlertComponent, SpinnerComponent],
   template: `
     <main class="page">
       <header class="page-head">
-        <a routerLink="/cms/settings">Ajustes del catálogo</a>
+        <app-back-link to="/cms/settings" label="Volver a ajustes del catálogo" />
         <h1>Tipos y amenidades</h1>
         <p class="hint">
           Lo que eligen las fichas de alojamiento y lo que el sitio muestra en español e inglés.

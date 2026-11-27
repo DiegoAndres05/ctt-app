@@ -5,7 +5,8 @@
 } @else if (!id() || product()) {
   <div class="editor-layout">
     <div class="editor-main">
-      <header>
+      <header class="page-head">
+        <app-back-link [to]="listLink()" [label]="backLabel()" />
         <h1>{{ screenTitle() }}</h1>
         @if (product(); as item) {
           <p class="notice">

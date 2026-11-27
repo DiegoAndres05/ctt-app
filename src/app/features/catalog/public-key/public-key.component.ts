@@ -1,6 +1,5 @@
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { toAppError, type AppError } from '../../../core/error/error-handler';
 import {
   KEY_ROTATION_GRACE_DAYS,
@@ -11,6 +10,7 @@ import {
 import { PublicAgencyConfigService } from '../../../core/catalog/services/public-agency-config.service';
 import { AlertComponent } from '../../../shared/components/alert/alert.component';
 import { SpinnerComponent } from '../../../shared/components/spinner/spinner.component';
+import { BackLinkComponent } from '../../../shared/components/back-link/back-link.component';
 
 /**
  * Public access key (feature 016, US2). Administrator only: the route guard and the RPCs both
@@ -19,11 +19,11 @@ import { SpinnerComponent } from '../../../shared/components/spinner/spinner.com
 @Component({
   selector: 'app-public-key',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, RouterLink, AlertComponent, SpinnerComponent],
+  imports: [BackLinkComponent, DatePipe, AlertComponent, SpinnerComponent],
   template: `
     <main class="page">
       <header class="page-head">
-        <a routerLink="/cms/settings">Ajustes del catálogo</a>
+        <app-back-link to="/cms/settings" label="Volver a ajustes del catálogo" />
         <h1>Clave pública</h1>
         <p class="hint">
           Tu página web o cualquier vitrina usa esta clave para leer tu catálogo publicado y enviar

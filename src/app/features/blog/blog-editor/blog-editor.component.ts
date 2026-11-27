@@ -1,6 +1,6 @@
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { imagesMissingAlt } from '../../../core/blog/models/blog-blocks';
 import {
   BLOG_FIELD_LABELS,
@@ -40,6 +40,7 @@ import {
   type LocaleField,
 } from './blog-editor.model';
 import type { BlogBlockType } from '../../../core/blog/models/blog-blocks';
+import { BackLinkComponent } from '../../../shared/components/back-link/back-link.component';
 
 interface ErrorGroup {
   locale: BlogLocale | null;
@@ -57,7 +58,7 @@ interface ErrorGroup {
 @Component({
   selector: 'app-blog-editor',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, RouterLink, AlertComponent, SpinnerComponent, BlogPreviewComponent],
+  imports: [BackLinkComponent, DatePipe, AlertComponent, SpinnerComponent, BlogPreviewComponent],
   templateUrl: './blog-editor.component.html',
   styles: `
     .translate-bar {

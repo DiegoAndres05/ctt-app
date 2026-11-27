@@ -28,6 +28,7 @@ import {
   withListFilterChange,
   type ListQuery,
 } from '../../../../shared/components/data-table/list-query';
+import { BackLinkComponent } from '../../../../shared/components/back-link/back-link.component';
 
 /**
  * Independent add-ons. Operator/Admin via the settings route; the list still hides
@@ -36,8 +37,9 @@ import {
 @Component({
   selector: 'app-addon-list',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, DataTableComponent],
+  imports: [RouterLink, BackLinkComponent, DataTableComponent],
   template: `
+    <app-back-link class="back" to="/cms/settings" label="Volver a ajustes del catálogo" />
     <app-data-table
       title="Adicionales"
       [loading]="loading()"
@@ -98,6 +100,11 @@ import {
         </tbody>
       </table>
     </app-data-table>
+  `,
+  styles: `
+    .back {
+      margin-bottom: 0.5rem;
+    }
   `,
 })
 export class AddonListComponent {

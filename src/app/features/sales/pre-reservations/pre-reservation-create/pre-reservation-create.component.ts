@@ -34,6 +34,7 @@ import {
   type PreReservationIssue,
   type PreReservationItemDraft,
 } from './pre-reservation-payload';
+import { BackLinkComponent } from '../../../../shared/components/back-link/back-link.component';
 
 /**
  * Converts a request into a pre-reservation (US1).
@@ -46,9 +47,14 @@ import {
 @Component({
   selector: 'app-pre-reservation-create',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FormField, RouterLink, AlertComponent, SpinnerComponent],
+  imports: [BackLinkComponent, FormField, RouterLink, AlertComponent, SpinnerComponent],
   template: `
     <div class="stack">
+      @if (requestId(); as fromRequest) {
+        <app-back-link [to]="'/sales/requests/' + fromRequest" label="Volver a la solicitud" />
+      } @else {
+        <app-back-link to="/sales/pre-reservations" label="Volver a pre-reservas" />
+      }
       @if (!requestId()) {
         <h1>Nueva pre-reserva</h1>
         <p>Abre una solicitud y usa “Crear pre-reserva”.</p>

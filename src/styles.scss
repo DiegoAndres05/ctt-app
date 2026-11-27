@@ -6,6 +6,7 @@
   /* Brand */
   --color-primary: #0f766e;
   --color-primary-hover: #115e59;
+  --color-primary-active: #134e4a;
   --color-primary-soft: #ccfbf1;
   --color-primary-tint: #f0fdfa;
   --color-primary-border: #5eead4;
@@ -24,6 +25,7 @@
 
   /* Status */
   --color-danger: #b42318;
+  --color-danger-hover: #912018;
   --color-danger-bg: #fef3f2;
   --color-danger-border: #fecdca;
   --color-info: #1d4ed8;
@@ -44,6 +46,33 @@
   --radius-lg: 0.75rem;
   --shadow-card: 0 1px 2px rgb(15 23 42 / 4%);
   --focus-ring: 2px solid var(--color-primary);
+
+  /* Controls */
+  --control-height: 2.5rem;
+
+  /* Motion: short, decelerating; reduced to an instant change when the person asks. */
+  --motion-fast: 120ms;
+  --motion-base: 200ms;
+  --motion-slow: 240ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-exit: cubic-bezier(0.3, 0, 1, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0ms;
+    --motion-base: 0ms;
+    --motion-slow: 0ms;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 *,
@@ -106,7 +135,11 @@ a:not([class]):hover {
   outline-offset: 2px;
 }
 
-/* Buttons */
+/*
+ * Buttons — one small system for <button>, a.button-link and .btn.
+ * Variants: default (secondary), .primary, .danger (outlined), .danger-solid, .link (text).
+ * Every variant shares the control height of inputs so toolbars and inline forms line up.
+ */
 button,
 .button-link,
 .btn {
@@ -114,19 +147,33 @@ button,
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
+  min-height: var(--control-height);
   font: inherit;
+  font-size: 0.925rem;
   font-weight: 600;
+  line-height: 1.2;
   padding: 0.5rem 0.9rem;
   border-radius: var(--radius-md);
   border: 1px solid var(--color-border-strong);
   background: var(--color-surface);
   color: var(--color-text);
   cursor: pointer;
+  text-align: center;
   text-decoration: none;
   justify-self: start;
+  -webkit-tap-highlight-color: transparent;
   transition:
-    border-color 0.15s ease,
-    background-color 0.15s ease;
+    color var(--motion-fast) var(--ease-standard),
+    border-color var(--motion-fast) var(--ease-standard),
+    background-color var(--motion-fast) var(--ease-standard),
+    box-shadow var(--motion-fast) var(--ease-standard);
+}
+
+/* Icons inside buttons follow the text color and stay optically centred. */
+:is(button, .button-link, .btn) > svg {
+  flex: none;
+  width: 1.05rem;
+  height: 1.05rem;
 }
 
 .auth-card button {
@@ -137,12 +184,34 @@ button:hover:not(:disabled),
 .button-link:hover,
 .btn:hover {
   border-color: var(--color-primary);
+  background-color: var(--color-surface-muted);
   text-decoration: none;
 }
 
-button:disabled {
-  opacity: 0.55;
+button:active:not(:disabled),
+.button-link:active,
+.btn:active {
+  background-color: var(--color-surface-sunken);
+}
+
+:is(button, .button-link, .btn):focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+button:disabled,
+:is(.button-link, .btn)[aria-disabled='true'] {
+  opacity: 0.5;
   cursor: not-allowed;
+  box-shadow: none;
+}
+
+:is(.button-link, .btn)[aria-disabled='true'] {
+  pointer-events: none;
+}
+
+button[aria-busy='true'] {
+  cursor: progress;
 }
 
 a.primary,
@@ -158,14 +227,39 @@ button.primary:hover:not(:disabled),
 .btn.primary:hover {
   background: var(--color-primary-hover);
   border-color: var(--color-primary-hover);
+  color: #fff;
 }
 
-button.danger {
+a.primary:active,
+button.primary:active:not(:disabled),
+.btn.primary:active {
+  background: var(--color-primary-active);
+  border-color: var(--color-primary-active);
+}
+
+button.danger,
+.btn.danger {
   color: var(--color-danger);
 }
 
-button.danger:hover:not(:disabled) {
+button.danger:hover:not(:disabled),
+.btn.danger:hover {
   border-color: var(--color-danger);
+  background-color: var(--color-danger-bg);
+}
+
+button.danger-solid,
+.btn.danger-solid {
+  background: var(--color-danger);
+  border-color: var(--color-danger);
+  color: #fff;
+}
+
+button.danger-solid:hover:not(:disabled),
+.btn.danger-solid:hover {
+  background: var(--color-danger-hover);
+  border-color: var(--color-danger-hover);
+  color: #fff;
 }
 
 /* Form controls */
@@ -175,7 +269,7 @@ textarea {
   font: inherit;
   font-size: 0.95rem;
   color: var(--color-text);
-  min-height: 2.5rem;
+  min-height: var(--control-height);
   padding: 0.5rem 0.7rem;
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-md);
@@ -734,8 +828,17 @@ table.data tbody tr:last-child td {
   border-bottom: 0;
 }
 
+table.data tbody td {
+  transition: background-color var(--motion-fast) var(--ease-standard);
+}
+
 table.data tbody tr:hover td {
   background: var(--color-surface-muted);
+}
+
+/* A row whose first link opens the record: the whole row reads as one target on hover. */
+table.data tbody tr:has(td:first-child a:not([class])):hover td {
+  background: var(--color-primary-tint);
 }
 
 .thumb {
@@ -877,9 +980,14 @@ button.link {
   cursor: pointer;
 }
 
-button.link:hover:not(:disabled) {
+button.link:hover:not(:disabled),
+button.link:active:not(:disabled) {
   background: none;
   color: var(--color-primary-hover);
+}
+
+button.link:disabled {
+  text-decoration: none;
 }
 
 button.link.danger {
