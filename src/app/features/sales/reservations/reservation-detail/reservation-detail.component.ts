@@ -12,6 +12,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { hasRoleAtLeast } from '../../../../core/auth/models/user.model';
 import { AuthService } from '../../../../core/auth/services/auth.service';
+import { todayLocal } from '../../../../core/dates/today-local';
 import { toAppError, type AppError } from '../../../../core/error/error-handler';
 import {
   ID_DOCUMENT_TYPE_LABELS,
@@ -26,14 +27,16 @@ import {
   type ReservationPassengerInput,
   type ReservationStatus,
 } from '../../../../core/reservations/models/reservation.model';
+import { formatProviderOrder } from '../../../../core/reservations/provider-order-text';
 import { ReservationService } from '../../../../core/reservations/services/reservation.service';
 import { AlertComponent } from '../../../../shared/components/alert/alert.component';
+import { ConfirmDialogComponent } from '../../../../shared/components/confirm-dialog/confirm-dialog.component';
 import { SpinnerComponent } from '../../../../shared/components/spinner/spinner.component';
 
 @Component({
   selector: 'app-reservation-detail',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, RouterLink, AlertComponent, SpinnerComponent],
+  imports: [DatePipe, RouterLink, AlertComponent, ConfirmDialogComponent, SpinnerComponent],
   template: `
     <div class="stack">
       <a class="button-link" routerLink="/sales/reservations">Volver a reservas</a>
@@ -41,7 +44,7 @@ import { SpinnerComponent } from '../../../../shared/components/spinner/spinner.
       @if (loading()) {
         <app-spinner label="Cargando reserva…" />
       } @else if (detail(); as current) {
-        <header>
+        <header class="page-head">
           <h1>{{ current.reference }}</h1>
           <p>
             {{ statusLabel(current.status) }} · v{{ current.version_number }} ·
@@ -59,64 +62,53 @@ import { SpinnerComponent } from '../../../../shared/components/spinner/spinner.
           <app-alert kind="success">{{ text }}</app-alert>
         }
 
-        <dl>
-          <div>
-            <dt>Total</dt>
-            <dd>{{ current.total }} {{ current.currency }}</dd>
-          </div>
-          <div>
-            <dt>Pagado</dt>
-            <dd>{{ current.paid_total }} {{ current.currency }}</dd>
-          </div>
-          <div>
-            <dt>Saldo</dt>
-            <dd>{{ current.balance }} {{ current.currency }}</dd>
-          </div>
-        </dl>
+        <section class="section">
+          <h2>Resumen</h2>
+          <dl class="facts">
+            <div>
+              <dt>Total</dt>
+              <dd>{{ current.total }} {{ current.currency }}</dd>
+            </div>
+            <div>
+              <dt>Pagado</dt>
+              <dd>{{ current.paid_total }} {{ current.currency }}</dd>
+            </div>
+            <div>
+              <dt>Saldo</dt>
+              <dd>{{ current.balance }} {{ current.currency }}</dd>
+            </div>
+          </dl>
+          @if (
+            canOperate() && (current.status === 'confirmed' || current.status === 'in_progress')
+          ) {
+            <div class="form-actions">
+              @if (current.status === 'confirmed') {
+                <button
+                  class="primary"
+                  type="button"
+                  (click)="onTransition('in_progress')"
+                  [disabled]="saving()"
+                >
+                  Pasar a en ejecución
+                </button>
+              }
+              @if (current.status === 'in_progress') {
+                <button
+                  class="primary"
+                  type="button"
+                  (click)="onTransition('completed')"
+                  [disabled]="saving()"
+                >
+                  Completar
+                </button>
+              }
+            </div>
+          }
+        </section>
 
-        @if (canOperate()) {
-          <div class="actions">
-            @if (current.status === 'confirmed') {
-              <button type="button" (click)="onTransition('in_progress')" [disabled]="saving()">
-                Pasar a en ejecución
-              </button>
-            }
-            @if (current.status === 'in_progress') {
-              <button type="button" (click)="onTransition('completed')" [disabled]="saving()">
-                Completar
-              </button>
-            }
-          </div>
-        }
-
-        @if (!isTerminal()) {
-          <section>
-            <h2>Cancelar</h2>
-            <label>
-              Motivo
-              <textarea
-                [value]="cancelReason()"
-                (input)="cancelReason.set($any($event.target).value)"
-              ></textarea>
-            </label>
-            @if (current.status === 'in_progress') {
-              <label>
-                Informe de contingencia
-                <textarea
-                  [value]="contingency()"
-                  (input)="contingency.set($any($event.target).value)"
-                ></textarea>
-              </label>
-            }
-            <button type="button" (click)="onCancel()" [disabled]="saving()">
-              Cancelar reserva
-            </button>
-          </section>
-        }
-
-        <section>
+        <section class="section">
           <h2>Pasajeros</h2>
-          <ul>
+          <ul class="plain-list">
             @for (pax of current.passengers; track pax.id) {
               <li>
                 {{ pax.first_name }} {{ pax.last_name }} · {{ documentLabel(pax.document_type) }}
@@ -126,14 +118,13 @@ import { SpinnerComponent } from '../../../../shared/components/spinner/spinner.
           </ul>
         </section>
 
-        <section>
+        <section class="section">
           <h2>Servicios</h2>
           @for (item of current.items; track item.id) {
-            <article>
+            <article class="service">
               <h3>{{ item.item_label }}</h3>
-              <p>
-                {{ item.start_date | date: 'mediumDate' }} ·
-                {{ opsLabel(item.ops_status) }}
+              <p class="meta">
+                {{ item.start_date | date: 'mediumDate' }} · {{ opsLabel(item.ops_status) }}
               </p>
               @if (canOperate()) {
                 <div class="actions">
@@ -143,25 +134,33 @@ import { SpinnerComponent } from '../../../../shared/components/spinner/spinner.
                   <button type="button" (click)="onMarkSent(item.id)" [disabled]="saving()">
                     Marcar enviada
                   </button>
-                  <label>
-                    Nuevo proveedor
-                    <select (change)="reassignTarget.set($any($event.target).value)">
+                </div>
+                <div class="form-grid compact reassign">
+                  <div class="field">
+                    <label [for]="'reassign-provider-' + item.id">Nuevo proveedor</label>
+                    <select
+                      [id]="'reassign-provider-' + item.id"
+                      (change)="reassignTarget.set($any($event.target).value)"
+                    >
                       <option value="">—</option>
                       @for (provider of providers(); track provider.id) {
                         <option [value]="provider.id">{{ provider.name }}</option>
                       }
                     </select>
-                  </label>
-                  <label>
-                    Motivo de reasignación
+                  </div>
+                  <div class="field">
+                    <label [for]="'reassign-reason-' + item.id">Motivo de reasignación</label>
                     <input
+                      [id]="'reassign-reason-' + item.id"
                       [value]="reassignReason()"
                       (input)="reassignReason.set($any($event.target).value)"
                     />
-                  </label>
-                  <button type="button" (click)="onReassign(item.id)" [disabled]="saving()">
-                    Reasignar
-                  </button>
+                  </div>
+                  <div class="field align-end">
+                    <button type="button" (click)="onReassign(item.id)" [disabled]="saving()">
+                      Reasignar
+                    </button>
+                  </div>
                 </div>
               }
             </article>
@@ -169,63 +168,88 @@ import { SpinnerComponent } from '../../../../shared/components/spinner/spinner.
         </section>
 
         @if (!isTerminal()) {
-          <section>
+          <section class="section">
             <h2>Nueva versión (fechas)</h2>
-            <p>Se conserva el total y los pagos de la familia. No edite la versión actual.</p>
-            @for (item of versionItems(); track item.id; let i = $index) {
-              <label>
-                {{ item.item_label }} · inicio
-                <input
-                  type="date"
-                  [value]="item.start_date"
-                  (input)="patchItemDate(i, 'start_date', $any($event.target).value)"
-                />
-              </label>
-            }
-            <button type="button" (click)="onNewVersion()" [disabled]="saving()">
-              Crear versión
-            </button>
+            <p class="hint">
+              Se conserva el total y los pagos de la familia. No edite la versión actual.
+            </p>
+            <div class="form-grid">
+              @for (item of versionItems(); track item.id; let i = $index) {
+                <div class="field">
+                  <label [for]="'version-start-' + item.id">{{ item.item_label }} · inicio</label>
+                  <input
+                    type="date"
+                    [id]="'version-start-' + item.id"
+                    [value]="item.start_date"
+                    (input)="patchItemDate(i, 'start_date', $any($event.target).value)"
+                  />
+                </div>
+              }
+            </div>
+            <div class="form-actions">
+              <button type="button" (click)="onNewVersion()" [disabled]="saving()">
+                Crear versión
+              </button>
+            </div>
           </section>
         }
 
-        <section>
+        <section class="section">
           <h2>Abono extra</h2>
-          <label>
-            Monto
-            <input
-              type="number"
-              min="0.01"
-              step="0.01"
-              [value]="payAmount()"
-              (input)="payAmount.set($any($event.target).value)"
-            />
-          </label>
-          <label>
-            Fecha
-            <input type="date" [value]="payOn()" (input)="payOn.set($any($event.target).value)" />
-          </label>
-          <label>
-            Método
-            <select [value]="payMethod()" (change)="payMethod.set($any($event.target).value)">
-              @for (option of methods; track option) {
-                <option [value]="option">{{ methodLabel(option) }}</option>
-              }
-            </select>
-          </label>
-          <label>
-            Referencia
-            <input [value]="payRef()" (input)="payRef.set($any($event.target).value)" />
-          </label>
-          <label>
-            Comprobante
-            <input type="file" (change)="onReceipt($event)" />
-          </label>
-          <button type="button" (click)="onRecordPayment()" [disabled]="saving()">
-            Registrar abono
-          </button>
+          <div class="form-grid">
+            <div class="field">
+              <label for="pay-amount">Monto ({{ current.currency }})</label>
+              <input
+                id="pay-amount"
+                type="number"
+                min="0.01"
+                step="0.01"
+                [value]="payAmount()"
+                (input)="payAmount.set($any($event.target).value)"
+              />
+            </div>
+            <div class="field">
+              <label for="pay-on">Fecha de pago</label>
+              <input
+                id="pay-on"
+                type="date"
+                [value]="payOn()"
+                (input)="payOn.set($any($event.target).value)"
+              />
+            </div>
+            <div class="field">
+              <label for="pay-method">Método</label>
+              <select
+                id="pay-method"
+                [value]="payMethod()"
+                (change)="payMethod.set($any($event.target).value)"
+              >
+                @for (option of methods; track option) {
+                  <option [value]="option">{{ methodLabel(option) }}</option>
+                }
+              </select>
+            </div>
+            <div class="field">
+              <label for="pay-ref">Referencia</label>
+              <input
+                id="pay-ref"
+                [value]="payRef()"
+                (input)="payRef.set($any($event.target).value)"
+              />
+            </div>
+            <div class="field span-all">
+              <label for="pay-receipt">Comprobante</label>
+              <input id="pay-receipt" type="file" (change)="onReceipt($event)" />
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="primary" type="button" (click)="onRecordPayment()" [disabled]="saving()">
+              Registrar abono
+            </button>
+          </div>
         </section>
 
-        <section>
+        <section class="section">
           <h2>Voucher</h2>
           @if (voucherToken(); as token) {
             <p>
@@ -249,11 +273,115 @@ import { SpinnerComponent } from '../../../../shared/components/spinner/spinner.
               Copiar para WhatsApp
             </button>
             <button type="button" (click)="onPrint()">Imprimir</button>
-            @if (isAdmin()) {
-              <button type="button" (click)="onVoid()" [disabled]="saving()">Anular voucher</button>
-            }
           </div>
         </section>
+
+        @if (!isTerminal() || isAdmin()) {
+          <section class="section danger-zone" aria-labelledby="danger-zone-title">
+            <h2 id="danger-zone-title">Zona de peligro</h2>
+            @if (!isTerminal()) {
+              <div class="danger-row">
+                <div>
+                  <p class="danger-title">Cancelar reserva</p>
+                  <p class="hint">La reserva pasa a «Cancelada». No se puede deshacer.</p>
+                </div>
+                <button
+                  class="danger"
+                  type="button"
+                  (click)="cancelDialogOpen.set(true)"
+                  [disabled]="saving()"
+                >
+                  Cancelar reserva…
+                </button>
+              </div>
+            }
+            @if (isAdmin()) {
+              <div class="danger-row">
+                <div>
+                  <p class="danger-title">Anular voucher</p>
+                  <p class="hint">El enlace público actual deja de funcionar.</p>
+                </div>
+                <button
+                  class="danger"
+                  type="button"
+                  (click)="voidDialogOpen.set(true)"
+                  [disabled]="saving()"
+                >
+                  Anular voucher…
+                </button>
+              </div>
+            }
+          </section>
+        }
+
+        <app-confirm-dialog
+          [open]="cancelDialogOpen()"
+          [title]="'¿Cancelar la reserva ' + current.reference + '?'"
+          confirmLabel="Cancelar reserva"
+          cancelLabel="Volver sin cancelar"
+          [busy]="saving()"
+          [confirmDisabled]="!canSubmitCancel()"
+          (confirmed)="onCancel()"
+          (dismissed)="cancelDialogOpen.set(false)"
+        >
+          <dl class="facts">
+            <div>
+              <dt>Estado actual</dt>
+              <dd>{{ statusLabel(current.status) }}</dd>
+            </div>
+            <div>
+              <dt>Pagado</dt>
+              <dd>{{ current.paid_total }} {{ current.currency }}</dd>
+            </div>
+          </dl>
+          @if (error(); as failure) {
+            <app-alert kind="error">{{ failure.message }}</app-alert>
+          }
+          <app-alert kind="warning">
+            La reserva pasará a «Cancelada» y no se podrá reactivar.
+          </app-alert>
+          <div class="field">
+            <label class="req" for="cancel-reason">Motivo</label>
+            <textarea
+              id="cancel-reason"
+              maxlength="500"
+              aria-describedby="cancel-reason-hint"
+              [value]="cancelReason()"
+              (input)="cancelReason.set($any($event.target).value)"
+            ></textarea>
+            <p class="hint" id="cancel-reason-hint">
+              Obligatorio, hasta 500 caracteres ({{ cancelReason().trim().length }}/500).
+            </p>
+          </div>
+          @if (current.status === 'in_progress') {
+            <div class="field">
+              <label class="req" for="cancel-contingency">Informe de contingencia</label>
+              <textarea
+                id="cancel-contingency"
+                [value]="contingency()"
+                (input)="contingency.set($any($event.target).value)"
+              ></textarea>
+              <p class="hint">Obligatorio para cancelar una reserva en ejecución.</p>
+            </div>
+          }
+        </app-confirm-dialog>
+
+        <app-confirm-dialog
+          [open]="voidDialogOpen()"
+          title="¿Anular el voucher?"
+          confirmLabel="Anular voucher"
+          [busy]="saving()"
+          (confirmed)="onVoid()"
+          (dismissed)="voidDialogOpen.set(false)"
+        >
+          @if (error(); as failure) {
+            <app-alert kind="error">{{ failure.message }}</app-alert>
+          }
+          <p>
+            El enlace público del voucher de {{ current.reference }} dejará de funcionar para el
+            viajero. Para enviar uno nuevo habrá que reemitirlo.
+          </p>
+        </app-confirm-dialog>
       } @else {
         <app-alert kind="warning">No se encontró la reserva.</app-alert>
       }
@@ -265,18 +393,65 @@ import { SpinnerComponent } from '../../../../shared/components/spinner/spinner.
       gap: 1rem;
       max-width: 48rem;
     }
+
     .actions {
       display: flex;
       flex-wrap: wrap;
       gap: 0.5rem;
     }
-    dl {
-      display: grid;
-      gap: 0.35rem;
+
+    .plain-list {
+      margin: 0;
+      padding-left: 1.1rem;
     }
-    dl div {
+
+    .service {
+      display: grid;
+      gap: 0.6rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--color-border);
+    }
+
+    .service:first-of-type {
+      padding-top: 0;
+      border-top: 0;
+    }
+
+    .service h3 {
+      margin: 0;
+      font-size: 0.95rem;
+    }
+
+    .service .meta {
+      color: var(--color-text-muted);
+      font-size: 0.875rem;
+    }
+
+    .field.align-end {
+      align-content: end;
+    }
+
+    .danger-zone {
+      border-color: var(--color-danger-border);
+    }
+
+    .danger-row {
       display: flex;
+      flex-wrap: wrap;
+      align-items: center;
       justify-content: space-between;
+      gap: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--color-border);
+    }
+
+    .danger-zone > h2 + .danger-row {
+      padding-top: 0;
+      border-top: 0;
+    }
+
+    .danger-title {
+      font-weight: 600;
     }
   `,
 })
@@ -295,11 +470,13 @@ export class ReservationDetailComponent {
   protected readonly providers = signal<{ id: string; name: string }[]>([]);
   protected readonly cancelReason = signal('');
   protected readonly contingency = signal('');
+  protected readonly cancelDialogOpen = signal(false);
+  protected readonly voidDialogOpen = signal(false);
   protected readonly reassignTarget = signal('');
   protected readonly reassignReason = signal('');
   protected readonly versionItems = signal<ReservationItem[]>([]);
   protected readonly payAmount = signal('');
-  protected readonly payOn = signal(new Date().toISOString().slice(0, 10));
+  protected readonly payOn = signal(todayLocal());
   protected readonly payMethod = signal<PaymentMethod>('bank_transfer');
   protected readonly payRef = signal('');
   protected readonly receiptFile = signal<File | null>(null);
@@ -315,6 +492,14 @@ export class ReservationDetailComponent {
     hasRoleAtLeast(this.auth.profile()?.role ?? null, 'operator'),
   );
   protected readonly isAdmin = computed(() => this.auth.profile()?.role === 'admin');
+  /** Mirrors `cancel_reservation`: reason 1–500; in execution it also needs the report. */
+  protected readonly canSubmitCancel = computed(() => {
+    const reason = this.cancelReason().trim();
+    if (reason.length === 0 || reason.length > 500) {
+      return false;
+    }
+    return this.detail()?.status !== 'in_progress' || this.contingency().trim().length > 0;
+  });
   protected readonly isTerminal = computed(() => {
     const status = this.detail()?.status;
     return status != null && isReservationTerminal(status);
@@ -367,6 +552,9 @@ export class ReservationDetailComponent {
         this.cancelReason().trim(),
         current.status === 'in_progress' ? this.contingency().trim() : null,
       );
+      this.cancelDialogOpen.set(false);
+      this.cancelReason.set('');
+      this.contingency.set('');
       this.notice.set('Reserva cancelada.');
       await this.reload();
     });
@@ -375,8 +563,8 @@ export class ReservationDetailComponent {
   protected async onCopyOrder(item: ReservationItem): Promise<void> {
     await this.run(async () => {
       const payload = await this.reservations.providerOrderText(item.id);
-      await navigator.clipboard.writeText(JSON.stringify(payload, null, 2));
-      this.notice.set('Orden copiada.');
+      await navigator.clipboard.writeText(formatProviderOrder(payload, this.detail()?.reference));
+      this.notice.set(`Orden de «${item.item_label}» copiada como texto.`);
     });
   }
 
@@ -475,6 +663,7 @@ export class ReservationDetailComponent {
         return;
       }
       await this.reservations.voidVoucher(familyId);
+      this.voidDialogOpen.set(false);
       this.voucherToken.set(null);
       this.notice.set('Voucher anulado.');
     });

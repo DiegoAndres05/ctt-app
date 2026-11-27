@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { todayLocal } from '../../../core/dates/today-local';
 import { toAppError, type AppError } from '../../../core/error/error-handler';
 import { formatRate, type FunnelReport } from '../../../core/analytics/models/analytics.model';
 import { AnalyticsService } from '../../../core/analytics/services/analytics.service';
@@ -173,5 +174,5 @@ export function monthStart(): string {
 }
 
 export function today(): string {
-  return new Date().toISOString().slice(0, 10);
+  return todayLocal();
 }

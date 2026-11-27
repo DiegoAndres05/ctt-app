@@ -10,6 +10,7 @@ import {
   type YachtIcon,
   type YachtLine,
 } from '../../../../core/catalog/models/public-listing.model';
+import { slugify } from '../../../../core/catalog/services/category.service';
 import type { ProductType } from '../../../../core/catalog/models/product.model';
 
 /** Editable public-listing fields. Mirrors the 009 ficha without a new table. */
@@ -139,7 +140,8 @@ export function buildSavePayload(
   const displayPrice = optionalNumber(draft.displayPrice);
   const originalPrice = optionalNumber(draft.originalPrice);
   const rating = optionalNumber(draft.rating);
-  const slug = (draft.publicSlug.trim() || fallbackSlug).toLowerCase();
+  // Acepta lo que escriba el operador (espacios, tildes, ñ…) y lo deja en formato de URL válido.
+  const slug = draft.publicSlug.trim() ? slugify(draft.publicSlug) : fallbackSlug.toLowerCase();
 
   return {
     product_id: productId,

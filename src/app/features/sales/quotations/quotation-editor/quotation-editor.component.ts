@@ -39,6 +39,7 @@ import {
   QuotationService,
   readQuotationToken,
 } from '../../../../core/quotations/services/quotation.service';
+import { ReservationService } from '../../../../core/reservations/services/reservation.service';
 import {
   LIST_SEARCH_DEBOUNCE_MS,
   debounce,
@@ -111,14 +112,23 @@ const EMPTY_ADJUSTMENT = {
         <header class="heading">
           <h1>{{ current.reference ?? 'Cotización sin emitir' }}</h1>
           <p>{{ statusLabel(current.status) }} · v{{ current.version_number }}</p>
-          @if (current.status === 'accepted') {
-            <a
-              class="primary button-link"
-              [routerLink]="['/sales/reservations/new']"
-              [queryParams]="{ quotationVersionId: current.id }"
-            >
-              Confirmar reserva
-            </a>
+          @if (current.status === 'accepted' && reservationChecked()) {
+            @if (linkedReservation(); as booked) {
+              <a
+                class="primary button-link"
+                [routerLink]="['/sales/reservations', booked.version_id]"
+              >
+                Ver reserva {{ booked.reference }}
+              </a>
+            } @else {
+              <a
+                class="primary button-link"
+                [routerLink]="['/sales/reservations/new']"
+                [queryParams]="{ quotationVersionId: current.id }"
+              >
+                Confirmar reserva
+              </a>
+            }
           }
         </header>
 
@@ -370,9 +380,16 @@ const EMPTY_ADJUSTMENT = {
                 </div>
               </div>
 
-              <label for="notes">Notas internas</label>
-              <textarea id="notes" rows="3" [formField]="textsForm.notes"></textarea>
-              <p class="hint">Las notas internas nunca aparecen en la propuesta pública.</p>
+              <div class="internal-note field">
+                <p class="internal-tag" id="notes-scope">Solo equipo · no se envía al cliente</p>
+                <label for="notes">Notas internas</label>
+                <textarea
+                  id="notes"
+                  rows="3"
+                  aria-describedby="notes-scope"
+                  [formField]="textsForm.notes"
+                ></textarea>
+              </div>
 
               <div class="form-actions">
                 <button class="primary" type="submit" [disabled]="saving()">Guardar textos</button>
@@ -384,8 +401,11 @@ const EMPTY_ADJUSTMENT = {
             <h3>Exclusiones</h3>
             <p>{{ current.exclusions || '—' }}</p>
             @if (current.commercial_notes) {
-              <h3>Notas internas</h3>
-              <p>{{ current.commercial_notes }}</p>
+              <div class="internal-note">
+                <p class="internal-tag">Solo equipo · no se envía al cliente</p>
+                <h3>Notas internas</h3>
+                <p>{{ current.commercial_notes }}</p>
+              </div>
             }
           }
         </section>
@@ -586,6 +606,28 @@ const EMPTY_ADJUSTMENT = {
     </div>
   `,
   styles: `
+    /* Team-only notes: set apart from the texts the traveler sees in the proposal. */
+    .internal-note {
+      margin-top: 0.75rem;
+      padding: 0.75rem 0.9rem;
+      border: 1px dashed var(--color-border-strong);
+      border-radius: var(--radius-md);
+      background: var(--color-surface-sunken);
+    }
+
+    .internal-note h3 {
+      margin: 0.25rem 0;
+      font-size: 0.9rem;
+    }
+
+    .internal-tag {
+      margin: 0;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+    }
     .stack {
       display: grid;
       gap: 0.85rem;
@@ -659,6 +701,7 @@ const EMPTY_ADJUSTMENT = {
 export class QuotationEditorComponent implements UnsavedChangesHost {
   private readonly quotes = inject(QuotationService);
   private readonly preReservations = inject(PreReservationService);
+  private readonly reservations = inject(ReservationService);
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
@@ -670,6 +713,11 @@ export class QuotationEditorComponent implements UnsavedChangesHost {
 
   protected readonly phase = signal<Phase>('loading');
   protected readonly detail = signal<QuotationDetail | null>(null);
+  /** Reservation already confirmed from an accepted version; swaps «Confirmar» for «Ver». */
+  protected readonly linkedReservation = signal<{ version_id: string; reference: string } | null>(
+    null,
+  );
+  protected readonly reservationChecked = signal(false);
   protected readonly breakdown = signal<QuotationBreakdown | null>(null);
   protected readonly error = signal<AppError | null>(null);
   protected readonly notFound = signal(false);
@@ -1263,6 +1311,31 @@ export class QuotationEditorComponent implements UnsavedChangesHost {
     this.breakdown.set(breakdown ?? breakdownOf(detail));
     const token = DELIVERED_STATUSES.includes(detail.status) ? readQuotationToken(detail.id) : null;
     this.publicLink.set(token ? `${window.location.origin}/q/${token}` : null);
+    void this.checkLinkedReservation(detail);
+  }
+
+  /**
+   * Accepted versions may already be a reservation. A failed read falls back to the
+   * «Confirmar reserva» link: the server still rejects a second confirmation.
+   */
+  private async checkLinkedReservation(detail: QuotationDetail): Promise<void> {
+    this.linkedReservation.set(null);
+    this.reservationChecked.set(false);
+    if (detail.status !== 'accepted') {
+      return;
+    }
+    try {
+      const booked = await this.reservations.findByQuotationVersion(detail.id);
+      if (this.detail()?.id === detail.id) {
+        this.linkedReservation.set(booked);
+      }
+    } catch {
+      this.linkedReservation.set(null);
+    } finally {
+      if (this.detail()?.id === detail.id) {
+        this.reservationChecked.set(true);
+      }
+    }
   }
 
   private async mutate(action: (versionId: string) => Promise<unknown>): Promise<boolean> {

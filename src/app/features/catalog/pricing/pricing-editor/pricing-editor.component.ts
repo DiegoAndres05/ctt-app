@@ -10,6 +10,7 @@ import {
 } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { form, FormField, required, submit } from '@angular/forms/signals';
+import { todayLocal } from '../../../../core/dates/today-local';
 import { toAppError, type AppError } from '../../../../core/error/error-handler';
 import type {
   ChargeType,
@@ -249,7 +250,7 @@ export class PricingEditorComponent {
   });
 
   protected readonly resolveDraft = signal({
-    onDate: todayIsoDate(),
+    onDate: todayLocal(),
   });
 
   protected readonly overrideDraft = signal({
@@ -402,8 +403,4 @@ export class PricingEditorComponent {
       this.loading.set(false);
     }
   }
-}
-
-function todayIsoDate(): string {
-  return new Date().toISOString().slice(0, 10);
 }

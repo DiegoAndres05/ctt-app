@@ -9,6 +9,7 @@ import {
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { todayLocal } from '../../../../core/dates/today-local';
 import { toAppError, type AppError } from '../../../../core/error/error-handler';
 import type { QuotationDetail } from '../../../../core/quotations/models/quotation.model';
 import { QuotationService } from '../../../../core/quotations/services/quotation.service';
@@ -45,6 +46,14 @@ interface PassengerDraft {
         <app-spinner label="Cargando cotización…" />
       } @else if (error(); as failure) {
         <app-alert kind="error">{{ failure.message }}</app-alert>
+      } @else if (existing(); as booked) {
+        <app-alert kind="info">
+          Esta cotización ya se confirmó como la reserva {{ booked.reference }}. No hace falta
+          volver a registrar el depósito ni los pasajeros.
+        </app-alert>
+        <a class="primary button-link" [routerLink]="['/sales/reservations', booked.version_id]">
+          Ver reserva {{ booked.reference }}
+        </a>
       } @else if (quotation(); as quote) {
         @if (success(); as result) {
           <app-alert kind="success">
@@ -186,6 +195,11 @@ interface PassengerDraft {
       color: var(--color-danger);
     }
 
+    /* The star sits after the label text; drop the global one that lands after the control. */
+    label.field.req::after {
+      content: none;
+    }
+
     .pax {
       gap: 0.6rem;
       padding: 0.85rem 1rem 1rem;
@@ -216,8 +230,10 @@ export class ReservationConfirmComponent implements UnsavedChangesHost {
     voucher_token: string;
     version_id: string;
   } | null>(null);
+  /** Reservation already confirmed from this quotation version (blocks a second form). */
+  protected readonly existing = signal<{ version_id: string; reference: string } | null>(null);
   protected readonly amount = signal('0');
-  protected readonly paidOn = signal(new Date().toISOString().slice(0, 10));
+  protected readonly paidOn = signal(todayLocal());
   protected readonly method = signal<PaymentMethod>('bank_transfer');
   protected readonly transferRef = signal('');
   protected readonly phones = signal('');
@@ -301,6 +317,7 @@ export class ReservationConfirmComponent implements UnsavedChangesHost {
     this.loading.set(true);
     this.error.set(null);
     this.success.set(null);
+    this.existing.set(null);
     if (!quotationVersionId) {
       this.error.set({
         code: 'VALIDATION_ERROR',
@@ -310,7 +327,11 @@ export class ReservationConfirmComponent implements UnsavedChangesHost {
       return;
     }
     try {
-      const quote = await this.quotations.getById(quotationVersionId);
+      const [quote, existing] = await Promise.all([
+        this.quotations.getById(quotationVersionId),
+        this.reservations.findByQuotationVersion(quotationVersionId),
+      ]);
+      this.existing.set(existing);
       if (!quote) {
         this.error.set({
           code: 'VALIDATION_ERROR',

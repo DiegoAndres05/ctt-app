@@ -93,10 +93,37 @@ interface ServiceRow {
           <p>{{ statusLabel(current.status) }}</p>
         </header>
 
-        <app-alert kind="info">
-          Esta pre-reserva no es una reserva confirmada. Requiere verificación de disponibilidad con
-          los proveedores.
-        </app-alert>
+        @switch (current.status) {
+          @case ('verified') {
+            <app-alert kind="success">
+              Disponibilidad verificada con los proveedores. Aún no es una reserva confirmada.
+            </app-alert>
+          }
+          @case ('pending_verification') {
+            <app-alert kind="info">
+              Esta pre-reserva no es una reserva confirmada. Requiere verificación de disponibilidad
+              con los proveedores.
+            </app-alert>
+          }
+          @case ('partially_verified') {
+            <app-alert kind="info">
+              Esta pre-reserva no es una reserva confirmada. Faltan servicios por verificar con los
+              proveedores.
+            </app-alert>
+          }
+          @case ('requires_adjustment') {
+            <app-alert kind="warning">
+              Esta pre-reserva no es una reserva confirmada. Algún servicio no está disponible o
+              tiene una alternativa sugerida.
+            </app-alert>
+          }
+          @case ('expired') {
+            <app-alert kind="warning">
+              Esta pre-reserva no es una reserva confirmada. Venció la retención de algún servicio
+              disponible.
+            </app-alert>
+          }
+        }
 
         @if (current.status === 'cancelled') {
           <app-alert kind="warning">Pre-reserva cancelada: {{ current.cancel_reason }}</app-alert>

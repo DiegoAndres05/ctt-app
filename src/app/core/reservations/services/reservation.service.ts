@@ -75,6 +75,26 @@ export class ReservationService {
     return { rows: (data ?? []) as ReservationListRow[], total: count ?? 0 };
   }
 
+  /**
+   * The latest reservation version confirmed from a quotation version, if any.
+   * Read-only UI hint: the server still rejects a second confirmation on its own.
+   */
+  async findByQuotationVersion(
+    quotationVersionId: string,
+  ): Promise<{ version_id: string; reference: string } | null> {
+    const { data, error } = await this.supabase.client
+      .from('reservation_list')
+      .select('version_id, reference')
+      .eq('quotation_version_id', quotationVersionId)
+      .order('version_number', { ascending: false })
+      .limit(1)
+      .maybeSingle();
+    if (error) {
+      throw toAppError(error);
+    }
+    return (data as { version_id: string; reference: string } | null) ?? null;
+  }
+
   async getById(versionId: string): Promise<ReservationDetail | null> {
     const { data, error } = await this.supabase.client
       .from('reservation_versions')
