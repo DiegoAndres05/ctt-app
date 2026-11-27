@@ -52,6 +52,11 @@ export type AlertKind = 'error' | 'info' | 'success' | 'warning';
       background: var(--color-warning-bg);
       border-color: var(--color-warning-border);
     }
+
+    .alert-warning {
+      color: #92400e;
+      background: #fffbeb;
+    }
   `,
 })
 export class AlertComponent {
