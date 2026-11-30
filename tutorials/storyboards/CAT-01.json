@@ -1,0 +1,495 @@
+{
+  "id": "CAT-01",
+  "module": "catalog-pricing",
+  "category": "Configuración",
+  "title": "Crear una experiencia y su tarifa",
+  "subtitle": "Datos operativos, contenido bilingüe, foto, precio y activación",
+  "role": "operator",
+  "roleLabel": "Operador o Administrador",
+  "startPath": "/dashboard",
+  "scenes": [
+    {
+      "key": "cover",
+      "type": "cover",
+      "durationSec": 4
+    },
+    {
+      "key": "intro",
+      "type": "card",
+      "eyebrow": "Introducción",
+      "heading": "Del borrador a un producto vendible",
+      "body": "Una experiencia necesita datos operativos para el equipo, contenido en dos idiomas para el sitio y una tarifa vigente para cotizar.",
+      "narration": "Las experiencias son la base del catálogo: el equipo las usa para cotizar y el sitio público las muestra a los viajeros. Por eso combinan datos operativos internos, contenido en español e inglés y una tarifa vigente."
+    },
+    {
+      "key": "objective",
+      "type": "objective",
+      "eyebrow": "Objetivo",
+      "heading": "Lo que aprenderás",
+      "bullets": [
+        "Crear el borrador con datos operativos",
+        "Completar el contenido público ES/EN",
+        "Subir la portada y definir la tarifa",
+        "Activar y publicar el producto"
+      ],
+      "narration": "Vas a crear una experiencia desde cero, completar su ficha pública en dos idiomas, subir la portada, definir la tarifa y activarla."
+    },
+    {
+      "key": "demo",
+      "type": "demo",
+      "segments": [
+        {
+          "key": "s01",
+          "step": "Nueva experiencia",
+          "narration": "En el menú CMS Turístico, abre Experiencias y pulsa Nueva experiencia.",
+          "actions": [
+            {
+              "do": "ensureVisible",
+              "target": {
+                "role": "link",
+                "name": "Experiencias",
+                "within": "nav"
+              },
+              "toggle": {
+                "role": "button",
+                "name": "CMS Turístico",
+                "within": "nav"
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "link",
+                "name": "Experiencias",
+                "within": "nav"
+              }
+            },
+            {
+              "do": "waitFor",
+              "target": {
+                "role": "heading",
+                "name": "Experiencias",
+                "level": 1
+              }
+            },
+            {
+              "do": "goto",
+              "path": "/cms/experiences/new"
+            },
+            {
+              "do": "waitFor",
+              "target": {
+                "role": "heading",
+                "name": "Nueva experiencia",
+                "level": 1
+              }
+            }
+          ]
+        },
+        {
+          "key": "s02",
+          "step": "Información básica",
+          "narration": "Escribe el nombre interno y una descripción para el equipo. Esta descripción no se publica.",
+          "actions": [
+            {
+              "do": "type",
+              "target": {
+                "role": "textbox",
+                "name": "Nombre *"
+              },
+              "text": "Kayak al atardecer {{persona.last}}"
+            },
+            {
+              "do": "type",
+              "target": {
+                "role": "textbox",
+                "name": "Descripción interna"
+              },
+              "text": "Salida con guía certificado. Confirmar marea con el proveedor."
+            }
+          ]
+        },
+        {
+          "key": "s03",
+          "step": "Detalles operativos",
+          "narration": "Completa la duración en minutos, la dificultad, el punto de encuentro y la capacidad del grupo.",
+          "actions": [
+            {
+              "do": "type",
+              "target": {
+                "role": "spinbutton",
+                "name": "Duración (minutos)"
+              },
+              "text": "120",
+              "clear": true
+            },
+            {
+              "do": "select",
+              "target": {
+                "role": "combobox",
+                "name": "Dificultad"
+              },
+              "optionIndex": 1
+            },
+            {
+              "do": "type",
+              "target": {
+                "role": "textbox",
+                "name": "Punto de encuentro",
+                "nth": 0
+              },
+              "text": "Embarcadero La Boquilla"
+            },
+            {
+              "do": "type",
+              "target": {
+                "role": "spinbutton",
+                "name": "Capacidad máxima"
+              },
+              "text": "8",
+              "clear": true
+            },
+            {
+              "do": "check",
+              "target": {
+                "role": "checkbox",
+                "name": "Naturaleza"
+              }
+            }
+          ]
+        },
+        {
+          "key": "s04",
+          "step": "Contenido público",
+          "narration": "En Contenido público escribe el nombre y la descripción en español y en inglés. La vista previa de la derecha muestra cómo se verá la tarjeta.",
+          "actions": [
+            {
+              "do": "scrollTo",
+              "target": {
+                "role": "heading",
+                "name": "Contenido público",
+                "level": 2
+              },
+              "block": "start"
+            },
+            {
+              "do": "type",
+              "target": {
+                "role": "textbox",
+                "name": "Nombre (ES) *"
+              },
+              "text": "Kayak al atardecer"
+            },
+            {
+              "do": "type",
+              "target": {
+                "role": "textbox",
+                "name": "Descripción (ES) *"
+              },
+              "text": "Rema entre manglares con guía local."
+            },
+            {
+              "do": "type",
+              "target": {
+                "role": "textbox",
+                "name": "Nombre (EN) *"
+              },
+              "text": "Sunset kayak tour"
+            },
+            {
+              "do": "type",
+              "target": {
+                "role": "textbox",
+                "name": "Descripción (EN) *"
+              },
+              "text": "Paddle through mangroves with a local guide."
+            },
+            {
+              "do": "highlight",
+              "target": {
+                "role": "complementary"
+              },
+              "ms": 1800
+            }
+          ]
+        },
+        {
+          "key": "s05",
+          "step": "Datos para el sitio",
+          "narration": "Elige la categoría pública, la ubicación y las inclusiones, una por línea, con español e inglés separados por tres barras. Indica también el precio de vitrina.",
+          "actions": [
+            {
+              "do": "scrollTo",
+              "target": {
+                "role": "heading",
+                "name": "Datos de la experiencia",
+                "level": 3
+              },
+              "block": "start"
+            },
+            {
+              "do": "select",
+              "target": {
+                "role": "combobox",
+                "name": "Categoría pública"
+              },
+              "optionIndex": 1
+            },
+            {
+              "do": "type",
+              "target": {
+                "role": "textbox",
+                "name": "Ubicación"
+              },
+              "text": "Cartagena"
+            },
+            {
+              "do": "type",
+              "target": {
+                "role": "textbox",
+                "name": "Inclusiones"
+              },
+              "text": "Guía bilingüe ||| Bilingual guide"
+            },
+            {
+              "do": "type",
+              "target": {
+                "role": "spinbutton",
+                "name": "Precio de vitrina *"
+              },
+              "text": "150000"
+            }
+          ]
+        },
+        {
+          "key": "s06",
+          "step": "Guardar borrador",
+          "narration": "Pulsa Guardar borrador. Al guardar se habilitan las secciones de imágenes y precio.",
+          "actions": [
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Guardar borrador"
+              }
+            },
+            {
+              "do": "waitForUrl",
+              "pattern": "^/cms/experiences/[0-9a-f-]{36}$"
+            },
+            {
+              "do": "waitFor",
+              "target": {
+                "role": "button",
+                "name": "Guardar tarifa"
+              }
+            }
+          ]
+        },
+        {
+          "key": "s07",
+          "step": "Portada",
+          "narration": "Sube la foto de portada en JPEG, PNG o WebP de hasta diez megas. También puedes indicar una referencia externa.",
+          "actions": [
+            {
+              "do": "scrollTo",
+              "target": {
+                "role": "heading",
+                "name": "Imágenes",
+                "level": 2
+              },
+              "block": "start"
+            },
+            {
+              "do": "upload",
+              "file": "kayak-manglar.jpg",
+              "show": {
+                "role": "button",
+                "nameRegex": "^Subir portada"
+              },
+              "ms": 2500
+            },
+            {
+              "do": "highlight",
+              "target": {
+                "role": "heading",
+                "name": "Imágenes",
+                "level": 2
+              },
+              "ms": 1600
+            }
+          ]
+        },
+        {
+          "key": "s08",
+          "step": "Tarifa",
+          "narration": "Define la tarifa: esquema, tipo de cobro y monto. Si luego cambias el monto, se crea una versión nueva y la anterior queda en el histórico.",
+          "actions": [
+            {
+              "do": "scrollTo",
+              "target": {
+                "role": "heading",
+                "name": "Definir o versionar tarifa",
+                "level": 3
+              },
+              "block": "start"
+            },
+            {
+              "do": "select",
+              "target": {
+                "role": "combobox",
+                "name": "Tipo de cobro"
+              },
+              "option": "Por persona"
+            },
+            {
+              "do": "type",
+              "target": {
+                "role": "spinbutton",
+                "name": "Monto"
+              },
+              "text": "150000",
+              "clear": true
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Guardar tarifa"
+              }
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "highlight",
+              "target": {
+                "role": "heading",
+                "name": "Precios",
+                "level": 2
+              },
+              "ms": 1800
+            }
+          ]
+        },
+        {
+          "key": "s09",
+          "step": "Activar",
+          "narration": "Con una tarifa vigente ya puedes activar el producto: elige Activo y pulsa Actualizar estado. Desde ese momento aparece para cotizar.",
+          "actions": [
+            {
+              "do": "scrollTo",
+              "target": {
+                "role": "combobox",
+                "name": "Estado comercial"
+              }
+            },
+            {
+              "do": "select",
+              "target": {
+                "role": "combobox",
+                "name": "Estado comercial"
+              },
+              "option": "Activo"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Actualizar estado"
+              }
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "assertText",
+              "target": {
+                "css": "main"
+              },
+              "pattern": "El producto está activo"
+            },
+            {
+              "do": "highlight",
+              "target": {
+                "role": "heading",
+                "name": "Publicación",
+                "level": 2
+              },
+              "ms": 2600
+            }
+          ]
+        },
+        {
+          "key": "s10",
+          "step": "Publicar en el sitio",
+          "narration": "Cuando la lista de Publicación está completa, aparece el botón Publicar. Púlsalo para que la ficha se muestre en el sitio público.",
+          "actions": [
+            {
+              "do": "highlight",
+              "target": {
+                "role": "heading",
+                "name": "Publicación",
+                "level": 2
+              },
+              "ms": 1600
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Publicar"
+              }
+            },
+            {
+              "do": "wait",
+              "ms": 1800
+            },
+            {
+              "do": "assertText",
+              "target": {
+                "css": "main"
+              },
+              "pattern": "Ficha Publicada|Publicada"
+            },
+            {
+              "do": "highlight",
+              "target": {
+                "role": "heading",
+                "name": "Publicación",
+                "level": 2
+              },
+              "ms": 2200,
+              "zoom": 1.2
+            }
+          ],
+          "callout": {
+            "kind": "info",
+            "text": "Si falta algún requisito, la lista de Publicación te indica cuál."
+          }
+        }
+      ]
+    },
+    {
+      "key": "summary",
+      "type": "summary",
+      "eyebrow": "Resumen",
+      "heading": "Recuerda",
+      "bullets": [
+        "Guarda primero el borrador",
+        "Completa el contenido en ES y EN",
+        "Sin tarifa vigente no se puede activar",
+        "Publica cuando la lista esté completa"
+      ],
+      "narration": "En resumen: guarda primero el borrador, completa el contenido en ambos idiomas, define la tarifa antes de activar y usa la lista de publicación para saber qué falta."
+    },
+    {
+      "key": "outro",
+      "type": "outro",
+      "next": "Siguiente: Gestionar alojamientos",
+      "narration": "En el siguiente tutorial gestionarás alojamientos. Gracias por tu atención."
+    }
+  ]
+}

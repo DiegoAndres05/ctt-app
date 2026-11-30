@@ -1,0 +1,134 @@
+{
+  "id": "FLU-01",
+  "module": "end-to-end",
+  "category": "Flujos completos",
+  "title": "De la solicitud a la reserva confirmada",
+  "subtitle": "El recorrido completo de un caso, de principio a fin",
+  "role": "admin",
+  "roleLabel": "Todo el equipo",
+  "startPath": "/sales/requests",
+  "scenes": [
+    { "key": "cover", "type": "cover", "durationSec": 4 },
+    {
+      "key": "intro", "type": "card", "eyebrow": "Introducción",
+      "heading": "Un caso, seis etapas",
+      "body": "Solicitud, pre-reserva, verificación, cotización, aceptación y reserva. Cada etapa deja el caso listo para la siguiente.",
+      "narration": "En este tutorial seguimos un caso completo: desde que el cliente nos escribe hasta que su reserva queda confirmada. Lo hacemos con una cuenta de administrador para ver todas las etapas; en el día a día, cada rol hace su parte."
+    },
+    {
+      "key": "objective", "type": "objective", "eyebrow": "Objetivo", "heading": "Lo que aprenderás",
+      "bullets": ["Cómo se encadenan las etapas", "Qué habilita cada etapa", "Quién suele hacer cada paso", "Cómo seguir el caso en el recorrido"],
+      "narration": "Verás cómo se encadenan las seis etapas, qué habilita cada una y cómo el recorrido del caso te muestra en qué punto está."
+    },
+    {
+      "key": "demo", "type": "demo",
+      "segments": [
+        {
+          "key": "s01", "step": "1 · Solicitud",
+          "narration": "Etapa uno: el agente registra la solicitud. El cliente llegó por WhatsApp y quiere un día de playa para dos adultos.",
+          "actions": [
+            { "do": "click", "target": { "role": "link", "name": "Nueva solicitud" } },
+            { "do": "select", "target": { "label": "¿Por dónde llegó?" }, "option": "WhatsApp" },
+            { "do": "type", "target": { "label": "Nombre", "exact": true }, "text": "{{persona.first}}" },
+            { "do": "type", "target": { "label": "Apellido" }, "text": "{{persona.last}}" },
+            { "do": "fill", "target": { "label": "Teléfono", "exact": true }, "value": "{{persona.phone}}" },
+            { "do": "fill", "target": { "label": "Fecha de inicio" }, "value": "{{date+50}}" },
+            { "do": "fill", "target": { "label": "Adultos" }, "value": "2" },
+            { "do": "select", "target": { "css": "#product-0" }, "option": "Día de playa en Islas del Rosario" },
+            { "do": "check", "target": { "label": "Informé al cliente sobre el tratamiento de sus datos" } },
+            { "do": "click", "target": { "role": "button", "name": "Guardar solicitud" } },
+            { "do": "waitForUrl", "pattern": "^/sales/requests/[0-9a-f-]{36}$" },
+            { "do": "assertText", "target": { "css": "main h1" }, "pattern": "^SOL-\\d{5}$" }
+          ]
+        },
+        {
+          "key": "s02", "step": "2 · Pre-reserva",
+          "narration": "Etapa dos: con el servicio claro, se crea la pre-reserva con su proveedor y el operador que verificará.",
+          "actions": [
+            { "do": "click", "target": { "role": "link", "name": "Crear pre-reserva" } },
+            { "do": "select", "target": { "role": "combobox", "name": "Producto *" }, "option": "Día de playa en Islas del Rosario" },
+            { "do": "fill", "target": { "role": "textbox", "name": "Proveedor" }, "value": "Náutica Bahía Azul" },
+            { "do": "select", "target": { "role": "combobox", "name": "Operador asignado" }, "option": "Carlos Méndez" },
+            { "do": "click", "target": { "role": "button", "name": "Crear pre-reserva" } },
+            { "do": "waitForUrl", "pattern": "^/sales/pre-reservations/[0-9a-f-]{36}$" },
+            { "do": "assertText", "target": { "css": "main h1" }, "pattern": "^PRE-\\d{5}$" },
+            { "do": "remember", "name": "preRef", "target": { "css": "main h1" }, "pattern": "PRE-\\d{5}" }
+          ]
+        },
+        {
+          "key": "s03", "step": "3 · Verificación",
+          "narration": "Etapa tres: operación confirma con el proveedor y registra que el servicio está disponible. La pre-reserva queda totalmente verificada.",
+          "actions": [
+            { "do": "click", "target": { "role": "link", "name": "Ir a verificación" } },
+            { "do": "click", "target": { "inRow": "{{vars.preRef}}", "role": "button", "name": "Iniciar gestión" } },
+            { "do": "click", "target": { "inRow": "{{vars.preRef}}", "role": "button", "name": "Registrar resultado" } },
+            { "do": "check", "target": { "role": "radio", "name": "Disponible" } },
+            { "do": "fill", "target": { "role": "textbox", "name": "Persona de contacto en el proveedor *" }, "value": "Marta Lozano" },
+            { "do": "select", "target": { "role": "combobox", "name": "Medio de contacto *" }, "option": "Llamada" },
+            { "do": "click", "target": { "role": "button", "name": "Guardar" } },
+            { "do": "waitFor", "target": { "text": "quedó totalmente verificada", "exact": false } }
+          ]
+        },
+        {
+          "key": "s04", "step": "4 · Cotización",
+          "narration": "Etapa cuatro: el agente crea la cotización con los precios del sistema y la emite. El enlace para el cliente aparece difuminado en el video.",
+          "actions": [
+            { "do": "goto", "path": "/sales/quotations/new" },
+            { "do": "select", "target": { "role": "combobox", "name": "Pre-reserva cotizable *" }, "option": "{{vars.preRef}}", "optionContains": true },
+            { "do": "click", "target": { "role": "button", "name": "Crear borrador" } },
+            { "do": "waitFor", "target": { "role": "button", "name": "Emitir cotización" } },
+            { "do": "click", "target": { "role": "button", "name": "Emitir cotización" } },
+            { "do": "waitFor", "target": { "role": "button", "name": "Cerrar sin copiar" } },
+            { "do": "wait", "ms": 1200 },
+            { "do": "click", "target": { "role": "button", "name": "Cerrar sin copiar" } },
+            { "do": "assertText", "target": { "css": "main h1" }, "pattern": "^COT-\\d{5}$" }
+          ]
+        },
+        {
+          "key": "s05", "step": "5 · Aceptación",
+          "narration": "Etapa cinco: el cliente acepta. Si respondió por WhatsApp, el agente registra la respuesta; si usó el enlace, la aceptación llega sola.",
+          "actions": [
+            { "do": "click", "target": { "role": "button", "name": "Registrar respuesta" } },
+            { "do": "check", "target": { "role": "radio", "nameRegex": "^Aceptada" } },
+            { "do": "click", "target": { "inDialog": "Registrar respuesta del cliente", "role": "button", "name": "Registrar respuesta" } },
+            { "do": "waitFor", "target": { "role": "link", "name": "Confirmar reserva" } },
+            { "do": "assertText", "target": { "css": "main" }, "pattern": "Aceptada" }
+          ]
+        },
+        {
+          "key": "s06", "step": "6 · Reserva",
+          "narration": "Etapa seis: con el abono recibido, se confirma la reserva registrando el pago y los pasajeros.",
+          "actions": [
+            { "do": "click", "target": { "role": "link", "name": "Confirmar reserva" } },
+            { "do": "waitFor", "target": { "role": "spinbutton", "name": "Monto del depósito (COP) *" } },
+            { "do": "fill", "target": { "role": "spinbutton", "name": "Monto del depósito (COP) *" }, "value": "300000" },
+            { "do": "fill", "target": { "role": "textbox", "name": "Referencia de transferencia" }, "value": "TRF-DEMO-{{vars.preRef}}" },
+            { "do": "fill", "target": { "inGroup": "Pasajero 1", "role": "textbox", "name": "Nombre" }, "value": "{{persona.first}}" },
+            { "do": "fill", "target": { "inGroup": "Pasajero 1", "role": "textbox", "name": "Apellido" }, "value": "{{persona.last}}" },
+            { "do": "fill", "target": { "inGroup": "Pasajero 1", "role": "textbox", "name": "Número" }, "value": "DEMO-0001" },
+            { "do": "fill", "target": { "inGroup": "Pasajero 2", "role": "textbox", "name": "Nombre" }, "value": "Andrea" },
+            { "do": "fill", "target": { "inGroup": "Pasajero 2", "role": "textbox", "name": "Apellido" }, "value": "{{persona.last}}" },
+            { "do": "fill", "target": { "inGroup": "Pasajero 2", "role": "textbox", "name": "Número" }, "value": "DEMO-0002" },
+            { "do": "click", "target": { "role": "button", "name": "Confirmar reserva" } },
+            { "do": "waitFor", "target": { "text": "confirmada. El voucher se muestra una sola vez.", "exact": false } },
+            { "do": "click", "target": { "role": "link", "name": "Ir al detalle" } },
+            { "do": "assertText", "target": { "css": "main h1" }, "pattern": "^RSV-\\d{5}$" }
+          ]
+        },
+        {
+          "key": "s07", "step": "El caso completo",
+          "narration": "El recorrido del caso enlaza las seis etapas: solicitud, pre-reserva verificada, cotización aceptada y reserva confirmada. Desde aquí, operación sigue con los proveedores y los pagos.",
+          "actions": [
+            { "do": "highlight", "target": { "role": "navigation", "name": "Recorrido del caso" }, "ms": 4000, "zoom": 1.2 }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "summary", "type": "summary", "eyebrow": "Resumen", "heading": "Recuerda",
+      "bullets": ["Solicitud → pre-reserva → verificación", "Cotización → aceptación → reserva", "Cada etapa habilita la siguiente", "El recorrido del caso muestra dónde está"],
+      "narration": "En resumen: solicitud, pre-reserva, verificación, cotización, aceptación y reserva. Cada etapa habilita la siguiente y el recorrido del caso te muestra siempre en qué punto está."
+    },
+    { "key": "outro", "type": "outro", "next": "Siguiente: Errores frecuentes", "narration": "En el siguiente tutorial verás cómo resolver los errores más frecuentes. Gracias por tu atención." }
+  ]
+}

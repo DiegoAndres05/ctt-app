@@ -1,0 +1,29 @@
+{
+  "name": "cttadmin-tutorials",
+  "private": true,
+  "type": "module",
+  "description": "Pipeline de producción de video tutoriales de CTTAdmin (separado del código de negocio).",
+  "scripts": {
+    "fixtures": "node scripts/fixtures.mjs",
+    "discover": "node scripts/discover.mjs",
+    "narrate": "node scripts/narrate.mjs",
+    "record": "node scripts/record.mjs",
+    "render": "node scripts/render.mjs",
+    "validate": "node scripts/validate.mjs",
+    "manifest": "node scripts/manifest.mjs",
+    "build": "node scripts/build.mjs",
+    "studio": "remotion studio remotion/src/index.ts --public-dir remotion/public",
+    "typecheck": "tsc -p remotion/tsconfig.json"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.547",
+    "@remotion/cli": "4.0.547",
+    "@remotion/renderer": "4.0.547",
+    "@types/react": "19.3.3",
+    "playwright": "1.65.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.547",
+    "typescript": "7.0.2"
+  }
+}

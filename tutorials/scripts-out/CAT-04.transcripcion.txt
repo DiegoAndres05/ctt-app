@@ -1,0 +1,17 @@
+Los adicionales son extras que el cliente puede sumar a un servicio, como un traslado o un seguro. Las categorías internas ayudan al equipo a ordenar y filtrar el catálogo.
+
+Aprenderás a crear un adicional y una categoría interna desde los Ajustes del catálogo.
+
+En CMS Turístico, abre Ajustes del catálogo. Arriba están los ajustes del sitio público y abajo los del catálogo interno.
+
+Abre Adicionales y pulsa Nuevo adicional.
+
+Escribe el nombre y la descripción, elige si se cobra por persona, por unidad o por servicio, y guarda.
+
+Ahora vuelve a los ajustes y abre Categorías internas. Esta taxonomía es solo para el equipo y no reemplaza las categorías públicas del sitio.
+
+Escribe el nombre de la nueva categoría y guarda. Aparecerá en la tabla y como opción en el editor de productos.
+
+En resumen: los adicionales son extras con su unidad de cobro, las categorías internas ordenan el catálogo para el equipo y las categorías públicas se gestionan en los ajustes del sitio.
+
+En el siguiente tutorial configurarás cómo se ve tu catálogo en el sitio. Gracias por tu atención.

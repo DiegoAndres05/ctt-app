@@ -9,7 +9,16 @@
     "test": "ng test",
     "lint": "ng lint",
     "format": "prettier --write \"src/**/*.{ts,html,scss,json}\"",
-    "format:check": "prettier --check \"src/**/*.{ts,html,scss,json}\""
+    "format:check": "prettier --check \"src/**/*.{ts,html,scss,json}\"",
+    "tutorials:fixtures": "npm --prefix tutorials run fixtures --",
+    "tutorials:discover": "npm --prefix tutorials run discover --",
+    "tutorials:record": "npm --prefix tutorials run record --",
+    "tutorials:narrate": "npm --prefix tutorials run narrate --",
+    "tutorials:render": "npm --prefix tutorials run render --",
+    "tutorials:validate": "npm --prefix tutorials run validate --",
+    "tutorials:build": "npm --prefix tutorials run build --",
+    "tutorials:manifest": "npm --prefix tutorials run manifest --",
+    "tutorials:install": "npm --prefix tutorials install && npx --prefix tutorials playwright install chromium"
   },
   "private": true,
   "packageManager": "npm@11.6.2",

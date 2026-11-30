@@ -1,0 +1,113 @@
+1
+00:00:04,600 --> 00:00:07,814
+Cada viajero tiene un
+único perfil en tu agencia.
+
+2
+00:00:07,814 --> 00:00:13,258
+Ahí se reúnen sus datos de contacto, su
+documento y todas sus solicitudes, para que
+
+3
+00:00:13,258 --> 00:00:16,145
+nadie tenga que volver a preguntar lo mismo.
+
+4
+00:00:17,645 --> 00:00:22,794
+Aprenderás a buscar un cliente, corregir
+sus datos, consultar su historial y
+
+5
+00:00:22,794 --> 00:00:25,436
+entender cómo se protege su privacidad.
+
+6
+00:00:27,257 --> 00:00:29,716
+En el menú Comercial, abre Clientes.
+
+7
+00:00:29,716 --> 00:00:34,977
+El directorio muestra el correo, el
+teléfono y cuántas solicitudes tiene cada
+
+8
+00:00:34,977 --> 00:00:35,524
+persona.
+
+9
+00:00:35,975 --> 00:00:41,177
+Escribe parte del nombre, del correo o del
+teléfono en el buscador y abre su ficha.
+
+10
+00:00:41,628 --> 00:00:43,744
+Corrige los datos que cambiaron.
+
+11
+00:00:43,744 --> 00:00:47,712
+Por ejemplo, el cliente nos dio
+un nuevo número de teléfono.
+
+12
+00:00:47,712 --> 00:00:50,555
+Necesitas al menos un correo o un teléfono.
+
+13
+00:00:51,007 --> 00:00:55,256
+Si ya tienes su documento, elige
+el tipo y escribe el número.
+
+14
+00:00:55,256 --> 00:00:57,207
+Luego pulsa Guardar cambios.
+
+15
+00:00:58,867 --> 00:01:02,300
+Más abajo está el historial
+con todas sus solicitudes.
+
+16
+00:01:02,300 --> 00:01:07,514
+Desde aquí también puedes crear una nueva
+solicitud para este cliente sin volver a
+
+17
+00:01:07,514 --> 00:01:08,722
+escribir sus datos.
+
+18
+00:01:09,173 --> 00:01:14,056
+Si un cliente pide borrar sus datos,
+un administrador puede anonimizarlo.
+
+19
+00:01:14,056 --> 00:01:19,007
+Se eliminan su nombre y contacto, pero
+se conserva el historial comercial.
+
+20
+00:01:21,661 --> 00:01:22,368
+En resumen:
+
+21
+00:01:22,368 --> 00:01:27,636
+busca al cliente por cualquiera de sus
+datos, mantén su contacto al día, revisa su
+
+22
+00:01:27,636 --> 00:01:32,454
+historial antes de llamar y pide a un
+administrador la anonimización cuando
+
+23
+00:01:32,454 --> 00:01:33,225
+corresponda.
+
+24
+00:01:34,725 --> 00:01:39,060
+En el siguiente tutorial convertirás
+una solicitud en pre‑reserva.
+
+25
+00:01:39,060 --> 00:01:40,636
+Gracias por tu atención.

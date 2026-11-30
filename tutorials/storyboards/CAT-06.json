@@ -1,0 +1,104 @@
+{
+  "id": "CAT-06",
+  "module": "catalog-pricing",
+  "category": "Configuración",
+  "title": "Blog: escribir, traducir y publicar un artículo",
+  "subtitle": "Contenido bilingüe con traducción automática local",
+  "role": "operator",
+  "roleLabel": "Operador o Administrador",
+  "startPath": "/cms/blog",
+  "scenes": [
+    { "key": "cover", "type": "cover", "durationSec": 4 },
+    {
+      "key": "intro", "type": "card", "eyebrow": "Introducción",
+      "heading": "Contenido que atrae viajeros",
+      "body": "Los artículos del blog se publican en español e inglés. El panel puede traducir el borrador por ti y tú lo revisas antes de publicar.",
+      "narration": "El blog te ayuda a atraer viajeros con contenido útil. Cada artículo se publica en español y en inglés; el panel puede traducir automáticamente el borrador, y tú lo revisas antes de publicarlo."
+    },
+    {
+      "key": "objective", "type": "objective", "eyebrow": "Objetivo", "heading": "Lo que aprenderás",
+      "bullets": ["Crear un artículo con su dirección", "Redactar título, resumen y contenido", "Subir la portada y traducir al inglés", "Revisar y publicar"],
+      "narration": "Vas a crear un artículo, redactarlo en español, subir su portada, traducirlo al inglés y publicarlo."
+    },
+    {
+      "key": "demo", "type": "demo",
+      "segments": [
+        {
+          "key": "s01", "step": "Nuevo artículo",
+          "narration": "En Blog, pulsa Nuevo artículo. Primero define el slug, que forma la dirección del artículo en el sitio.",
+          "actions": [
+            { "do": "click", "target": { "role": "link", "name": "Nuevo artículo" } },
+            { "do": "waitFor", "target": { "role": "heading", "name": "Nuevo artículo", "level": 1 } },
+            { "do": "type", "target": { "role": "textbox", "name": "Slug *" }, "text": "que-llevar-islas-{{persona.tag}}" }
+          ]
+        },
+        {
+          "key": "s02", "step": "Texto en español",
+          "narration": "Escribe el título, un resumen breve y el texto alternativo de la portada, que describe la imagen para quien no puede verla.",
+          "actions": [
+            { "do": "type", "target": { "role": "textbox", "name": "Título *" }, "text": "Qué llevar a un día de playa en las islas" },
+            { "do": "type", "target": { "role": "textbox", "name": "Resumen *" }, "text": "Lista práctica para disfrutar el paseo sin olvidar lo esencial." },
+            { "do": "type", "target": { "role": "textbox", "name": "Texto alternativo de la portada *" }, "text": "Ilustración de un recorrido turístico" }
+          ]
+        },
+        {
+          "key": "s03", "step": "Contenido",
+          "narration": "Escribe el contenido por bloques: párrafos, subtítulos, listas, citas o imágenes. La vista previa de la derecha se actualiza al instante.",
+          "actions": [
+            { "do": "type", "target": { "role": "textbox", "name": "Texto del párrafo" }, "text": "Lleva protector solar, sombrero, agua y una muda de ropa. Recuerda que en las islas el efectivo es útil." },
+            { "do": "highlight", "target": { "role": "complementary" }, "ms": 2000 }
+          ]
+        },
+        {
+          "key": "s04", "step": "Guardar y portada",
+          "narration": "Guarda el borrador. Con el artículo guardado ya puedes subir la imagen de portada.",
+          "actions": [
+            { "do": "click", "target": { "role": "button", "name": "Guardar borrador" } },
+            { "do": "waitForUrl", "pattern": "^/cms/blog/[0-9a-f-]{36}$" },
+            { "do": "wait", "ms": 1200 },
+            { "do": "scrollTo", "target": { "role": "heading", "name": "Portada", "level": 3 }, "block": "start" },
+            { "do": "upload", "file": "blog-portada.jpg", "ms": 3000 },
+            { "do": "highlight", "target": { "role": "heading", "name": "Portada", "level": 3 }, "ms": 1600 }
+          ]
+        },
+        {
+          "key": "s05", "step": "Traducir al inglés",
+          "narration": "Cambia al idioma Inglés y pulsa Traducir desde Español. El texto se traduce en un servidor de la propia agencia, sin servicios externos, y queda como cambio sin guardar para que lo revises.",
+          "actions": [
+            { "do": "click", "target": { "role": "button", "name": "Inglés (obligatorio para publicar)" } },
+            { "do": "click", "target": { "role": "button", "name": "Traducir desde Español" } },
+            { "do": "waitFor", "target": { "role": "textbox", "name": "Título *" } },
+            { "do": "assertValue", "target": { "role": "textbox", "name": "Título *" }, "pattern": "\\w+" },
+            { "do": "highlight", "target": { "role": "textbox", "name": "Título *" }, "ms": 2200, "zoom": 1.2 }
+          ],
+          "callout": { "kind": "info", "text": "Revisa siempre la traducción: es automática. Hay un límite de caracteres por hora para tu agencia." }
+        },
+        {
+          "key": "s06", "step": "Revisar y guardar",
+          "narration": "Corrige lo que haga falta en la versión en inglés y guarda el borrador.",
+          "actions": [
+            { "do": "highlight", "target": { "role": "textbox", "name": "Resumen *" }, "ms": 1600 },
+            { "do": "click", "target": { "role": "button", "name": "Guardar borrador" } },
+            { "do": "wait", "ms": 1500 }
+          ]
+        },
+        {
+          "key": "s07", "step": "Publicar",
+          "narration": "Con los dos idiomas completos y la portada, pulsa Publicar. El artículo pasa a estar visible en el sitio público.",
+          "actions": [
+            { "do": "click", "target": { "role": "button", "name": "Publicar" } },
+            { "do": "wait", "ms": 2000 },
+            { "do": "assertText", "target": { "css": "body" }, "pattern": "[Pp]ublicad" },
+            { "do": "highlight", "target": { "css": "main h1" }, "ms": 2200 }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "summary", "type": "summary", "eyebrow": "Resumen", "heading": "Recuerda",
+      "bullets": ["Define el slug antes de escribir", "Español e inglés son obligatorios para publicar", "Guarda antes de subir la portada", "Revisa siempre la traducción automática"],
+      "narration": "En resumen: define el slug, redacta en español, guarda para subir la portada, traduce y revisa el inglés, y publica cuando ambos idiomas estén completos."
+    },
+    { "key": "outro", "type": "outro", "next": "Siguiente: Clave pública y migración del blog", "narration": "Gracias por tu atención." }
+  ]
+}

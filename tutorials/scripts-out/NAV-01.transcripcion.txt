@@ -1,0 +1,19 @@
+El panel reúne el trabajo comercial, la operación y el catálogo de tu agencia. Antes de empezar conviene saber dónde está cada cosa y cómo encontrar un caso rápidamente.
+
+Vas a recorrer las secciones del menú, leer la barra superior, usar la búsqueda global y contraer el menú para ganar espacio.
+
+El menú tiene dos bloques. Operaciones reúne el Dashboard, el trabajo Comercial y los Reportes. Gestión y ajustes reúne la Configuración y el CMS Turístico.
+
+Comercial contiene el recorrido completo del caso: solicitudes, pre-reservas, cotizaciones, reservas, verificación y clientes.
+
+Configuración agrupa usuarios, roles, condiciones de cotización y auditoría. El CMS Turístico contiene experiencias, alojamientos, paquetes, el blog y los ajustes del catálogo.
+
+La barra superior muestra tu nombre, tu rol y tu agencia, y el botón para cerrar sesión.
+
+Para encontrar un caso desde cualquier pantalla, pulsa la tecla barra y escribe una referencia o el nombre del cliente. Con las flechas eliges el resultado y con Enter lo abres.
+
+Si necesitas más espacio en pantalla, contrae el menú. Los íconos siguen disponibles y puedes expandirlo cuando quieras.
+
+Recuerda: en Operaciones está el trabajo diario, en Gestión y ajustes la configuración y el catálogo, la tecla barra abre la búsqueda y puedes contraer el menú cuando lo necesites.
+
+En el siguiente tutorial aprenderás a leer tu Dashboard. Gracias por tu atención.

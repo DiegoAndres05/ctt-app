@@ -1,0 +1,126 @@
+WEBVTT
+Language: es-419
+
+1
+00:00:04.600 --> 00:00:09.480
+Para que tu página web muestre el catálogo
+y reciba solicitudes de viajeros,
+
+2
+00:00:09.480 --> 00:00:12.112
+necesita una clave pública de tu agencia.
+
+3
+00:00:12.112 --> 00:00:17.377
+En este tutorial también verás cómo funciona
+la migración desde un sitio o un blog
+
+4
+00:00:17.377 --> 00:00:17.955
+anterior.
+
+5
+00:00:19.455 --> 00:00:24.478
+Vas a generar la clave pública, entender
+cuándo regenerarla o revocarla y revisar
+
+6
+00:00:24.478 --> 00:00:27.826
+las pantallas de migración
+y de publicación del sitio.
+
+7
+00:00:29.636 --> 00:00:33.710
+En Ajustes del catálogo, abre
+Clave pública. Lee el aviso:
+
+8
+00:00:33.710 --> 00:00:38.205
+la clave solo sirve para leer lo
+publicado y enviar solicitudes.
+
+9
+00:00:38.657 --> 00:00:42.585
+Pulsa Regenerar clave y confirma
+con Generar clave nueva.
+
+10
+00:00:42.585 --> 00:00:45.480
+La clave completa se muestra una sola vez;
+
+11
+00:00:45.480 --> 00:00:47.754
+en este video aparece difuminada.
+
+12
+00:00:47.754 --> 00:00:52.302
+Si tu agencia aún no tiene clave,
+el botón se llama Generar clave.
+
+13
+00:00:52.753 --> 00:00:55.478
+Después de copiarla, pulsa Ya la guardé.
+
+14
+00:00:55.478 --> 00:00:58.340
+La tabla muestra tus claves con su estado.
+
+15
+00:00:58.340 --> 00:01:02.087
+Al regenerar, la anterior
+sigue funcionando siete días;
+
+16
+00:01:02.087 --> 00:01:04.132
+Revocar la corta de inmediato.
+
+17
+00:01:04.581 --> 00:01:10.407
+Si tu agencia ya tenía un blog, por ejemplo
+en WordPress, la pantalla Migración del
+
+18
+00:01:10.407 --> 00:01:13.987
+blog copia sus artículos
+con el mismo slug y fecha.
+
+19
+00:01:13.987 --> 00:01:16.935
+Si no tienes blog previo, no la necesitas.
+
+20
+00:01:17.384 --> 00:01:21.321
+Publicación del sitio indica
+cómo llega tu catálogo a la web.
+
+21
+00:01:21.321 --> 00:01:26.741
+En publicación directa, lo que publicas en
+el panel aparece en el sitio sin pasos de
+
+22
+00:01:26.741 --> 00:01:27.128
+copia.
+
+23
+00:01:29.780 --> 00:01:30.504
+En resumen:
+
+24
+00:01:30.504 --> 00:01:36.029
+la clave pública solo permite leer lo
+publicado y enviar solicitudes, se muestra una
+
+25
+00:01:36.029 --> 00:01:41.225
+sola vez, al regenerarla la anterior
+sigue activa siete días y las pantallas de
+
+26
+00:01:41.225 --> 00:01:44.317
+migración solo aplican
+si vienes de otro sitio.
+
+27
+00:01:45.817 --> 00:01:47.454
+Gracias por tu atención.

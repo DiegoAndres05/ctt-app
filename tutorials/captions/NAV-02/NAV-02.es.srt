@@ -1,0 +1,105 @@
+1
+00:00:04,600 --> 00:00:08,029
+El Dashboard es la primera
+pantalla que ves al entrar.
+
+2
+00:00:08,029 --> 00:00:13,362
+En un vistazo te dice cómo va el mes, qué
+casos necesitan atención y cuánto tarda el
+
+3
+00:00:13,362 --> 00:00:14,632
+equipo en responder.
+
+4
+00:00:16,132 --> 00:00:20,310
+Recorreremos cada bloque del Dashboard
+y cómo saltar desde ahí al detalle.
+
+5
+00:00:22,119 --> 00:00:27,543
+Arriba ves el mes, tu agencia y accesos
+rápidos para ir a la cola de verificación o
+
+6
+00:00:27,543 --> 00:00:29,504
+registrar una nueva solicitud.
+
+7
+00:00:29,956 --> 00:00:35,744
+Las tarjetas muestran cuántas solicitudes,
+verificaciones, cotizaciones emitidas y
+
+8
+00:00:35,744 --> 00:00:38,286
+reservas confirmadas hubo en el mes.
+
+9
+00:00:38,286 --> 00:00:40,545
+Cada tarjeta lleva a su listado.
+
+10
+00:00:40,995 --> 00:00:44,000
+El embudo compara cada
+etapa con la anterior.
+
+11
+00:00:44,000 --> 00:00:47,607
+Si una etapa cae mucho, ahí
+está el cuello de botella.
+
+12
+00:00:47,607 --> 00:00:50,144
+Con Detalle abres el reporte completo.
+
+13
+00:00:50,594 --> 00:00:54,708
+Requieren atención lista los casos
+que llevan días sin movimiento.
+
+14
+00:00:54,708 --> 00:00:58,510
+Revísalo cada mañana para que
+ningún cliente quede esperando.
+
+15
+00:00:58,961 --> 00:01:04,158
+Tiempos medios del mes muestra cuánto
+tardamos en responder, verificar y emitir.
+
+16
+00:01:04,158 --> 00:01:06,952
+Ingresos resume lo reservado en el período.
+
+17
+00:01:07,403 --> 00:01:10,234
+Desde cualquier bloque puedes ir al detalle.
+
+18
+00:01:10,234 --> 00:01:14,996
+Por ejemplo, Detalle del embudo abre
+el reporte con filtros y exportación.
+
+19
+00:01:17,650 --> 00:01:18,339
+En resumen:
+
+20
+00:01:18,339 --> 00:01:23,287
+empieza el día en el Dashboard, usa el
+embudo para detectar cuellos de botella,
+
+21
+00:01:23,287 --> 00:01:28,297
+atiende primero lo que requiere atención
+y entra al detalle cuando lo necesites.
+
+22
+00:01:29,797 --> 00:01:33,950
+En el siguiente tutorial registrarás
+una solicitud de cliente.
+
+23
+00:01:33,950 --> 00:01:35,557
+Gracias por tu atención.

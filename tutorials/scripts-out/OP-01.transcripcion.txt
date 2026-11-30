@@ -1,0 +1,27 @@
+Cuando un viajero te escribe por WhatsApp, te llama o visita la agencia, lo primero es registrar su solicitud en el panel. Así todo el equipo ve el caso, sabe quién lo atiende y nada se pierde.
+
+En este tutorial vas a crear una solicitud asistida de principio a fin: verás qué datos son obligatorios, cómo agregar los intereses del cliente y cómo comprobar que quedó registrada.
+
+Empecemos en el menú lateral. Dentro de Comercial, abre Solicitudes. Esta es la bandeja de tu agencia: cada fila muestra el canal, el estado y la persona responsable.
+
+Para registrar un caso que atiendes directamente, pulsa Nueva solicitud.
+
+Si intentas guardar sin completar nada, el sistema te muestra qué falta en cada sección. Es una forma rápida de reconocer los datos obligatorios.
+
+Primero indica por dónde llegó el cliente. En este ejemplo, nos llamó por teléfono.
+
+Antes de crear un cliente nuevo, búscalo por nombre, correo o teléfono para no duplicarlo. Como esta persona es nueva, escribe su nombre, su apellido y al menos un correo o un teléfono. Los avisos en rojo se vuelven a revisar cuando guardas.
+
+Ahora completa las fechas del viaje y cuántas personas viajan. Los adultos son obligatorios; los niños son opcionales.
+
+En Intereses, elige un producto del catálogo. Si el cliente pide algo que todavía no ofreces, agrega otro interés y descríbelo en texto libre.
+
+Anota los requerimientos especiales, como alergias o celebraciones. Por último, confirma que informaste al cliente sobre el tratamiento de sus datos; sin esta confirmación la solicitud no se guarda.
+
+Revisa que todo esté correcto y pulsa Guardar solicitud.
+
+Listo. El sistema le asignó una referencia única que empieza por SOL, la dejó en estado Recibida y te asignó como responsable. Desde aquí continúas la gestión del caso.
+
+Recapitulemos: busca siempre al cliente antes de crearlo, completa los datos obligatorios, usa texto libre cuando el producto no esté en el catálogo y guarda. La referencia SOL te acompañará durante todo el caso.
+
+En el siguiente tutorial verás cómo gestionar la bandeja de solicitudes. Gracias por tu atención.

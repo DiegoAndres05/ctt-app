@@ -1,0 +1,17 @@
+Si tu agencia todavía no usa el panel, puedes registrarla tú mismo. Se crea una organización independiente y quien la registra entra como administrador para invitar al resto del equipo.
+
+Vas a completar el registro de una agencia y entrar al panel como su administrador.
+
+Desde la pantalla de inicio de sesión, el enlace Registrar mi agencia abre este formulario. No hace falta una invitación.
+
+Escribe el nombre comercial de la agencia y tu nombre completo.
+
+Usa tu correo corporativo y una contraseña segura. Esta será la cuenta de administrador de la agencia.
+
+Pulsa Registrar agencia. El sistema crea la organización, te asigna el rol de administrador y abre el panel.
+
+Ya estás dentro. Tu panel empieza vacío: el siguiente paso es crear el catálogo e invitar a tu equipo desde Configuración.
+
+En resumen: cada agencia es una organización aislada, quien la registra queda como administrador, conviene usar un correo corporativo duradero y después se invita al equipo.
+
+En el siguiente tutorial recorrerás el panel. Gracias por tu atención.

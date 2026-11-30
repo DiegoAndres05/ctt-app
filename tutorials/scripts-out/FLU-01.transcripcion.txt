@@ -1,0 +1,21 @@
+En este tutorial seguimos un caso completo: desde que el cliente nos escribe hasta que su reserva queda confirmada. Lo hacemos con una cuenta de administrador para ver todas las etapas; en el día a día, cada rol hace su parte.
+
+Verás cómo se encadenan las seis etapas, qué habilita cada una y cómo el recorrido del caso te muestra en qué punto está.
+
+Etapa uno: el agente registra la solicitud. El cliente llegó por WhatsApp y quiere un día de playa para dos adultos.
+
+Etapa dos: con el servicio claro, se crea la pre-reserva con su proveedor y el operador que verificará.
+
+Etapa tres: operación confirma con el proveedor y registra que el servicio está disponible. La pre-reserva queda totalmente verificada.
+
+Etapa cuatro: el agente crea la cotización con los precios del sistema y la emite. El enlace para el cliente aparece difuminado en el video.
+
+Etapa cinco: el cliente acepta. Si respondió por WhatsApp, el agente registra la respuesta; si usó el enlace, la aceptación llega sola.
+
+Etapa seis: con el abono recibido, se confirma la reserva registrando el pago y los pasajeros.
+
+El recorrido del caso enlaza las seis etapas: solicitud, pre-reserva verificada, cotización aceptada y reserva confirmada. Desde aquí, operación sigue con los proveedores y los pagos.
+
+En resumen: solicitud, pre-reserva, verificación, cotización, aceptación y reserva. Cada etapa habilita la siguiente y el recorrido del caso te muestra siempre en qué punto está.
+
+En el siguiente tutorial verás cómo resolver los errores más frecuentes. Gracias por tu atención.

@@ -1,0 +1,4281 @@
+{
+  "generatedAt": "2026-11-27T20:29:48.333Z",
+  "baseUrl": "http://localhost:4300",
+  "routes": [
+    "/login",
+    "/change-password",
+    "/",
+    "/dashboard",
+    "/sales",
+    "/sales/requests",
+    "/sales/requests/new",
+    "/sales/pre-reservations",
+    "/sales/pre-reservations/new",
+    "/sales/quotations",
+    "/sales/quotations/new",
+    "/sales/reservations",
+    "/sales/reservations/new",
+    "/sales/verification",
+    "/sales/customers",
+    "/settings",
+    "/settings/users",
+    "/settings/users/new",
+    "/settings/roles",
+    "/settings/quotation-terms",
+    "/settings/audit",
+    "/cms",
+    "/cms/experiences",
+    "/cms/experiences/new",
+    "/cms/accommodations",
+    "/cms/accommodations/new",
+    "/cms/packages",
+    "/cms/packages/new",
+    "/cms/blog",
+    "/cms/settings",
+    "/cms/settings/categories",
+    "/cms/settings/public-categories",
+    "/cms/settings/addons",
+    "/cms/settings/addons/new",
+    "/cms/settings/public-taxonomies",
+    "/cms/settings/public-profile",
+    "/cms/settings/public-key",
+    "/cms/settings/blog-migration",
+    "/cms/settings/cutover"
+  ],
+  "roles": {
+    "admin": [
+      {
+        "route": "/",
+        "finalPath": "/dashboard",
+        "accessible": false,
+        "title": "Dashboard · CTTAdmin",
+        "headings": [
+          "Hola, Andrea Morales",
+          "Embudo",
+          "Ingresos",
+          "Requieren atención",
+          "Tiempos medios del mes",
+          "Servicios con reserva"
+        ],
+        "buttons": [],
+        "links": [
+          "Nueva solicitud",
+          "Ver embudo",
+          "Solicitudes 4 Punto de partida del embudo",
+          "Verificadas 0 Punto de partida del embudo",
+          "Cotizaciones emitidas 0 Punto de partida del embudo",
+          "Reservas confirmadas 0 Punto de partida del embudo",
+          "Detalle",
+          "Solicitudes",
+          "Pre-reservas",
+          "Verificadas",
+          "Cotizaciones emitidas",
+          "Reservas confirmadas",
+          "Productos",
+          "Tiempos",
+          "Ranking"
+        ],
+        "labels": [],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "Configuración",
+          "CMS Turístico",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/dashboard",
+        "finalPath": "/dashboard",
+        "accessible": true,
+        "title": "Dashboard · CTTAdmin",
+        "headings": [
+          "Hola, Andrea Morales",
+          "Embudo",
+          "Ingresos",
+          "Requieren atención",
+          "Tiempos medios del mes",
+          "Servicios con reserva"
+        ],
+        "buttons": [],
+        "links": [
+          "Nueva solicitud",
+          "Ver embudo",
+          "Solicitudes 4 Punto de partida del embudo",
+          "Verificadas 0 Punto de partida del embudo",
+          "Cotizaciones emitidas 0 Punto de partida del embudo",
+          "Reservas confirmadas 0 Punto de partida del embudo",
+          "Detalle",
+          "Solicitudes",
+          "Pre-reservas",
+          "Verificadas",
+          "Cotizaciones emitidas",
+          "Reservas confirmadas",
+          "Productos",
+          "Tiempos",
+          "Ranking"
+        ],
+        "labels": [],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "Configuración",
+          "CMS Turístico",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/sales",
+        "finalPath": "/sales/requests",
+        "accessible": false,
+        "title": "Solicitudes · CTTAdmin",
+        "headings": [
+          "Solicitudes"
+        ],
+        "buttons": [
+          "Anterior",
+          "Siguiente"
+        ],
+        "links": [
+          "Nueva solicitud",
+          "SOL-00002",
+          "SOL-00003",
+          "SOL-00001",
+          "SOL-00004"
+        ],
+        "labels": [
+          "Buscar",
+          "Estado Todos Recibida En gestión Descartada En pre-reserva",
+          "Canal Todos Web WhatsApp Teléfono Presencial",
+          "Responsable Todos Mías Sin asignar Andrea Morales Carlos Méndez Lucía Herrera"
+        ],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Solicitudes",
+          "Pre-reservas",
+          "Cotizaciones",
+          "Reservas",
+          "Verificación",
+          "Clientes",
+          "Reportes",
+          "Configuración",
+          "CMS Turístico",
+          "Cerrar sesión",
+          "Anterior",
+          "Siguiente"
+        ]
+      },
+      {
+        "route": "/sales/requests",
+        "finalPath": "/sales/requests",
+        "accessible": true,
+        "title": "Solicitudes · CTTAdmin",
+        "headings": [
+          "Solicitudes"
+        ],
+        "buttons": [
+          "Anterior",
+          "Siguiente"
+        ],
+        "links": [
+          "Nueva solicitud",
+          "SOL-00002",
+          "SOL-00003",
+          "SOL-00001",
+          "SOL-00004"
+        ],
+        "labels": [
+          "Buscar",
+          "Estado Todos Recibida En gestión Descartada En pre-reserva",
+          "Canal Todos Web WhatsApp Teléfono Presencial",
+          "Responsable Todos Mías Sin asignar Andrea Morales Carlos Méndez Lucía Herrera"
+        ],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Solicitudes",
+          "Pre-reservas",
+          "Cotizaciones",
+          "Reservas",
+          "Verificación",
+          "Clientes",
+          "Reportes",
+          "Configuración",
+          "CMS Turístico",
+          "Cerrar sesión",
+          "Anterior",
+          "Siguiente"
+        ]
+      },
+      {
+        "route": "/sales/requests/new",
+        "finalPath": "/sales/requests/new",
+        "accessible": true,
+        "title": "Nueva solicitud · CTTAdmin",
+        "headings": [
+          "Nueva solicitud",
+          "Canal",
+          "Cliente",
+          "Viaje",
+          "Intereses",
+          "Notas del cliente",
+          "Privacidad"
+        ],
+        "buttons": [
+          "+ Agregar interés",
+          "Guardar solicitud"
+        ],
+        "links": [
+          "Volver a solicitudes",
+          "Cancelar"
+        ],
+        "labels": [
+          "¿Por dónde llegó?",
+          "Buscar cliente existente",
+          "Nombre",
+          "Apellido",
+          "Correo",
+          "Teléfono",
+          "País",
+          "Fecha de inicio",
+          "Fecha de fin",
+          "Adultos",
+          "Niños",
+          "Producto",
+          "Descripción",
+          "Cantidad",
+          "Requerimientos especiales",
+          "Informé al cliente sobre el tratamiento de sus datos"
+        ],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Solicitudes",
+          "Pre-reservas",
+          "Cotizaciones",
+          "Reservas",
+          "Verificación",
+          "Clientes",
+          "Reportes",
+          "Configuración",
+          "CMS Turístico",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/sales/pre-reservations",
+        "finalPath": "/sales/pre-reservations",
+        "accessible": true,
+        "title": "Pre-reservas · CTTAdmin",
+        "headings": [
+          "Pre-reservas"
+        ],
+        "buttons": [],
+        "links": [],
+        "labels": [
+          "Buscar",
+          "Estado Todos Pendiente de verificación Parcialmente verificada Totalmente verificada Requiere ajuste Expirada Cancelada",
+          "Responsable Todas Mías Andrea Morales Carlos Méndez Lucía Herrera"
+        ],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Solicitudes",
+          "Pre-reservas",
+          "Cotizaciones",
+          "Reservas",
+          "Verificación",
+          "Clientes",
+          "Reportes",
+          "Configuración",
+          "CMS Turístico",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/sales/pre-reservations/new",
+        "finalPath": "/sales/pre-reservations/new",
+        "accessible": true,
+        "title": "Nueva pre-reserva · CTTAdmin",
+        "headings": [
+          "Nueva pre-reserva"
+        ],
+        "buttons": [],
+        "links": [
+          "Volver a pre-reservas",
+          "Ir a solicitudes"
+        ],
+        "labels": [],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Solicitudes",
+          "Pre-reservas",
+          "Cotizaciones",
+          "Reservas",
+          "Verificación",
+          "Clientes",
+          "Reportes",
+          "Configuración",
+          "CMS Turístico",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/sales/quotations",
+        "finalPath": "/sales/quotations",
+        "accessible": true,
+        "title": "Cotizaciones · CTTAdmin",
+        "headings": [
+          "Cotizaciones"
+        ],
+        "buttons": [],
+        "links": [
+          "Nueva cotización"
+        ],
+        "labels": [
+          "Buscar",
+          "Estado Todos Borrador Emitida Aceptada Rechazada Expirada Anulada Superada por nueva versión"
+        ],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Solicitudes",
+          "Pre-reservas",
+          "Cotizaciones",
+          "Reservas",
+          "Verificación",
+          "Clientes",
+          "Reportes",
+          "Configuración",
+          "CMS Turístico",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/sales/quotations/new",
+        "finalPath": "/sales/quotations/new",
+        "accessible": true,
+        "title": "Nueva cotización · CTTAdmin",
+        "headings": [
+          "Nueva cotización",
+          "Pre-reserva"
+        ],
+        "buttons": [
+          "Crear borrador"
+        ],
+        "links": [
+          "Volver a cotizaciones",
+          "Ir a pre-reservas"
+        ],
+        "labels": [
+          "Buscar",
+          "Pre-reserva cotizable"
+        ],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Solicitudes",
+          "Pre-reservas",
+          "Cotizaciones",
+          "Reservas",
+          "Verificación",
+          "Clientes",
+          "Reportes",
+          "Configuración",
+          "CMS Turístico",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/sales/reservations",
+        "finalPath": "/sales/reservations",
+        "accessible": true,
+        "title": "Reservas · CTTAdmin",
+        "headings": [
+          "Reservas"
+        ],
+        "buttons": [],
+        "links": [],
+        "labels": [
+          "Buscar",
+          "Estado Todos Confirmada En ejecución Completada Cancelada"
+        ],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Solicitudes",
+          "Pre-reservas",
+          "Cotizaciones",
+          "Reservas",
+          "Verificación",
+          "Clientes",
+          "Reportes",
+          "Configuración",
+          "CMS Turístico",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/sales/reservations/new",
+        "finalPath": "/sales/reservations/new",
+        "accessible": true,
+        "title": "Confirmar reserva · CTTAdmin",
+        "headings": [
+          "Confirmar reserva"
+        ],
+        "buttons": [],
+        "links": [
+          "Volver a reservas"
+        ],
+        "labels": [],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Solicitudes",
+          "Pre-reservas",
+          "Cotizaciones",
+          "Reservas",
+          "Verificación",
+          "Clientes",
+          "Reportes",
+          "Configuración",
+          "CMS Turístico",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/sales/verification",
+        "finalPath": "/sales/verification",
+        "accessible": true,
+        "title": "Verificación de disponibilidad · CTTAdmin",
+        "headings": [
+          "Verificación de disponibilidad"
+        ],
+        "buttons": [],
+        "links": [],
+        "labels": [
+          "Buscar",
+          "Estado Requieren acción Pendientes Disponibles No disponibles Alternativa sugerida Todas",
+          "Proveedor Todos Sin proveedor",
+          "Operador Todos Mías Sin asignar Andrea Morales Carlos Méndez",
+          "Agrupar por Sin agrupar Pre-reserva Fecha de servicio Proveedor"
+        ],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Solicitudes",
+          "Pre-reservas",
+          "Cotizaciones",
+          "Reservas",
+          "Verificación",
+          "Clientes",
+          "Reportes",
+          "Configuración",
+          "CMS Turístico",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/sales/customers",
+        "finalPath": "/sales/customers",
+        "accessible": true,
+        "title": "Clientes · CTTAdmin",
+        "headings": [
+          "Clientes"
+        ],
+        "buttons": [
+          "Anterior",
+          "Siguiente"
+        ],
+        "links": [
+          "Andrés Castaño",
+          "Isabel Quintero",
+          "Mariana Ortiz",
+          "Tomás Herrera Vélez"
+        ],
+        "labels": [
+          "Buscar"
+        ],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Solicitudes",
+          "Pre-reservas",
+          "Cotizaciones",
+          "Reservas",
+          "Verificación",
+          "Clientes",
+          "Reportes",
+          "Configuración",
+          "CMS Turístico",
+          "Cerrar sesión",
+          "Anterior",
+          "Siguiente"
+        ]
+      },
+      {
+        "route": "/settings",
+        "finalPath": "/settings",
+        "accessible": true,
+        "title": "CTTAdmin",
+        "headings": [],
+        "buttons": [],
+        "links": [],
+        "labels": [],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "Configuración",
+          "CMS Turístico",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/settings/users",
+        "finalPath": "/settings/users",
+        "accessible": true,
+        "title": "Usuarios · CTTAdmin",
+        "headings": [
+          "Usuarios"
+        ],
+        "buttons": [
+          "Anterior",
+          "Siguiente"
+        ],
+        "links": [
+          "Nuevo usuario",
+          "Andrea Morales",
+          "Carlos Méndez",
+          "Lucía Herrera"
+        ],
+        "labels": [
+          "Buscar",
+          "Rol Todos Administrador Operador Agente",
+          "Estado Todos Activo Inactivo"
+        ],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "Configuración",
+          "Usuarios",
+          "Roles y permisos",
+          "Condiciones de cotización",
+          "Auditoría",
+          "CMS Turístico",
+          "Cerrar sesión",
+          "Anterior",
+          "Siguiente"
+        ]
+      },
+      {
+        "route": "/settings/users/new",
+        "finalPath": "/settings/users/new",
+        "accessible": true,
+        "title": "Nuevo usuario · CTTAdmin",
+        "headings": [
+          "Nuevo colaborador"
+        ],
+        "buttons": [
+          "Crear colaborador"
+        ],
+        "links": [
+          "Volver a usuarios",
+          "Cancelar"
+        ],
+        "labels": [
+          "Nombre completo",
+          "Correo corporativo",
+          "Rol",
+          "Contraseña temporal"
+        ],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "Configuración",
+          "Usuarios",
+          "Roles y permisos",
+          "Condiciones de cotización",
+          "Auditoría",
+          "CMS Turístico",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/settings/roles",
+        "finalPath": "/settings/roles",
+        "accessible": true,
+        "title": "Roles y permisos · CTTAdmin",
+        "headings": [
+          "Roles y permisos",
+          "Administrador",
+          "Operador",
+          "Agente"
+        ],
+        "buttons": [],
+        "links": [
+          "Ver Administrador",
+          "Ver Operador",
+          "Ver Agente"
+        ],
+        "labels": [],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "Configuración",
+          "Usuarios",
+          "Roles y permisos",
+          "Condiciones de cotización",
+          "Auditoría",
+          "CMS Turístico",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/settings/quotation-terms",
+        "finalPath": "/settings/quotation-terms",
+        "accessible": true,
+        "title": "Condiciones de cotización · CTTAdmin",
+        "headings": [
+          "Condiciones de cotización"
+        ],
+        "buttons": [
+          "Guardar plantilla"
+        ],
+        "links": [],
+        "labels": [
+          "Condiciones por defecto"
+        ],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "Configuración",
+          "Usuarios",
+          "Roles y permisos",
+          "Condiciones de cotización",
+          "Auditoría",
+          "CMS Turístico",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/settings/audit",
+        "finalPath": "/settings/audit",
+        "accessible": true,
+        "title": "Auditoría · CTTAdmin",
+        "headings": [
+          "Auditoría"
+        ],
+        "buttons": [
+          "Filtrar",
+          "Anterior",
+          "Siguiente"
+        ],
+        "links": [],
+        "labels": [
+          "Tipo de evento Todos Inicio de sesión Intento fallido de inicio de sesión Cierre de sesión Sesión expirada Usuario creado Usuario actualizado Usuario activado Usuario desactivado Cambio de rol Contraseña cambiada Contraseña temporal forzada Organización creada Cuenta bloqueada Cuenta desbloqueada Modificación de precio Cotización emitida Reserva confirmada Cancelación de reserva Cambio de estado de reserva Solicitud recibida Categoría, tipo o amenidad pública Perfil público actualizado Clave pública generada Clave pública revocada Fuente del sitio público Consulta de etapa por el viajero Artículo publicado Cambios de artículo publicados Artículo retirado Borrador de artículo eliminado Fuente del blog Manifiesto de migración del blog",
+          "Actor Todos Andrea Morales Carlos Méndez Lucía Herrera",
+          "Desde",
+          "Hasta"
+        ],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "Configuración",
+          "Usuarios",
+          "Roles y permisos",
+          "Condiciones de cotización",
+          "Auditoría",
+          "CMS Turístico",
+          "Cerrar sesión",
+          "Anterior",
+          "Siguiente"
+        ]
+      },
+      {
+        "route": "/cms",
+        "finalPath": "/cms",
+        "accessible": true,
+        "title": "CTTAdmin",
+        "headings": [],
+        "buttons": [],
+        "links": [],
+        "labels": [],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "Configuración",
+          "CMS Turístico",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/cms/experiences",
+        "finalPath": "/cms/experiences",
+        "accessible": true,
+        "title": "Experiencias · CTTAdmin",
+        "headings": [
+          "Experiencias"
+        ],
+        "buttons": [
+          "Anterior",
+          "Siguiente"
+        ],
+        "links": [
+          "Nueva experiencia",
+          "Atardecer en velero",
+          "Avistamiento de aves al amanecer",
+          "Clase de cocina caribeña",
+          "Día de playa en Islas del Rosario",
+          "Kayak en manglares",
+          "Tour por el Centro Histórico"
+        ],
+        "labels": [
+          "Buscar",
+          "Estado del producto Todos Borrador Activo Inactivo",
+          "Estado de la ficha Todos Sin ficha Borrador Publicada Despublicada Agotada",
+          "Categoría Todas Aventura Cultural Gastronomía Naturaleza",
+          "Ubicación pública Todas Catálogo Yates"
+        ],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "Configuración",
+          "CMS Turístico",
+          "Experiencias",
+          "Alojamientos",
+          "Paquetes",
+          "Blog",
+          "Ajustes del catálogo",
+          "Cerrar sesión",
+          "Anterior",
+          "Siguiente"
+        ]
+      },
+      {
+        "route": "/cms/experiences/new",
+        "finalPath": "/cms/experiences/new",
+        "accessible": true,
+        "title": "Nueva experiencia · CTTAdmin",
+        "headings": [
+          "Nueva experiencia",
+          "Información básica",
+          "Detalles operativos",
+          "Categorías y adicionales",
+          "Contenido público",
+          "Datos de la experiencia",
+          "Precio de vitrina y avisos",
+          "Imágenes",
+          "Precio",
+          "Publicación",
+          "Sin título"
+        ],
+        "buttons": [
+          "Guardar borrador",
+          "ES",
+          "EN"
+        ],
+        "links": [
+          "Volver a experiencias",
+          "Cancelar"
+        ],
+        "labels": [
+          "Nombre",
+          "Descripción interna",
+          "Duración (minutos)",
+          "Dificultad",
+          "Punto de encuentro",
+          "Capacidad mínima",
+          "Capacidad máxima",
+          "Aventura",
+          "Cultural",
+          "Gastronomía",
+          "Naturaleza",
+          "Sección pública",
+          "Slug público",
+          "Nombre (ES)",
+          "Descripción (ES)",
+          "Nombre (EN)",
+          "Descripción (EN)",
+          "Destacada",
+          "Categoría pública",
+          "Ubicación",
+          "Punto de encuentro",
+          "Horario",
+          "Duración (texto)",
+          "Inclusiones",
+          "Precio de vitrina",
+          "Precio anterior (opcional)",
+          "Moneda",
+          "Valoración (0–5)",
+          "Avisos"
+        ],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "Configuración",
+          "CMS Turístico",
+          "Experiencias",
+          "Alojamientos",
+          "Paquetes",
+          "Blog",
+          "Ajustes del catálogo",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/cms/accommodations",
+        "finalPath": "/cms/accommodations",
+        "accessible": true,
+        "title": "Alojamientos · CTTAdmin",
+        "headings": [
+          "Alojamientos"
+        ],
+        "buttons": [
+          "Anterior",
+          "Siguiente"
+        ],
+        "links": [
+          "Nuevo alojamiento",
+          "Cabañas Bahía Serena",
+          "Hotel Boutique Las Bóvedas"
+        ],
+        "labels": [
+          "Buscar",
+          "Estado del producto Todos Borrador Activo Inactivo",
+          "Estado de la ficha Todos Sin ficha Borrador Publicada Despublicada Agotada",
+          "Categoría Todas Aventura Cultural Gastronomía Naturaleza"
+        ],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "Configuración",
+          "CMS Turístico",
+          "Experiencias",
+          "Alojamientos",
+          "Paquetes",
+          "Blog",
+          "Ajustes del catálogo",
+          "Cerrar sesión",
+          "Anterior",
+          "Siguiente"
+        ]
+      },
+      {
+        "route": "/cms/accommodations/new",
+        "finalPath": "/cms/accommodations/new",
+        "accessible": true,
+        "title": "Nuevo alojamiento · CTTAdmin",
+        "headings": [
+          "Nuevo alojamiento",
+          "Información básica",
+          "Detalles operativos",
+          "Categorías y adicionales",
+          "Contenido público",
+          "Datos del hospedaje",
+          "Precio de vitrina y avisos",
+          "Imágenes",
+          "Precio",
+          "Publicación",
+          "Opiniones de huéspedes",
+          "Sin título"
+        ],
+        "buttons": [
+          "Guardar borrador",
+          "ES",
+          "EN"
+        ],
+        "links": [
+          "Volver a alojamientos",
+          "Cancelar"
+        ],
+        "labels": [
+          "Nombre",
+          "Descripción interna",
+          "Tipo de inmueble",
+          "Ubicación",
+          "Check-in",
+          "Check-out",
+          "Ocupación máxima",
+          "Aventura",
+          "Cultural",
+          "Gastronomía",
+          "Naturaleza",
+          "Sección pública",
+          "Slug público",
+          "Nombre (ES)",
+          "Descripción (ES)",
+          "Nombre (EN)",
+          "Descripción (EN)",
+          "Destacada",
+          "Tipo de hospedaje",
+          "Ubicación (ES)",
+          "Ubicación (EN)",
+          "Barrio (ES)",
+          "Barrio (EN)",
+          "Habitaciones",
+          "Baños",
+          "Huéspedes máx.",
+          "Mapa (https)",
+          "Etiquetas",
+          "Wifi",
+          "Piscina",
+          "Aire acondicionado",
+          "Cocina",
+          "Parqueadero",
+          "Vista al mar",
+          "Terraza",
+          "Lavadora",
+          "Televisor",
+          "Zona BBQ",
+          "Precio de vitrina",
+          "Precio anterior (opcional)",
+          "Moneda",
+          "Valoración (0–5)",
+          "Avisos"
+        ],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "Configuración",
+          "CMS Turístico",
+          "Experiencias",
+          "Alojamientos",
+          "Paquetes",
+          "Blog",
+          "Ajustes del catálogo",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/cms/packages",
+        "finalPath": "/cms/packages",
+        "accessible": true,
+        "title": "Paquetes · CTTAdmin",
+        "headings": [
+          "Paquetes"
+        ],
+        "buttons": [],
+        "links": [
+          "Nuevo paquete"
+        ],
+        "labels": [
+          "Buscar",
+          "Estado del producto Todos Borrador Activo Inactivo",
+          "Estado de la ficha Todos Sin ficha Borrador Publicada Despublicada Agotada",
+          "Categoría Todas Aventura Cultural Gastronomía Naturaleza"
+        ],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "Configuración",
+          "CMS Turístico",
+          "Experiencias",
+          "Alojamientos",
+          "Paquetes",
+          "Blog",
+          "Ajustes del catálogo",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/cms/packages/new",
+        "finalPath": "/cms/packages/new",
+        "accessible": true,
+        "title": "Nuevo paquete · CTTAdmin",
+        "headings": [
+          "Nuevo paquete",
+          "Sin título"
+        ],
+        "buttons": [
+          "+ Añadir",
+          "Guardar borrador",
+          "ES",
+          "EN"
+        ],
+        "links": [
+          "Volver a paquetes",
+          "Cancelar"
+        ],
+        "labels": [
+          "Nombre",
+          "Descripción",
+          "Días de itinerario",
+          "Noches de itinerario",
+          "Producto",
+          "Día"
+        ],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "Configuración",
+          "CMS Turístico",
+          "Experiencias",
+          "Alojamientos",
+          "Paquetes",
+          "Blog",
+          "Ajustes del catálogo",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/cms/blog",
+        "finalPath": "/cms/blog",
+        "accessible": true,
+        "title": "Blog · CTTAdmin",
+        "headings": [
+          "Blog"
+        ],
+        "buttons": [],
+        "links": [
+          "Nuevo artículo"
+        ],
+        "labels": [
+          "Estado Todos Borrador Publicado Retirado"
+        ],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "Configuración",
+          "CMS Turístico",
+          "Experiencias",
+          "Alojamientos",
+          "Paquetes",
+          "Blog",
+          "Ajustes del catálogo",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/cms/settings",
+        "finalPath": "/cms/settings",
+        "accessible": true,
+        "title": "Ajustes del catálogo · CTTAdmin",
+        "headings": [
+          "Ajustes del catálogo",
+          "Sitio público",
+          "Catálogo interno"
+        ],
+        "buttons": [],
+        "links": [
+          "Perfil público",
+          "Categorías públicas",
+          "Tipos y amenidades",
+          "Clave pública",
+          "Publicación del sitio",
+          "Migración del blog",
+          "Categorías internas",
+          "Adicionales"
+        ],
+        "labels": [],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "Configuración",
+          "CMS Turístico",
+          "Experiencias",
+          "Alojamientos",
+          "Paquetes",
+          "Blog",
+          "Ajustes del catálogo",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/cms/settings/categories",
+        "finalPath": "/cms/settings/categories",
+        "accessible": true,
+        "title": "Categorías · CTTAdmin",
+        "headings": [
+          "Categorías",
+          "Nueva categoría"
+        ],
+        "buttons": [
+          "Guardar"
+        ],
+        "links": [
+          "Volver a ajustes del catálogo",
+          "Cancelar"
+        ],
+        "labels": [
+          "Nombre"
+        ],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "Configuración",
+          "CMS Turístico",
+          "Experiencias",
+          "Alojamientos",
+          "Paquetes",
+          "Blog",
+          "Ajustes del catálogo",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/cms/settings/public-categories",
+        "finalPath": "/cms/settings/public-categories",
+        "accessible": true,
+        "title": "Categorías públicas · CTTAdmin",
+        "headings": [
+          "Categorías públicas",
+          "Nueva categoría"
+        ],
+        "buttons": [
+          "Editar",
+          "Desactivar",
+          "Eliminar",
+          "Editar",
+          "Desactivar",
+          "Eliminar",
+          "Editar",
+          "Desactivar",
+          "Eliminar",
+          "Editar",
+          "Desactivar",
+          "Eliminar",
+          "Editar",
+          "Desactivar",
+          "Eliminar",
+          "Editar",
+          "Desactivar",
+          "Eliminar",
+          "Editar",
+          "Desactivar",
+          "Eliminar",
+          "Crear categoría"
+        ],
+        "links": [
+          "Volver a ajustes del catálogo"
+        ],
+        "labels": [
+          "Nombre en español",
+          "Nombre en inglés",
+          "Identificador"
+        ],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "Configuración",
+          "CMS Turístico",
+          "Experiencias",
+          "Alojamientos",
+          "Paquetes",
+          "Blog",
+          "Ajustes del catálogo",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/cms/settings/addons",
+        "finalPath": "/cms/settings/addons",
+        "accessible": true,
+        "title": "Adicionales · CTTAdmin",
+        "headings": [
+          "Adicionales"
+        ],
+        "buttons": [],
+        "links": [
+          "Volver a ajustes del catálogo",
+          "Nuevo adicional"
+        ],
+        "labels": [
+          "Buscar",
+          "Estado Todos Activo Inactivo"
+        ],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "Configuración",
+          "CMS Turístico",
+          "Experiencias",
+          "Alojamientos",
+          "Paquetes",
+          "Blog",
+          "Ajustes del catálogo",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/cms/settings/addons/new",
+        "finalPath": "/cms/settings/addons/new",
+        "accessible": true,
+        "title": "Nuevo adicional · CTTAdmin",
+        "headings": [
+          "Nuevo complemento"
+        ],
+        "buttons": [
+          "Guardar"
+        ],
+        "links": [
+          "Volver a adicionales",
+          "Cancelar"
+        ],
+        "labels": [
+          "Nombre",
+          "Descripción",
+          "Unidad de cobro",
+          "Activo"
+        ],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "Configuración",
+          "CMS Turístico",
+          "Experiencias",
+          "Alojamientos",
+          "Paquetes",
+          "Blog",
+          "Ajustes del catálogo",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/cms/settings/public-taxonomies",
+        "finalPath": "/cms/settings/public-taxonomies",
+        "accessible": true,
+        "title": "Tipos y amenidades · CTTAdmin",
+        "headings": [
+          "Tipos y amenidades",
+          "Nuevo tipo de alojamiento"
+        ],
+        "buttons": [
+          "Tipos de alojamiento 5",
+          "Amenidades 10",
+          "Editar",
+          "Desactivar",
+          "Eliminar",
+          "Editar",
+          "Desactivar",
+          "Eliminar",
+          "Editar",
+          "Desactivar",
+          "Eliminar",
+          "Editar",
+          "Desactivar",
+          "Eliminar",
+          "Editar",
+          "Desactivar",
+          "Eliminar",
+          "Crear"
+        ],
+        "links": [
+          "Volver a ajustes del catálogo"
+        ],
+        "labels": [
+          "Nombre en español",
+          "Nombre en inglés",
+          "Identificador"
+        ],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "Configuración",
+          "CMS Turístico",
+          "Experiencias",
+          "Alojamientos",
+          "Paquetes",
+          "Blog",
+          "Ajustes del catálogo",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/cms/settings/public-profile",
+        "finalPath": "/cms/settings/public-profile",
+        "accessible": true,
+        "title": "Perfil público · CTTAdmin",
+        "headings": [
+          "Perfil público",
+          "Identidad",
+          "Contacto",
+          "Redes sociales",
+          "Idiomas y moneda"
+        ],
+        "buttons": [
+          "Guardar perfil"
+        ],
+        "links": [
+          "Volver a ajustes del catálogo"
+        ],
+        "labels": [
+          "Nombre comercial",
+          "Subir logo",
+          "Color principal",
+          "Correo",
+          "Teléfono",
+          "WhatsApp",
+          "Instagram",
+          "Facebook",
+          "TikTok",
+          "YouTube",
+          "X",
+          "LinkedIn",
+          "Tripadvisor",
+          "Español",
+          "Inglés",
+          "Moneda de los precios"
+        ],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "Configuración",
+          "CMS Turístico",
+          "Experiencias",
+          "Alojamientos",
+          "Paquetes",
+          "Blog",
+          "Ajustes del catálogo",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/cms/settings/public-key",
+        "finalPath": "/cms/settings/public-key",
+        "accessible": true,
+        "title": "Clave pública · CTTAdmin",
+        "headings": [
+          "Clave pública",
+          "Claves"
+        ],
+        "buttons": [
+          "Generar clave"
+        ],
+        "links": [
+          "Volver a ajustes del catálogo"
+        ],
+        "labels": [],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "Configuración",
+          "CMS Turístico",
+          "Experiencias",
+          "Alojamientos",
+          "Paquetes",
+          "Blog",
+          "Ajustes del catálogo",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/cms/settings/blog-migration",
+        "finalPath": "/cms/settings/blog-migration",
+        "accessible": true,
+        "title": "Migración del blog · CTTAdmin",
+        "headings": [
+          "Migración del blog"
+        ],
+        "buttons": [],
+        "links": [
+          "Volver a ajustes del catálogo"
+        ],
+        "labels": [
+          "Este blog viene de un blog anterior (migración)"
+        ],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "Configuración",
+          "CMS Turístico",
+          "Experiencias",
+          "Alojamientos",
+          "Paquetes",
+          "Blog",
+          "Ajustes del catálogo",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/cms/settings/cutover",
+        "finalPath": "/cms/settings/cutover",
+        "accessible": true,
+        "title": "Publicación del sitio · CTTAdmin",
+        "headings": [
+          "Publicación del sitio",
+          "Cómo llega tu catálogo al sitio"
+        ],
+        "buttons": [
+          "Marcar como migración desde un sitio existente"
+        ],
+        "links": [
+          "Volver a ajustes del catálogo"
+        ],
+        "labels": [],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "Configuración",
+          "CMS Turístico",
+          "Experiencias",
+          "Alojamientos",
+          "Paquetes",
+          "Blog",
+          "Ajustes del catálogo",
+          "Cerrar sesión"
+        ]
+      }
+    ],
+    "operator": [
+      {
+        "route": "/",
+        "finalPath": "/dashboard",
+        "accessible": false,
+        "title": "Dashboard · CTTAdmin",
+        "headings": [
+          "Hola, Carlos Méndez",
+          "Embudo",
+          "Requieren atención",
+          "Tiempos medios del mes",
+          "Ingresos",
+          "Servicios con reserva"
+        ],
+        "buttons": [],
+        "links": [
+          "Cola de verificación",
+          "Nueva solicitud",
+          "Verificadas 0 Punto de partida del embudo",
+          "Solicitudes 4 Punto de partida del embudo",
+          "Cotizaciones emitidas 0 Punto de partida del embudo",
+          "Reservas confirmadas 0 Punto de partida del embudo",
+          "Detalle",
+          "Solicitudes",
+          "Pre-reservas",
+          "Verificadas",
+          "Cotizaciones emitidas",
+          "Reservas confirmadas",
+          "Tiempos",
+          "Productos",
+          "Ranking"
+        ],
+        "labels": [],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "CMS Turístico",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/dashboard",
+        "finalPath": "/dashboard",
+        "accessible": true,
+        "title": "Dashboard · CTTAdmin",
+        "headings": [
+          "Hola, Carlos Méndez",
+          "Embudo",
+          "Requieren atención",
+          "Tiempos medios del mes",
+          "Ingresos",
+          "Servicios con reserva"
+        ],
+        "buttons": [],
+        "links": [
+          "Cola de verificación",
+          "Nueva solicitud",
+          "Verificadas 0 Punto de partida del embudo",
+          "Solicitudes 4 Punto de partida del embudo",
+          "Cotizaciones emitidas 0 Punto de partida del embudo",
+          "Reservas confirmadas 0 Punto de partida del embudo",
+          "Detalle",
+          "Solicitudes",
+          "Pre-reservas",
+          "Verificadas",
+          "Cotizaciones emitidas",
+          "Reservas confirmadas",
+          "Tiempos",
+          "Productos",
+          "Ranking"
+        ],
+        "labels": [],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "CMS Turístico",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/sales",
+        "finalPath": "/sales/requests",
+        "accessible": false,
+        "title": "Solicitudes · CTTAdmin",
+        "headings": [
+          "Solicitudes"
+        ],
+        "buttons": [
+          "Anterior",
+          "Siguiente"
+        ],
+        "links": [
+          "Nueva solicitud",
+          "SOL-00002",
+          "SOL-00003",
+          "SOL-00001",
+          "SOL-00004"
+        ],
+        "labels": [
+          "Buscar",
+          "Estado Todos Recibida En gestión Descartada En pre-reserva",
+          "Canal Todos Web WhatsApp Teléfono Presencial",
+          "Responsable Todos Mías Sin asignar Andrea Morales Carlos Méndez Lucía Herrera"
+        ],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Solicitudes",
+          "Pre-reservas",
+          "Cotizaciones",
+          "Reservas",
+          "Verificación",
+          "Clientes",
+          "Reportes",
+          "CMS Turístico",
+          "Cerrar sesión",
+          "Anterior",
+          "Siguiente"
+        ]
+      },
+      {
+        "route": "/sales/requests",
+        "finalPath": "/sales/requests",
+        "accessible": true,
+        "title": "Solicitudes · CTTAdmin",
+        "headings": [
+          "Solicitudes"
+        ],
+        "buttons": [
+          "Anterior",
+          "Siguiente"
+        ],
+        "links": [
+          "Nueva solicitud",
+          "SOL-00002",
+          "SOL-00003",
+          "SOL-00001",
+          "SOL-00004"
+        ],
+        "labels": [
+          "Buscar",
+          "Estado Todos Recibida En gestión Descartada En pre-reserva",
+          "Canal Todos Web WhatsApp Teléfono Presencial",
+          "Responsable Todos Mías Sin asignar Andrea Morales Carlos Méndez Lucía Herrera"
+        ],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Solicitudes",
+          "Pre-reservas",
+          "Cotizaciones",
+          "Reservas",
+          "Verificación",
+          "Clientes",
+          "Reportes",
+          "CMS Turístico",
+          "Cerrar sesión",
+          "Anterior",
+          "Siguiente"
+        ]
+      },
+      {
+        "route": "/sales/requests/new",
+        "finalPath": "/sales/requests/new",
+        "accessible": true,
+        "title": "Nueva solicitud · CTTAdmin",
+        "headings": [
+          "Nueva solicitud",
+          "Canal",
+          "Cliente",
+          "Viaje",
+          "Intereses",
+          "Notas del cliente",
+          "Privacidad"
+        ],
+        "buttons": [
+          "+ Agregar interés",
+          "Guardar solicitud"
+        ],
+        "links": [
+          "Volver a solicitudes",
+          "Cancelar"
+        ],
+        "labels": [
+          "¿Por dónde llegó?",
+          "Buscar cliente existente",
+          "Nombre",
+          "Apellido",
+          "Correo",
+          "Teléfono",
+          "País",
+          "Fecha de inicio",
+          "Fecha de fin",
+          "Adultos",
+          "Niños",
+          "Producto",
+          "Descripción",
+          "Cantidad",
+          "Requerimientos especiales",
+          "Informé al cliente sobre el tratamiento de sus datos"
+        ],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Solicitudes",
+          "Pre-reservas",
+          "Cotizaciones",
+          "Reservas",
+          "Verificación",
+          "Clientes",
+          "Reportes",
+          "CMS Turístico",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/sales/pre-reservations",
+        "finalPath": "/sales/pre-reservations",
+        "accessible": true,
+        "title": "Pre-reservas · CTTAdmin",
+        "headings": [
+          "Pre-reservas"
+        ],
+        "buttons": [],
+        "links": [],
+        "labels": [
+          "Buscar",
+          "Estado Todos Pendiente de verificación Parcialmente verificada Totalmente verificada Requiere ajuste Expirada Cancelada",
+          "Responsable Todas Mías Andrea Morales Carlos Méndez Lucía Herrera"
+        ],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Solicitudes",
+          "Pre-reservas",
+          "Cotizaciones",
+          "Reservas",
+          "Verificación",
+          "Clientes",
+          "Reportes",
+          "CMS Turístico",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/sales/pre-reservations/new",
+        "finalPath": "/sales/pre-reservations/new",
+        "accessible": true,
+        "title": "Nueva pre-reserva · CTTAdmin",
+        "headings": [
+          "Nueva pre-reserva"
+        ],
+        "buttons": [],
+        "links": [
+          "Volver a pre-reservas",
+          "Ir a solicitudes"
+        ],
+        "labels": [],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Solicitudes",
+          "Pre-reservas",
+          "Cotizaciones",
+          "Reservas",
+          "Verificación",
+          "Clientes",
+          "Reportes",
+          "CMS Turístico",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/sales/quotations",
+        "finalPath": "/sales/quotations",
+        "accessible": true,
+        "title": "Cotizaciones · CTTAdmin",
+        "headings": [
+          "Cotizaciones"
+        ],
+        "buttons": [],
+        "links": [
+          "Nueva cotización"
+        ],
+        "labels": [
+          "Buscar",
+          "Estado Todos Borrador Emitida Aceptada Rechazada Expirada Anulada Superada por nueva versión"
+        ],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Solicitudes",
+          "Pre-reservas",
+          "Cotizaciones",
+          "Reservas",
+          "Verificación",
+          "Clientes",
+          "Reportes",
+          "CMS Turístico",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/sales/quotations/new",
+        "finalPath": "/sales/quotations/new",
+        "accessible": true,
+        "title": "Nueva cotización · CTTAdmin",
+        "headings": [
+          "Nueva cotización",
+          "Pre-reserva"
+        ],
+        "buttons": [
+          "Crear borrador"
+        ],
+        "links": [
+          "Volver a cotizaciones",
+          "Ir a pre-reservas"
+        ],
+        "labels": [
+          "Buscar",
+          "Pre-reserva cotizable"
+        ],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Solicitudes",
+          "Pre-reservas",
+          "Cotizaciones",
+          "Reservas",
+          "Verificación",
+          "Clientes",
+          "Reportes",
+          "CMS Turístico",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/sales/reservations",
+        "finalPath": "/sales/reservations",
+        "accessible": true,
+        "title": "Reservas · CTTAdmin",
+        "headings": [
+          "Reservas"
+        ],
+        "buttons": [],
+        "links": [],
+        "labels": [
+          "Buscar",
+          "Estado Todos Confirmada En ejecución Completada Cancelada"
+        ],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Solicitudes",
+          "Pre-reservas",
+          "Cotizaciones",
+          "Reservas",
+          "Verificación",
+          "Clientes",
+          "Reportes",
+          "CMS Turístico",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/sales/reservations/new",
+        "finalPath": "/sales/reservations/new",
+        "accessible": true,
+        "title": "Confirmar reserva · CTTAdmin",
+        "headings": [
+          "Confirmar reserva"
+        ],
+        "buttons": [],
+        "links": [
+          "Volver a reservas"
+        ],
+        "labels": [],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Solicitudes",
+          "Pre-reservas",
+          "Cotizaciones",
+          "Reservas",
+          "Verificación",
+          "Clientes",
+          "Reportes",
+          "CMS Turístico",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/sales/verification",
+        "finalPath": "/sales/verification",
+        "accessible": true,
+        "title": "Verificación de disponibilidad · CTTAdmin",
+        "headings": [
+          "Verificación de disponibilidad"
+        ],
+        "buttons": [],
+        "links": [],
+        "labels": [
+          "Buscar",
+          "Estado Requieren acción Pendientes Disponibles No disponibles Alternativa sugerida Todas",
+          "Proveedor Todos Sin proveedor",
+          "Operador Todos Mías Sin asignar Andrea Morales Carlos Méndez",
+          "Agrupar por Sin agrupar Pre-reserva Fecha de servicio Proveedor"
+        ],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Solicitudes",
+          "Pre-reservas",
+          "Cotizaciones",
+          "Reservas",
+          "Verificación",
+          "Clientes",
+          "Reportes",
+          "CMS Turístico",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/sales/customers",
+        "finalPath": "/sales/customers",
+        "accessible": true,
+        "title": "Clientes · CTTAdmin",
+        "headings": [
+          "Clientes"
+        ],
+        "buttons": [
+          "Anterior",
+          "Siguiente"
+        ],
+        "links": [
+          "Andrés Castaño",
+          "Isabel Quintero",
+          "Mariana Ortiz",
+          "Tomás Herrera Vélez"
+        ],
+        "labels": [
+          "Buscar"
+        ],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Solicitudes",
+          "Pre-reservas",
+          "Cotizaciones",
+          "Reservas",
+          "Verificación",
+          "Clientes",
+          "Reportes",
+          "CMS Turístico",
+          "Cerrar sesión",
+          "Anterior",
+          "Siguiente"
+        ]
+      },
+      {
+        "route": "/settings",
+        "finalPath": "/dashboard",
+        "accessible": false,
+        "title": "Dashboard · CTTAdmin",
+        "headings": [
+          "Hola, Carlos Méndez",
+          "Embudo",
+          "Requieren atención",
+          "Tiempos medios del mes",
+          "Ingresos",
+          "Servicios con reserva"
+        ],
+        "buttons": [],
+        "links": [
+          "Cola de verificación",
+          "Nueva solicitud",
+          "Verificadas 0 Punto de partida del embudo",
+          "Solicitudes 4 Punto de partida del embudo",
+          "Cotizaciones emitidas 0 Punto de partida del embudo",
+          "Reservas confirmadas 0 Punto de partida del embudo",
+          "Detalle",
+          "Solicitudes",
+          "Pre-reservas",
+          "Verificadas",
+          "Cotizaciones emitidas",
+          "Reservas confirmadas",
+          "Tiempos",
+          "Productos",
+          "Ranking"
+        ],
+        "labels": [],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "CMS Turístico",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/settings/users",
+        "finalPath": "/dashboard",
+        "accessible": false,
+        "title": "Dashboard · CTTAdmin",
+        "headings": [
+          "Hola, Carlos Méndez",
+          "Embudo",
+          "Requieren atención",
+          "Tiempos medios del mes",
+          "Ingresos",
+          "Servicios con reserva"
+        ],
+        "buttons": [],
+        "links": [
+          "Cola de verificación",
+          "Nueva solicitud",
+          "Verificadas 0 Punto de partida del embudo",
+          "Solicitudes 4 Punto de partida del embudo",
+          "Cotizaciones emitidas 0 Punto de partida del embudo",
+          "Reservas confirmadas 0 Punto de partida del embudo",
+          "Detalle",
+          "Solicitudes",
+          "Pre-reservas",
+          "Verificadas",
+          "Cotizaciones emitidas",
+          "Reservas confirmadas",
+          "Tiempos",
+          "Productos",
+          "Ranking"
+        ],
+        "labels": [],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "CMS Turístico",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/settings/users/new",
+        "finalPath": "/dashboard",
+        "accessible": false,
+        "title": "Dashboard · CTTAdmin",
+        "headings": [
+          "Hola, Carlos Méndez",
+          "Embudo",
+          "Requieren atención",
+          "Tiempos medios del mes",
+          "Ingresos",
+          "Servicios con reserva"
+        ],
+        "buttons": [],
+        "links": [
+          "Cola de verificación",
+          "Nueva solicitud",
+          "Verificadas 0 Punto de partida del embudo",
+          "Solicitudes 4 Punto de partida del embudo",
+          "Cotizaciones emitidas 0 Punto de partida del embudo",
+          "Reservas confirmadas 0 Punto de partida del embudo",
+          "Detalle",
+          "Solicitudes",
+          "Pre-reservas",
+          "Verificadas",
+          "Cotizaciones emitidas",
+          "Reservas confirmadas",
+          "Tiempos",
+          "Productos",
+          "Ranking"
+        ],
+        "labels": [],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "CMS Turístico",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/settings/roles",
+        "finalPath": "/dashboard",
+        "accessible": false,
+        "title": "Dashboard · CTTAdmin",
+        "headings": [
+          "Hola, Carlos Méndez",
+          "Embudo",
+          "Requieren atención",
+          "Tiempos medios del mes",
+          "Ingresos",
+          "Servicios con reserva"
+        ],
+        "buttons": [],
+        "links": [
+          "Cola de verificación",
+          "Nueva solicitud",
+          "Verificadas 0 Punto de partida del embudo",
+          "Solicitudes 4 Punto de partida del embudo",
+          "Cotizaciones emitidas 0 Punto de partida del embudo",
+          "Reservas confirmadas 0 Punto de partida del embudo",
+          "Detalle",
+          "Solicitudes",
+          "Pre-reservas",
+          "Verificadas",
+          "Cotizaciones emitidas",
+          "Reservas confirmadas",
+          "Tiempos",
+          "Productos",
+          "Ranking"
+        ],
+        "labels": [],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "CMS Turístico",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/settings/quotation-terms",
+        "finalPath": "/dashboard",
+        "accessible": false,
+        "title": "Dashboard · CTTAdmin",
+        "headings": [
+          "Hola, Carlos Méndez",
+          "Embudo",
+          "Requieren atención",
+          "Tiempos medios del mes",
+          "Ingresos",
+          "Servicios con reserva"
+        ],
+        "buttons": [],
+        "links": [
+          "Cola de verificación",
+          "Nueva solicitud",
+          "Verificadas 0 Punto de partida del embudo",
+          "Solicitudes 4 Punto de partida del embudo",
+          "Cotizaciones emitidas 0 Punto de partida del embudo",
+          "Reservas confirmadas 0 Punto de partida del embudo",
+          "Detalle",
+          "Solicitudes",
+          "Pre-reservas",
+          "Verificadas",
+          "Cotizaciones emitidas",
+          "Reservas confirmadas",
+          "Tiempos",
+          "Productos",
+          "Ranking"
+        ],
+        "labels": [],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "CMS Turístico",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/settings/audit",
+        "finalPath": "/dashboard",
+        "accessible": false,
+        "title": "Dashboard · CTTAdmin",
+        "headings": [
+          "Hola, Carlos Méndez",
+          "Embudo",
+          "Requieren atención",
+          "Tiempos medios del mes",
+          "Ingresos",
+          "Servicios con reserva"
+        ],
+        "buttons": [],
+        "links": [
+          "Cola de verificación",
+          "Nueva solicitud",
+          "Verificadas 0 Punto de partida del embudo",
+          "Solicitudes 4 Punto de partida del embudo",
+          "Cotizaciones emitidas 0 Punto de partida del embudo",
+          "Reservas confirmadas 0 Punto de partida del embudo",
+          "Detalle",
+          "Solicitudes",
+          "Pre-reservas",
+          "Verificadas",
+          "Cotizaciones emitidas",
+          "Reservas confirmadas",
+          "Tiempos",
+          "Productos",
+          "Ranking"
+        ],
+        "labels": [],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "CMS Turístico",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/cms",
+        "finalPath": "/cms",
+        "accessible": true,
+        "title": "CTTAdmin",
+        "headings": [],
+        "buttons": [],
+        "links": [],
+        "labels": [],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "CMS Turístico",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/cms/experiences",
+        "finalPath": "/cms/experiences",
+        "accessible": true,
+        "title": "Experiencias · CTTAdmin",
+        "headings": [
+          "Experiencias"
+        ],
+        "buttons": [
+          "Anterior",
+          "Siguiente"
+        ],
+        "links": [
+          "Nueva experiencia",
+          "Atardecer en velero",
+          "Avistamiento de aves al amanecer",
+          "Clase de cocina caribeña",
+          "Día de playa en Islas del Rosario",
+          "Kayak en manglares",
+          "Tour por el Centro Histórico"
+        ],
+        "labels": [
+          "Buscar",
+          "Estado del producto Todos Borrador Activo Inactivo",
+          "Estado de la ficha Todos Sin ficha Borrador Publicada Despublicada Agotada",
+          "Categoría Todas Aventura Cultural Gastronomía Naturaleza",
+          "Ubicación pública Todas Catálogo Yates"
+        ],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "CMS Turístico",
+          "Experiencias",
+          "Alojamientos",
+          "Paquetes",
+          "Blog",
+          "Ajustes del catálogo",
+          "Cerrar sesión",
+          "Anterior",
+          "Siguiente"
+        ]
+      },
+      {
+        "route": "/cms/experiences/new",
+        "finalPath": "/cms/experiences/new",
+        "accessible": true,
+        "title": "Nueva experiencia · CTTAdmin",
+        "headings": [
+          "Nueva experiencia",
+          "Información básica",
+          "Detalles operativos",
+          "Categorías y adicionales",
+          "Contenido público",
+          "Datos de la experiencia",
+          "Precio de vitrina y avisos",
+          "Imágenes",
+          "Precio",
+          "Publicación",
+          "Sin título"
+        ],
+        "buttons": [
+          "Guardar borrador",
+          "ES",
+          "EN"
+        ],
+        "links": [
+          "Volver a experiencias",
+          "Cancelar"
+        ],
+        "labels": [
+          "Nombre",
+          "Descripción interna",
+          "Duración (minutos)",
+          "Dificultad",
+          "Punto de encuentro",
+          "Capacidad mínima",
+          "Capacidad máxima",
+          "Aventura",
+          "Cultural",
+          "Gastronomía",
+          "Naturaleza",
+          "Sección pública",
+          "Slug público",
+          "Nombre (ES)",
+          "Descripción (ES)",
+          "Nombre (EN)",
+          "Descripción (EN)",
+          "Destacada",
+          "Categoría pública",
+          "Ubicación",
+          "Punto de encuentro",
+          "Horario",
+          "Duración (texto)",
+          "Inclusiones",
+          "Precio de vitrina",
+          "Precio anterior (opcional)",
+          "Moneda",
+          "Valoración (0–5)",
+          "Avisos"
+        ],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "CMS Turístico",
+          "Experiencias",
+          "Alojamientos",
+          "Paquetes",
+          "Blog",
+          "Ajustes del catálogo",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/cms/accommodations",
+        "finalPath": "/cms/accommodations",
+        "accessible": true,
+        "title": "Alojamientos · CTTAdmin",
+        "headings": [
+          "Alojamientos"
+        ],
+        "buttons": [
+          "Anterior",
+          "Siguiente"
+        ],
+        "links": [
+          "Nuevo alojamiento",
+          "Cabañas Bahía Serena",
+          "Hotel Boutique Las Bóvedas"
+        ],
+        "labels": [
+          "Buscar",
+          "Estado del producto Todos Borrador Activo Inactivo",
+          "Estado de la ficha Todos Sin ficha Borrador Publicada Despublicada Agotada",
+          "Categoría Todas Aventura Cultural Gastronomía Naturaleza"
+        ],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "CMS Turístico",
+          "Experiencias",
+          "Alojamientos",
+          "Paquetes",
+          "Blog",
+          "Ajustes del catálogo",
+          "Cerrar sesión",
+          "Anterior",
+          "Siguiente"
+        ]
+      },
+      {
+        "route": "/cms/accommodations/new",
+        "finalPath": "/cms/accommodations/new",
+        "accessible": true,
+        "title": "Nuevo alojamiento · CTTAdmin",
+        "headings": [
+          "Nuevo alojamiento",
+          "Información básica",
+          "Detalles operativos",
+          "Categorías y adicionales",
+          "Contenido público",
+          "Datos del hospedaje",
+          "Precio de vitrina y avisos",
+          "Imágenes",
+          "Precio",
+          "Publicación",
+          "Opiniones de huéspedes",
+          "Sin título"
+        ],
+        "buttons": [
+          "Guardar borrador",
+          "ES",
+          "EN"
+        ],
+        "links": [
+          "Volver a alojamientos",
+          "Cancelar"
+        ],
+        "labels": [
+          "Nombre",
+          "Descripción interna",
+          "Tipo de inmueble",
+          "Ubicación",
+          "Check-in",
+          "Check-out",
+          "Ocupación máxima",
+          "Aventura",
+          "Cultural",
+          "Gastronomía",
+          "Naturaleza",
+          "Sección pública",
+          "Slug público",
+          "Nombre (ES)",
+          "Descripción (ES)",
+          "Nombre (EN)",
+          "Descripción (EN)",
+          "Destacada",
+          "Tipo de hospedaje",
+          "Ubicación (ES)",
+          "Ubicación (EN)",
+          "Barrio (ES)",
+          "Barrio (EN)",
+          "Habitaciones",
+          "Baños",
+          "Huéspedes máx.",
+          "Mapa (https)",
+          "Etiquetas",
+          "Wifi",
+          "Piscina",
+          "Aire acondicionado",
+          "Cocina",
+          "Parqueadero",
+          "Vista al mar",
+          "Terraza",
+          "Lavadora",
+          "Televisor",
+          "Zona BBQ",
+          "Precio de vitrina",
+          "Precio anterior (opcional)",
+          "Moneda",
+          "Valoración (0–5)",
+          "Avisos"
+        ],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "CMS Turístico",
+          "Experiencias",
+          "Alojamientos",
+          "Paquetes",
+          "Blog",
+          "Ajustes del catálogo",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/cms/packages",
+        "finalPath": "/cms/packages",
+        "accessible": true,
+        "title": "Paquetes · CTTAdmin",
+        "headings": [
+          "Paquetes"
+        ],
+        "buttons": [],
+        "links": [
+          "Nuevo paquete"
+        ],
+        "labels": [
+          "Buscar",
+          "Estado del producto Todos Borrador Activo Inactivo",
+          "Estado de la ficha Todos Sin ficha Borrador Publicada Despublicada Agotada",
+          "Categoría Todas Aventura Cultural Gastronomía Naturaleza"
+        ],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "CMS Turístico",
+          "Experiencias",
+          "Alojamientos",
+          "Paquetes",
+          "Blog",
+          "Ajustes del catálogo",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/cms/packages/new",
+        "finalPath": "/cms/packages/new",
+        "accessible": true,
+        "title": "Nuevo paquete · CTTAdmin",
+        "headings": [
+          "Nuevo paquete",
+          "Sin título"
+        ],
+        "buttons": [
+          "+ Añadir",
+          "Guardar borrador",
+          "ES",
+          "EN"
+        ],
+        "links": [
+          "Volver a paquetes",
+          "Cancelar"
+        ],
+        "labels": [
+          "Nombre",
+          "Descripción",
+          "Días de itinerario",
+          "Noches de itinerario",
+          "Producto",
+          "Día"
+        ],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "CMS Turístico",
+          "Experiencias",
+          "Alojamientos",
+          "Paquetes",
+          "Blog",
+          "Ajustes del catálogo",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/cms/blog",
+        "finalPath": "/cms/blog",
+        "accessible": true,
+        "title": "Blog · CTTAdmin",
+        "headings": [
+          "Blog"
+        ],
+        "buttons": [],
+        "links": [
+          "Nuevo artículo"
+        ],
+        "labels": [
+          "Estado Todos Borrador Publicado Retirado"
+        ],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "CMS Turístico",
+          "Experiencias",
+          "Alojamientos",
+          "Paquetes",
+          "Blog",
+          "Ajustes del catálogo",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/cms/settings",
+        "finalPath": "/cms/settings",
+        "accessible": true,
+        "title": "Ajustes del catálogo · CTTAdmin",
+        "headings": [
+          "Ajustes del catálogo",
+          "Sitio público",
+          "Catálogo interno"
+        ],
+        "buttons": [],
+        "links": [
+          "Perfil público",
+          "Categorías públicas",
+          "Tipos y amenidades",
+          "Categorías internas",
+          "Adicionales"
+        ],
+        "labels": [],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "CMS Turístico",
+          "Experiencias",
+          "Alojamientos",
+          "Paquetes",
+          "Blog",
+          "Ajustes del catálogo",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/cms/settings/categories",
+        "finalPath": "/cms/settings/categories",
+        "accessible": true,
+        "title": "Categorías · CTTAdmin",
+        "headings": [
+          "Categorías",
+          "Nueva categoría"
+        ],
+        "buttons": [
+          "Guardar"
+        ],
+        "links": [
+          "Volver a ajustes del catálogo",
+          "Cancelar"
+        ],
+        "labels": [
+          "Nombre"
+        ],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "CMS Turístico",
+          "Experiencias",
+          "Alojamientos",
+          "Paquetes",
+          "Blog",
+          "Ajustes del catálogo",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/cms/settings/public-categories",
+        "finalPath": "/cms/settings/public-categories",
+        "accessible": true,
+        "title": "Categorías públicas · CTTAdmin",
+        "headings": [
+          "Categorías públicas",
+          "Nueva categoría"
+        ],
+        "buttons": [
+          "Editar",
+          "Desactivar",
+          "Eliminar",
+          "Editar",
+          "Desactivar",
+          "Eliminar",
+          "Editar",
+          "Desactivar",
+          "Eliminar",
+          "Editar",
+          "Desactivar",
+          "Eliminar",
+          "Editar",
+          "Desactivar",
+          "Eliminar",
+          "Editar",
+          "Desactivar",
+          "Eliminar",
+          "Editar",
+          "Desactivar",
+          "Eliminar",
+          "Crear categoría"
+        ],
+        "links": [
+          "Volver a ajustes del catálogo"
+        ],
+        "labels": [
+          "Nombre en español",
+          "Nombre en inglés",
+          "Identificador"
+        ],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "CMS Turístico",
+          "Experiencias",
+          "Alojamientos",
+          "Paquetes",
+          "Blog",
+          "Ajustes del catálogo",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/cms/settings/addons",
+        "finalPath": "/cms/settings/addons",
+        "accessible": true,
+        "title": "Adicionales · CTTAdmin",
+        "headings": [
+          "Adicionales"
+        ],
+        "buttons": [],
+        "links": [
+          "Volver a ajustes del catálogo",
+          "Nuevo adicional"
+        ],
+        "labels": [
+          "Buscar",
+          "Estado Todos Activo Inactivo"
+        ],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "CMS Turístico",
+          "Experiencias",
+          "Alojamientos",
+          "Paquetes",
+          "Blog",
+          "Ajustes del catálogo",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/cms/settings/addons/new",
+        "finalPath": "/cms/settings/addons/new",
+        "accessible": true,
+        "title": "Nuevo adicional · CTTAdmin",
+        "headings": [
+          "Nuevo complemento"
+        ],
+        "buttons": [
+          "Guardar"
+        ],
+        "links": [
+          "Volver a adicionales",
+          "Cancelar"
+        ],
+        "labels": [
+          "Nombre",
+          "Descripción",
+          "Unidad de cobro",
+          "Activo"
+        ],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "CMS Turístico",
+          "Experiencias",
+          "Alojamientos",
+          "Paquetes",
+          "Blog",
+          "Ajustes del catálogo",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/cms/settings/public-taxonomies",
+        "finalPath": "/cms/settings/public-taxonomies",
+        "accessible": true,
+        "title": "Tipos y amenidades · CTTAdmin",
+        "headings": [
+          "Tipos y amenidades",
+          "Nuevo tipo de alojamiento"
+        ],
+        "buttons": [
+          "Tipos de alojamiento 5",
+          "Amenidades 10",
+          "Editar",
+          "Desactivar",
+          "Eliminar",
+          "Editar",
+          "Desactivar",
+          "Eliminar",
+          "Editar",
+          "Desactivar",
+          "Eliminar",
+          "Editar",
+          "Desactivar",
+          "Eliminar",
+          "Editar",
+          "Desactivar",
+          "Eliminar",
+          "Crear"
+        ],
+        "links": [
+          "Volver a ajustes del catálogo"
+        ],
+        "labels": [
+          "Nombre en español",
+          "Nombre en inglés",
+          "Identificador"
+        ],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "CMS Turístico",
+          "Experiencias",
+          "Alojamientos",
+          "Paquetes",
+          "Blog",
+          "Ajustes del catálogo",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/cms/settings/public-profile",
+        "finalPath": "/cms/settings/public-profile",
+        "accessible": true,
+        "title": "Perfil público · CTTAdmin",
+        "headings": [
+          "Perfil público",
+          "Identidad",
+          "Contacto",
+          "Redes sociales",
+          "Idiomas y moneda"
+        ],
+        "buttons": [
+          "Guardar perfil"
+        ],
+        "links": [
+          "Volver a ajustes del catálogo"
+        ],
+        "labels": [
+          "Nombre comercial",
+          "Subir logo",
+          "Color principal",
+          "Correo",
+          "Teléfono",
+          "WhatsApp",
+          "Instagram",
+          "Facebook",
+          "TikTok",
+          "YouTube",
+          "X",
+          "LinkedIn",
+          "Tripadvisor",
+          "Español",
+          "Inglés",
+          "Moneda de los precios"
+        ],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "CMS Turístico",
+          "Experiencias",
+          "Alojamientos",
+          "Paquetes",
+          "Blog",
+          "Ajustes del catálogo",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/cms/settings/public-key",
+        "finalPath": "/dashboard",
+        "accessible": false,
+        "title": "Dashboard · CTTAdmin",
+        "headings": [
+          "Hola, Carlos Méndez",
+          "Embudo",
+          "Requieren atención",
+          "Tiempos medios del mes",
+          "Ingresos",
+          "Servicios con reserva"
+        ],
+        "buttons": [],
+        "links": [
+          "Cola de verificación",
+          "Nueva solicitud",
+          "Verificadas 0 Punto de partida del embudo",
+          "Solicitudes 4 Punto de partida del embudo",
+          "Cotizaciones emitidas 0 Punto de partida del embudo",
+          "Reservas confirmadas 0 Punto de partida del embudo",
+          "Detalle",
+          "Solicitudes",
+          "Pre-reservas",
+          "Verificadas",
+          "Cotizaciones emitidas",
+          "Reservas confirmadas",
+          "Tiempos",
+          "Productos",
+          "Ranking"
+        ],
+        "labels": [],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "CMS Turístico",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/cms/settings/blog-migration",
+        "finalPath": "/dashboard",
+        "accessible": false,
+        "title": "Dashboard · CTTAdmin",
+        "headings": [
+          "Hola, Carlos Méndez",
+          "Embudo",
+          "Requieren atención",
+          "Tiempos medios del mes",
+          "Ingresos",
+          "Servicios con reserva"
+        ],
+        "buttons": [],
+        "links": [
+          "Cola de verificación",
+          "Nueva solicitud",
+          "Verificadas 0 Punto de partida del embudo",
+          "Solicitudes 4 Punto de partida del embudo",
+          "Cotizaciones emitidas 0 Punto de partida del embudo",
+          "Reservas confirmadas 0 Punto de partida del embudo",
+          "Detalle",
+          "Solicitudes",
+          "Pre-reservas",
+          "Verificadas",
+          "Cotizaciones emitidas",
+          "Reservas confirmadas",
+          "Tiempos",
+          "Productos",
+          "Ranking"
+        ],
+        "labels": [],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "CMS Turístico",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/cms/settings/cutover",
+        "finalPath": "/dashboard",
+        "accessible": false,
+        "title": "Dashboard · CTTAdmin",
+        "headings": [
+          "Hola, Carlos Méndez",
+          "Embudo",
+          "Requieren atención",
+          "Tiempos medios del mes",
+          "Ingresos",
+          "Servicios con reserva"
+        ],
+        "buttons": [],
+        "links": [
+          "Cola de verificación",
+          "Nueva solicitud",
+          "Verificadas 0 Punto de partida del embudo",
+          "Solicitudes 4 Punto de partida del embudo",
+          "Cotizaciones emitidas 0 Punto de partida del embudo",
+          "Reservas confirmadas 0 Punto de partida del embudo",
+          "Detalle",
+          "Solicitudes",
+          "Pre-reservas",
+          "Verificadas",
+          "Cotizaciones emitidas",
+          "Reservas confirmadas",
+          "Tiempos",
+          "Productos",
+          "Ranking"
+        ],
+        "labels": [],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "CMS Turístico",
+          "Cerrar sesión"
+        ]
+      }
+    ],
+    "agent": [
+      {
+        "route": "/",
+        "finalPath": "/dashboard",
+        "accessible": false,
+        "title": "Dashboard · CTTAdmin",
+        "headings": [
+          "Hola, Lucía Herrera",
+          "Embudo",
+          "Requieren atención",
+          "Tiempos medios del mes"
+        ],
+        "buttons": [],
+        "links": [
+          "Nueva solicitud",
+          "Ver embudo",
+          "Solicitudes 1 Punto de partida del embudo",
+          "Cotizaciones emitidas 0 Punto de partida del embudo",
+          "Reservas confirmadas 0 Punto de partida del embudo",
+          "Verificadas 0 Punto de partida del embudo",
+          "Detalle",
+          "Solicitudes",
+          "Pre-reservas",
+          "Verificadas",
+          "Cotizaciones emitidas",
+          "Reservas confirmadas"
+        ],
+        "labels": [],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "CMS Turístico",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/dashboard",
+        "finalPath": "/dashboard",
+        "accessible": true,
+        "title": "Dashboard · CTTAdmin",
+        "headings": [
+          "Hola, Lucía Herrera",
+          "Embudo",
+          "Requieren atención",
+          "Tiempos medios del mes"
+        ],
+        "buttons": [],
+        "links": [
+          "Nueva solicitud",
+          "Ver embudo",
+          "Solicitudes 1 Punto de partida del embudo",
+          "Cotizaciones emitidas 0 Punto de partida del embudo",
+          "Reservas confirmadas 0 Punto de partida del embudo",
+          "Verificadas 0 Punto de partida del embudo",
+          "Detalle",
+          "Solicitudes",
+          "Pre-reservas",
+          "Verificadas",
+          "Cotizaciones emitidas",
+          "Reservas confirmadas"
+        ],
+        "labels": [],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "CMS Turístico",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/sales",
+        "finalPath": "/sales/requests",
+        "accessible": false,
+        "title": "Solicitudes · CTTAdmin",
+        "headings": [
+          "Solicitudes"
+        ],
+        "buttons": [
+          "Anterior",
+          "Siguiente"
+        ],
+        "links": [
+          "Nueva solicitud",
+          "SOL-00002",
+          "SOL-00003",
+          "SOL-00001",
+          "SOL-00004"
+        ],
+        "labels": [
+          "Buscar",
+          "Estado Todos Recibida En gestión Descartada En pre-reserva",
+          "Canal Todos Web WhatsApp Teléfono Presencial",
+          "Responsable Todos Mías Sin asignar Andrea Morales Carlos Méndez Lucía Herrera"
+        ],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Solicitudes",
+          "Pre-reservas",
+          "Cotizaciones",
+          "Reservas",
+          "Clientes",
+          "Reportes",
+          "CMS Turístico",
+          "Cerrar sesión",
+          "Anterior",
+          "Siguiente"
+        ]
+      },
+      {
+        "route": "/sales/requests",
+        "finalPath": "/sales/requests",
+        "accessible": true,
+        "title": "Solicitudes · CTTAdmin",
+        "headings": [
+          "Solicitudes"
+        ],
+        "buttons": [
+          "Anterior",
+          "Siguiente"
+        ],
+        "links": [
+          "Nueva solicitud",
+          "SOL-00002",
+          "SOL-00003",
+          "SOL-00001",
+          "SOL-00004"
+        ],
+        "labels": [
+          "Buscar",
+          "Estado Todos Recibida En gestión Descartada En pre-reserva",
+          "Canal Todos Web WhatsApp Teléfono Presencial",
+          "Responsable Todos Mías Sin asignar Andrea Morales Carlos Méndez Lucía Herrera"
+        ],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Solicitudes",
+          "Pre-reservas",
+          "Cotizaciones",
+          "Reservas",
+          "Clientes",
+          "Reportes",
+          "CMS Turístico",
+          "Cerrar sesión",
+          "Anterior",
+          "Siguiente"
+        ]
+      },
+      {
+        "route": "/sales/requests/new",
+        "finalPath": "/sales/requests/new",
+        "accessible": true,
+        "title": "Nueva solicitud · CTTAdmin",
+        "headings": [
+          "Nueva solicitud",
+          "Canal",
+          "Cliente",
+          "Viaje",
+          "Intereses",
+          "Notas del cliente",
+          "Privacidad"
+        ],
+        "buttons": [
+          "+ Agregar interés",
+          "Guardar solicitud"
+        ],
+        "links": [
+          "Volver a solicitudes",
+          "Cancelar"
+        ],
+        "labels": [
+          "¿Por dónde llegó?",
+          "Buscar cliente existente",
+          "Nombre",
+          "Apellido",
+          "Correo",
+          "Teléfono",
+          "País",
+          "Fecha de inicio",
+          "Fecha de fin",
+          "Adultos",
+          "Niños",
+          "Producto",
+          "Descripción",
+          "Cantidad",
+          "Requerimientos especiales",
+          "Informé al cliente sobre el tratamiento de sus datos"
+        ],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Solicitudes",
+          "Pre-reservas",
+          "Cotizaciones",
+          "Reservas",
+          "Clientes",
+          "Reportes",
+          "CMS Turístico",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/sales/pre-reservations",
+        "finalPath": "/sales/pre-reservations",
+        "accessible": true,
+        "title": "Pre-reservas · CTTAdmin",
+        "headings": [
+          "Pre-reservas"
+        ],
+        "buttons": [],
+        "links": [],
+        "labels": [
+          "Buscar",
+          "Estado Todos Pendiente de verificación Parcialmente verificada Totalmente verificada Requiere ajuste Expirada Cancelada",
+          "Responsable Todas Mías Andrea Morales Carlos Méndez Lucía Herrera"
+        ],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Solicitudes",
+          "Pre-reservas",
+          "Cotizaciones",
+          "Reservas",
+          "Clientes",
+          "Reportes",
+          "CMS Turístico",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/sales/pre-reservations/new",
+        "finalPath": "/sales/pre-reservations/new",
+        "accessible": true,
+        "title": "Nueva pre-reserva · CTTAdmin",
+        "headings": [
+          "Nueva pre-reserva"
+        ],
+        "buttons": [],
+        "links": [
+          "Volver a pre-reservas",
+          "Ir a solicitudes"
+        ],
+        "labels": [],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Solicitudes",
+          "Pre-reservas",
+          "Cotizaciones",
+          "Reservas",
+          "Clientes",
+          "Reportes",
+          "CMS Turístico",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/sales/quotations",
+        "finalPath": "/sales/quotations",
+        "accessible": true,
+        "title": "Cotizaciones · CTTAdmin",
+        "headings": [
+          "Cotizaciones"
+        ],
+        "buttons": [],
+        "links": [
+          "Nueva cotización"
+        ],
+        "labels": [
+          "Buscar",
+          "Estado Todos Borrador Emitida Aceptada Rechazada Expirada Anulada Superada por nueva versión"
+        ],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Solicitudes",
+          "Pre-reservas",
+          "Cotizaciones",
+          "Reservas",
+          "Clientes",
+          "Reportes",
+          "CMS Turístico",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/sales/quotations/new",
+        "finalPath": "/sales/quotations/new",
+        "accessible": true,
+        "title": "Nueva cotización · CTTAdmin",
+        "headings": [
+          "Nueva cotización",
+          "Pre-reserva"
+        ],
+        "buttons": [
+          "Crear borrador"
+        ],
+        "links": [
+          "Volver a cotizaciones",
+          "Ir a pre-reservas"
+        ],
+        "labels": [
+          "Buscar",
+          "Pre-reserva cotizable"
+        ],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Solicitudes",
+          "Pre-reservas",
+          "Cotizaciones",
+          "Reservas",
+          "Clientes",
+          "Reportes",
+          "CMS Turístico",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/sales/reservations",
+        "finalPath": "/sales/reservations",
+        "accessible": true,
+        "title": "Reservas · CTTAdmin",
+        "headings": [
+          "Reservas"
+        ],
+        "buttons": [],
+        "links": [],
+        "labels": [
+          "Buscar",
+          "Estado Todos Confirmada En ejecución Completada Cancelada"
+        ],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Solicitudes",
+          "Pre-reservas",
+          "Cotizaciones",
+          "Reservas",
+          "Clientes",
+          "Reportes",
+          "CMS Turístico",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/sales/reservations/new",
+        "finalPath": "/sales/reservations/new",
+        "accessible": true,
+        "title": "Confirmar reserva · CTTAdmin",
+        "headings": [
+          "Confirmar reserva"
+        ],
+        "buttons": [],
+        "links": [
+          "Volver a reservas"
+        ],
+        "labels": [],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Solicitudes",
+          "Pre-reservas",
+          "Cotizaciones",
+          "Reservas",
+          "Clientes",
+          "Reportes",
+          "CMS Turístico",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/sales/verification",
+        "finalPath": "/dashboard",
+        "accessible": false,
+        "title": "Dashboard · CTTAdmin",
+        "headings": [
+          "Hola, Lucía Herrera",
+          "Embudo",
+          "Requieren atención",
+          "Tiempos medios del mes"
+        ],
+        "buttons": [],
+        "links": [
+          "Nueva solicitud",
+          "Ver embudo",
+          "Solicitudes 1 Punto de partida del embudo",
+          "Cotizaciones emitidas 0 Punto de partida del embudo",
+          "Reservas confirmadas 0 Punto de partida del embudo",
+          "Verificadas 0 Punto de partida del embudo",
+          "Detalle",
+          "Solicitudes",
+          "Pre-reservas",
+          "Verificadas",
+          "Cotizaciones emitidas",
+          "Reservas confirmadas"
+        ],
+        "labels": [],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "CMS Turístico",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/sales/customers",
+        "finalPath": "/sales/customers",
+        "accessible": true,
+        "title": "Clientes · CTTAdmin",
+        "headings": [
+          "Clientes"
+        ],
+        "buttons": [
+          "Anterior",
+          "Siguiente"
+        ],
+        "links": [
+          "Andrés Castaño",
+          "Isabel Quintero",
+          "Mariana Ortiz",
+          "Tomás Herrera Vélez"
+        ],
+        "labels": [
+          "Buscar"
+        ],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Solicitudes",
+          "Pre-reservas",
+          "Cotizaciones",
+          "Reservas",
+          "Clientes",
+          "Reportes",
+          "CMS Turístico",
+          "Cerrar sesión",
+          "Anterior",
+          "Siguiente"
+        ]
+      },
+      {
+        "route": "/settings",
+        "finalPath": "/dashboard",
+        "accessible": false,
+        "title": "Dashboard · CTTAdmin",
+        "headings": [
+          "Hola, Lucía Herrera",
+          "Embudo",
+          "Requieren atención",
+          "Tiempos medios del mes"
+        ],
+        "buttons": [],
+        "links": [
+          "Nueva solicitud",
+          "Ver embudo",
+          "Solicitudes 1 Punto de partida del embudo",
+          "Cotizaciones emitidas 0 Punto de partida del embudo",
+          "Reservas confirmadas 0 Punto de partida del embudo",
+          "Verificadas 0 Punto de partida del embudo",
+          "Detalle",
+          "Solicitudes",
+          "Pre-reservas",
+          "Verificadas",
+          "Cotizaciones emitidas",
+          "Reservas confirmadas"
+        ],
+        "labels": [],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "CMS Turístico",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/settings/users",
+        "finalPath": "/dashboard",
+        "accessible": false,
+        "title": "Dashboard · CTTAdmin",
+        "headings": [
+          "Hola, Lucía Herrera",
+          "Embudo",
+          "Requieren atención",
+          "Tiempos medios del mes"
+        ],
+        "buttons": [],
+        "links": [
+          "Nueva solicitud",
+          "Ver embudo",
+          "Solicitudes 1 Punto de partida del embudo",
+          "Cotizaciones emitidas 0 Punto de partida del embudo",
+          "Reservas confirmadas 0 Punto de partida del embudo",
+          "Verificadas 0 Punto de partida del embudo",
+          "Detalle",
+          "Solicitudes",
+          "Pre-reservas",
+          "Verificadas",
+          "Cotizaciones emitidas",
+          "Reservas confirmadas"
+        ],
+        "labels": [],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "CMS Turístico",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/settings/users/new",
+        "finalPath": "/dashboard",
+        "accessible": false,
+        "title": "Dashboard · CTTAdmin",
+        "headings": [
+          "Hola, Lucía Herrera",
+          "Embudo",
+          "Requieren atención",
+          "Tiempos medios del mes"
+        ],
+        "buttons": [],
+        "links": [
+          "Nueva solicitud",
+          "Ver embudo",
+          "Solicitudes 1 Punto de partida del embudo",
+          "Cotizaciones emitidas 0 Punto de partida del embudo",
+          "Reservas confirmadas 0 Punto de partida del embudo",
+          "Verificadas 0 Punto de partida del embudo",
+          "Detalle",
+          "Solicitudes",
+          "Pre-reservas",
+          "Verificadas",
+          "Cotizaciones emitidas",
+          "Reservas confirmadas"
+        ],
+        "labels": [],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "CMS Turístico",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/settings/roles",
+        "finalPath": "/dashboard",
+        "accessible": false,
+        "title": "Dashboard · CTTAdmin",
+        "headings": [
+          "Hola, Lucía Herrera",
+          "Embudo",
+          "Requieren atención",
+          "Tiempos medios del mes"
+        ],
+        "buttons": [],
+        "links": [
+          "Nueva solicitud",
+          "Ver embudo",
+          "Solicitudes 1 Punto de partida del embudo",
+          "Cotizaciones emitidas 0 Punto de partida del embudo",
+          "Reservas confirmadas 0 Punto de partida del embudo",
+          "Verificadas 0 Punto de partida del embudo",
+          "Detalle",
+          "Solicitudes",
+          "Pre-reservas",
+          "Verificadas",
+          "Cotizaciones emitidas",
+          "Reservas confirmadas"
+        ],
+        "labels": [],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "CMS Turístico",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/settings/quotation-terms",
+        "finalPath": "/dashboard",
+        "accessible": false,
+        "title": "Dashboard · CTTAdmin",
+        "headings": [
+          "Hola, Lucía Herrera",
+          "Embudo",
+          "Requieren atención",
+          "Tiempos medios del mes"
+        ],
+        "buttons": [],
+        "links": [
+          "Nueva solicitud",
+          "Ver embudo",
+          "Solicitudes 1 Punto de partida del embudo",
+          "Cotizaciones emitidas 0 Punto de partida del embudo",
+          "Reservas confirmadas 0 Punto de partida del embudo",
+          "Verificadas 0 Punto de partida del embudo",
+          "Detalle",
+          "Solicitudes",
+          "Pre-reservas",
+          "Verificadas",
+          "Cotizaciones emitidas",
+          "Reservas confirmadas"
+        ],
+        "labels": [],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "CMS Turístico",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/settings/audit",
+        "finalPath": "/dashboard",
+        "accessible": false,
+        "title": "Dashboard · CTTAdmin",
+        "headings": [
+          "Hola, Lucía Herrera",
+          "Embudo",
+          "Requieren atención",
+          "Tiempos medios del mes"
+        ],
+        "buttons": [],
+        "links": [
+          "Nueva solicitud",
+          "Ver embudo",
+          "Solicitudes 1 Punto de partida del embudo",
+          "Cotizaciones emitidas 0 Punto de partida del embudo",
+          "Reservas confirmadas 0 Punto de partida del embudo",
+          "Verificadas 0 Punto de partida del embudo",
+          "Detalle",
+          "Solicitudes",
+          "Pre-reservas",
+          "Verificadas",
+          "Cotizaciones emitidas",
+          "Reservas confirmadas"
+        ],
+        "labels": [],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "CMS Turístico",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/cms",
+        "finalPath": "/cms",
+        "accessible": true,
+        "title": "CTTAdmin",
+        "headings": [],
+        "buttons": [],
+        "links": [],
+        "labels": [],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "CMS Turístico",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/cms/experiences",
+        "finalPath": "/cms/experiences",
+        "accessible": true,
+        "title": "Experiencias · CTTAdmin",
+        "headings": [
+          "Experiencias"
+        ],
+        "buttons": [
+          "Anterior",
+          "Siguiente"
+        ],
+        "links": [
+          "Atardecer en velero",
+          "Avistamiento de aves al amanecer",
+          "Clase de cocina caribeña",
+          "Día de playa en Islas del Rosario",
+          "Kayak en manglares",
+          "Tour por el Centro Histórico"
+        ],
+        "labels": [
+          "Buscar",
+          "Estado del producto Todos Borrador Activo Inactivo",
+          "Estado de la ficha Todos Sin ficha Borrador Publicada Despublicada Agotada",
+          "Categoría Todas Aventura Cultural Gastronomía Naturaleza",
+          "Ubicación pública Todas Catálogo Yates"
+        ],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "CMS Turístico",
+          "Experiencias",
+          "Alojamientos",
+          "Paquetes",
+          "Cerrar sesión",
+          "Anterior",
+          "Siguiente"
+        ]
+      },
+      {
+        "route": "/cms/experiences/new",
+        "finalPath": "/dashboard",
+        "accessible": false,
+        "title": "Dashboard · CTTAdmin",
+        "headings": [
+          "Hola, Lucía Herrera",
+          "Embudo",
+          "Requieren atención",
+          "Tiempos medios del mes"
+        ],
+        "buttons": [],
+        "links": [
+          "Nueva solicitud",
+          "Ver embudo",
+          "Solicitudes 1 Punto de partida del embudo",
+          "Cotizaciones emitidas 0 Punto de partida del embudo",
+          "Reservas confirmadas 0 Punto de partida del embudo",
+          "Verificadas 0 Punto de partida del embudo",
+          "Detalle",
+          "Solicitudes",
+          "Pre-reservas",
+          "Verificadas",
+          "Cotizaciones emitidas",
+          "Reservas confirmadas"
+        ],
+        "labels": [],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "CMS Turístico",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/cms/accommodations",
+        "finalPath": "/cms/accommodations",
+        "accessible": true,
+        "title": "Alojamientos · CTTAdmin",
+        "headings": [
+          "Alojamientos"
+        ],
+        "buttons": [
+          "Anterior",
+          "Siguiente"
+        ],
+        "links": [
+          "Cabañas Bahía Serena",
+          "Hotel Boutique Las Bóvedas"
+        ],
+        "labels": [
+          "Buscar",
+          "Estado del producto Todos Borrador Activo Inactivo",
+          "Estado de la ficha Todos Sin ficha Borrador Publicada Despublicada Agotada",
+          "Categoría Todas Aventura Cultural Gastronomía Naturaleza"
+        ],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "CMS Turístico",
+          "Experiencias",
+          "Alojamientos",
+          "Paquetes",
+          "Cerrar sesión",
+          "Anterior",
+          "Siguiente"
+        ]
+      },
+      {
+        "route": "/cms/accommodations/new",
+        "finalPath": "/dashboard",
+        "accessible": false,
+        "title": "Dashboard · CTTAdmin",
+        "headings": [
+          "Hola, Lucía Herrera",
+          "Embudo",
+          "Requieren atención",
+          "Tiempos medios del mes"
+        ],
+        "buttons": [],
+        "links": [
+          "Nueva solicitud",
+          "Ver embudo",
+          "Solicitudes 1 Punto de partida del embudo",
+          "Cotizaciones emitidas 0 Punto de partida del embudo",
+          "Reservas confirmadas 0 Punto de partida del embudo",
+          "Verificadas 0 Punto de partida del embudo",
+          "Detalle",
+          "Solicitudes",
+          "Pre-reservas",
+          "Verificadas",
+          "Cotizaciones emitidas",
+          "Reservas confirmadas"
+        ],
+        "labels": [],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "CMS Turístico",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/cms/packages",
+        "finalPath": "/cms/packages",
+        "accessible": true,
+        "title": "Paquetes · CTTAdmin",
+        "headings": [
+          "Paquetes"
+        ],
+        "buttons": [],
+        "links": [],
+        "labels": [
+          "Buscar",
+          "Estado del producto Todos Borrador Activo Inactivo",
+          "Estado de la ficha Todos Sin ficha Borrador Publicada Despublicada Agotada",
+          "Categoría Todas Aventura Cultural Gastronomía Naturaleza"
+        ],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "CMS Turístico",
+          "Experiencias",
+          "Alojamientos",
+          "Paquetes",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/cms/packages/new",
+        "finalPath": "/dashboard",
+        "accessible": false,
+        "title": "Dashboard · CTTAdmin",
+        "headings": [
+          "Hola, Lucía Herrera",
+          "Embudo",
+          "Requieren atención",
+          "Tiempos medios del mes"
+        ],
+        "buttons": [],
+        "links": [
+          "Nueva solicitud",
+          "Ver embudo",
+          "Solicitudes 1 Punto de partida del embudo",
+          "Cotizaciones emitidas 0 Punto de partida del embudo",
+          "Reservas confirmadas 0 Punto de partida del embudo",
+          "Verificadas 0 Punto de partida del embudo",
+          "Detalle",
+          "Solicitudes",
+          "Pre-reservas",
+          "Verificadas",
+          "Cotizaciones emitidas",
+          "Reservas confirmadas"
+        ],
+        "labels": [],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "CMS Turístico",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/cms/blog",
+        "finalPath": "/dashboard",
+        "accessible": false,
+        "title": "Dashboard · CTTAdmin",
+        "headings": [
+          "Hola, Lucía Herrera",
+          "Embudo",
+          "Requieren atención",
+          "Tiempos medios del mes"
+        ],
+        "buttons": [],
+        "links": [
+          "Nueva solicitud",
+          "Ver embudo",
+          "Solicitudes 1 Punto de partida del embudo",
+          "Cotizaciones emitidas 0 Punto de partida del embudo",
+          "Reservas confirmadas 0 Punto de partida del embudo",
+          "Verificadas 0 Punto de partida del embudo",
+          "Detalle",
+          "Solicitudes",
+          "Pre-reservas",
+          "Verificadas",
+          "Cotizaciones emitidas",
+          "Reservas confirmadas"
+        ],
+        "labels": [],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "CMS Turístico",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/cms/settings",
+        "finalPath": "/dashboard",
+        "accessible": false,
+        "title": "Dashboard · CTTAdmin",
+        "headings": [
+          "Hola, Lucía Herrera",
+          "Embudo",
+          "Requieren atención",
+          "Tiempos medios del mes"
+        ],
+        "buttons": [],
+        "links": [
+          "Nueva solicitud",
+          "Ver embudo",
+          "Solicitudes 1 Punto de partida del embudo",
+          "Cotizaciones emitidas 0 Punto de partida del embudo",
+          "Reservas confirmadas 0 Punto de partida del embudo",
+          "Verificadas 0 Punto de partida del embudo",
+          "Detalle",
+          "Solicitudes",
+          "Pre-reservas",
+          "Verificadas",
+          "Cotizaciones emitidas",
+          "Reservas confirmadas"
+        ],
+        "labels": [],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "CMS Turístico",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/cms/settings/categories",
+        "finalPath": "/dashboard",
+        "accessible": false,
+        "title": "Dashboard · CTTAdmin",
+        "headings": [
+          "Hola, Lucía Herrera",
+          "Embudo",
+          "Requieren atención",
+          "Tiempos medios del mes"
+        ],
+        "buttons": [],
+        "links": [
+          "Nueva solicitud",
+          "Ver embudo",
+          "Solicitudes 1 Punto de partida del embudo",
+          "Cotizaciones emitidas 0 Punto de partida del embudo",
+          "Reservas confirmadas 0 Punto de partida del embudo",
+          "Verificadas 0 Punto de partida del embudo",
+          "Detalle",
+          "Solicitudes",
+          "Pre-reservas",
+          "Verificadas",
+          "Cotizaciones emitidas",
+          "Reservas confirmadas"
+        ],
+        "labels": [],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "CMS Turístico",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/cms/settings/public-categories",
+        "finalPath": "/dashboard",
+        "accessible": false,
+        "title": "Dashboard · CTTAdmin",
+        "headings": [
+          "Hola, Lucía Herrera",
+          "Embudo",
+          "Requieren atención",
+          "Tiempos medios del mes"
+        ],
+        "buttons": [],
+        "links": [
+          "Nueva solicitud",
+          "Ver embudo",
+          "Solicitudes 1 Punto de partida del embudo",
+          "Cotizaciones emitidas 0 Punto de partida del embudo",
+          "Reservas confirmadas 0 Punto de partida del embudo",
+          "Verificadas 0 Punto de partida del embudo",
+          "Detalle",
+          "Solicitudes",
+          "Pre-reservas",
+          "Verificadas",
+          "Cotizaciones emitidas",
+          "Reservas confirmadas"
+        ],
+        "labels": [],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "CMS Turístico",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/cms/settings/addons",
+        "finalPath": "/dashboard",
+        "accessible": false,
+        "title": "Dashboard · CTTAdmin",
+        "headings": [
+          "Hola, Lucía Herrera",
+          "Embudo",
+          "Requieren atención",
+          "Tiempos medios del mes"
+        ],
+        "buttons": [],
+        "links": [
+          "Nueva solicitud",
+          "Ver embudo",
+          "Solicitudes 1 Punto de partida del embudo",
+          "Cotizaciones emitidas 0 Punto de partida del embudo",
+          "Reservas confirmadas 0 Punto de partida del embudo",
+          "Verificadas 0 Punto de partida del embudo",
+          "Detalle",
+          "Solicitudes",
+          "Pre-reservas",
+          "Verificadas",
+          "Cotizaciones emitidas",
+          "Reservas confirmadas"
+        ],
+        "labels": [],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "CMS Turístico",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/cms/settings/addons/new",
+        "finalPath": "/dashboard",
+        "accessible": false,
+        "title": "Dashboard · CTTAdmin",
+        "headings": [
+          "Hola, Lucía Herrera",
+          "Embudo",
+          "Requieren atención",
+          "Tiempos medios del mes"
+        ],
+        "buttons": [],
+        "links": [
+          "Nueva solicitud",
+          "Ver embudo",
+          "Solicitudes 1 Punto de partida del embudo",
+          "Cotizaciones emitidas 0 Punto de partida del embudo",
+          "Reservas confirmadas 0 Punto de partida del embudo",
+          "Verificadas 0 Punto de partida del embudo",
+          "Detalle",
+          "Solicitudes",
+          "Pre-reservas",
+          "Verificadas",
+          "Cotizaciones emitidas",
+          "Reservas confirmadas"
+        ],
+        "labels": [],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "CMS Turístico",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/cms/settings/public-taxonomies",
+        "finalPath": "/dashboard",
+        "accessible": false,
+        "title": "Dashboard · CTTAdmin",
+        "headings": [
+          "Hola, Lucía Herrera",
+          "Embudo",
+          "Requieren atención",
+          "Tiempos medios del mes"
+        ],
+        "buttons": [],
+        "links": [
+          "Nueva solicitud",
+          "Ver embudo",
+          "Solicitudes 1 Punto de partida del embudo",
+          "Cotizaciones emitidas 0 Punto de partida del embudo",
+          "Reservas confirmadas 0 Punto de partida del embudo",
+          "Verificadas 0 Punto de partida del embudo",
+          "Detalle",
+          "Solicitudes",
+          "Pre-reservas",
+          "Verificadas",
+          "Cotizaciones emitidas",
+          "Reservas confirmadas"
+        ],
+        "labels": [],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "CMS Turístico",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/cms/settings/public-profile",
+        "finalPath": "/dashboard",
+        "accessible": false,
+        "title": "Dashboard · CTTAdmin",
+        "headings": [
+          "Hola, Lucía Herrera",
+          "Embudo",
+          "Requieren atención",
+          "Tiempos medios del mes"
+        ],
+        "buttons": [],
+        "links": [
+          "Nueva solicitud",
+          "Ver embudo",
+          "Solicitudes 1 Punto de partida del embudo",
+          "Cotizaciones emitidas 0 Punto de partida del embudo",
+          "Reservas confirmadas 0 Punto de partida del embudo",
+          "Verificadas 0 Punto de partida del embudo",
+          "Detalle",
+          "Solicitudes",
+          "Pre-reservas",
+          "Verificadas",
+          "Cotizaciones emitidas",
+          "Reservas confirmadas"
+        ],
+        "labels": [],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "CMS Turístico",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/cms/settings/public-key",
+        "finalPath": "/dashboard",
+        "accessible": false,
+        "title": "Dashboard · CTTAdmin",
+        "headings": [
+          "Hola, Lucía Herrera",
+          "Embudo",
+          "Requieren atención",
+          "Tiempos medios del mes"
+        ],
+        "buttons": [],
+        "links": [
+          "Nueva solicitud",
+          "Ver embudo",
+          "Solicitudes 1 Punto de partida del embudo",
+          "Cotizaciones emitidas 0 Punto de partida del embudo",
+          "Reservas confirmadas 0 Punto de partida del embudo",
+          "Verificadas 0 Punto de partida del embudo",
+          "Detalle",
+          "Solicitudes",
+          "Pre-reservas",
+          "Verificadas",
+          "Cotizaciones emitidas",
+          "Reservas confirmadas"
+        ],
+        "labels": [],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "CMS Turístico",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/cms/settings/blog-migration",
+        "finalPath": "/dashboard",
+        "accessible": false,
+        "title": "Dashboard · CTTAdmin",
+        "headings": [
+          "Hola, Lucía Herrera",
+          "Embudo",
+          "Requieren atención",
+          "Tiempos medios del mes"
+        ],
+        "buttons": [],
+        "links": [
+          "Nueva solicitud",
+          "Ver embudo",
+          "Solicitudes 1 Punto de partida del embudo",
+          "Cotizaciones emitidas 0 Punto de partida del embudo",
+          "Reservas confirmadas 0 Punto de partida del embudo",
+          "Verificadas 0 Punto de partida del embudo",
+          "Detalle",
+          "Solicitudes",
+          "Pre-reservas",
+          "Verificadas",
+          "Cotizaciones emitidas",
+          "Reservas confirmadas"
+        ],
+        "labels": [],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "CMS Turístico",
+          "Cerrar sesión"
+        ]
+      },
+      {
+        "route": "/cms/settings/cutover",
+        "finalPath": "/dashboard",
+        "accessible": false,
+        "title": "Dashboard · CTTAdmin",
+        "headings": [
+          "Hola, Lucía Herrera",
+          "Embudo",
+          "Requieren atención",
+          "Tiempos medios del mes"
+        ],
+        "buttons": [],
+        "links": [
+          "Nueva solicitud",
+          "Ver embudo",
+          "Solicitudes 1 Punto de partida del embudo",
+          "Cotizaciones emitidas 0 Punto de partida del embudo",
+          "Reservas confirmadas 0 Punto de partida del embudo",
+          "Verificadas 0 Punto de partida del embudo",
+          "Detalle",
+          "Solicitudes",
+          "Pre-reservas",
+          "Verificadas",
+          "Cotizaciones emitidas",
+          "Reservas confirmadas"
+        ],
+        "labels": [],
+        "nav": [
+          "Contraer menú",
+          "Dashboard",
+          "Comercial",
+          "Reportes",
+          "CMS Turístico",
+          "Cerrar sesión"
+        ]
+      }
+    ]
+  }
+}

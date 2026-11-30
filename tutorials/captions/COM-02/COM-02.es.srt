@@ -1,0 +1,143 @@
+1
+00:00:04,600 --> 00:00:09,861
+Después de enviar la propuesta, el cliente
+puede aceptarla, rechazarla o pedir
+
+2
+00:00:09,861 --> 00:00:10,401
+cambios.
+
+3
+00:00:10,401 --> 00:00:15,999
+Registrar su respuesta mantiene el caso al
+día y, si pide cambios, te permite crear
+
+4
+00:00:15,999 --> 00:00:18,765
+una versión nueva sin perder la anterior.
+
+5
+00:00:20,265 --> 00:00:25,740
+Vas a registrar que el cliente pidió
+cambios, crear la versión dos, ajustar sus
+
+6
+00:00:25,740 --> 00:00:26,987
+textos y emitirla.
+
+7
+00:00:28,801 --> 00:00:32,368
+Partimos de una cotización
+emitida, con su vigencia.
+
+8
+00:00:32,368 --> 00:00:35,318
+El cliente nos escribió pidiendo un cambio.
+
+9
+00:00:35,768 --> 00:00:37,548
+Pulsa Registrar respuesta.
+
+10
+00:00:37,548 --> 00:00:42,410
+Puedes marcarla como aceptada,
+rechazada o que requiere modificaciones.
+
+11
+00:00:42,410 --> 00:00:46,244
+Queda anotado que la registró
+el equipo y no el cliente.
+
+12
+00:00:46,695 --> 00:00:49,419
+Elige Requiere modificaciones y confirma.
+
+13
+00:00:49,419 --> 00:00:54,800
+La cotización sigue emitida, pero el
+sistema te recuerda crear una versión nueva.
+
+14
+00:00:55,249 --> 00:00:57,937
+En Más acciones elige Crear nueva versión.
+
+15
+00:00:57,937 --> 00:01:02,866
+La versión actual quedará como superada
+y la nueva abre como borrador con las
+
+16
+00:01:02,866 --> 00:01:03,954
+tarifas vigentes.
+
+17
+00:01:03,954 --> 00:01:05,746
+El enlace público no cambia.
+
+18
+00:01:06,195 --> 00:01:07,909
+Ya estás en la versión dos.
+
+19
+00:01:07,909 --> 00:01:10,068
+Actualiza lo que pidió el cliente;
+
+20
+00:01:10,068 --> 00:01:15,020
+aquí dejamos claro en las inclusiones el
+nuevo horario y guardamos los textos.
+
+21
+00:01:15,470 --> 00:01:16,999
+Emite la nueva versión.
+
+22
+00:01:16,999 --> 00:01:20,853
+Como el enlace público no
+cambia, no se muestra uno nuevo:
+
+23
+00:01:20,853 --> 00:01:25,305
+el cliente verá la versión vigente
+en el mismo enlace que ya tiene.
+
+24
+00:01:25,755 --> 00:01:29,934
+La versión dos queda emitida y el
+recorrido del caso lo refleja.
+
+25
+00:01:29,934 --> 00:01:35,289
+Cuando el cliente acepte, registra su
+respuesta como aceptada para poder confirmar
+
+26
+00:01:35,289 --> 00:01:36,007
+la reserva.
+
+27
+00:01:38,660 --> 00:01:39,631
+Recapitulemos:
+
+28
+00:01:39,631 --> 00:01:41,712
+registra siempre la respuesta;
+
+29
+00:01:41,712 --> 00:01:45,250
+si el cliente pide cambios,
+crea una versión nueva;
+
+30
+00:01:45,250 --> 00:01:50,036
+la anterior queda superada y el
+cliente sigue usando el mismo enlace.
+
+31
+00:01:51,536 --> 00:01:55,682
+En el siguiente tutorial verás lo
+que ve tu viajero en la propuesta.
+
+32
+00:01:55,682 --> 00:01:57,145
+Gracias por tu atención.

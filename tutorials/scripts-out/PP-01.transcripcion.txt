@@ -1,0 +1,17 @@
+Para usar el panel necesitas la cuenta que te creó el administrador de tu agencia. La primera vez entrarás con una contraseña temporal y el sistema te pedirá cambiarla por una personal.
+
+Vas a iniciar sesión, cambiar tu contraseña temporal, reconocer tu rol en el panel y cerrar sesión.
+
+Escribe tu correo corporativo y la contraseña temporal que te dio el administrador, y pulsa Entrar.
+
+Como tu contraseña es temporal, el panel te lleva directamente a cambiarla. No podrás continuar hasta hacerlo.
+
+Escribe la contraseña actual, luego tu nueva contraseña dos veces. Usa una contraseña larga que no uses en otros sitios.
+
+Listo, ya estás en el Dashboard. Arriba ves tu nombre, tu rol y tu agencia; el menú de la izquierda muestra solo lo que tu rol permite.
+
+Cuando termines, especialmente en un equipo compartido, pulsa Cerrar sesión. El panel también cierra la sesión tras un período de inactividad.
+
+Recuerda: entra con tu correo corporativo, cambia la contraseña temporal en el primer ingreso, fíjate en tu rol y cierra sesión al terminar.
+
+En el siguiente tutorial recorrerás el panel. Gracias por tu atención.

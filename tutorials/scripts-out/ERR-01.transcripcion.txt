@@ -1,0 +1,19 @@
+Cuando el panel no te deja avanzar, casi siempre es por una de tres razones: falta un dato, falta un paso previo o tu rol no permite esa acción. Veamos los casos más frecuentes y cómo resolverlos.
+
+Recorreremos cinco situaciones reales: campos obligatorios, cambios sin guardar, acceso sin permiso, cotización no elegible y confirmación sin referencia de pago.
+
+Si guardas un formulario incompleto, cada sección marca en rojo lo que falta. Completa esos campos y vuelve a guardar.
+
+Si escribiste algo y sales de la pantalla, el panel te pregunta antes de descartar. Elige Seguir editando para no perder tu trabajo.
+
+Si abres una sección que tu rol no permite, por ejemplo Usuarios siendo agente, el panel te devuelve al Dashboard. Pide a un administrador el rol adecuado si lo necesitas.
+
+Si una pre-reserva todavía no está totalmente verificada, no aparece para cotizar. En su detalle verás el motivo. Espera a que operación verifique la disponibilidad.
+
+Al confirmar una reserva sin la referencia de la transferencia, el panel responde Revisa los datos ingresados. Escribe la referencia, revisa que cada pasajero tenga documento y vuelve a confirmar.
+
+El formulario se cierra tras el error, así que vuelve a abrir la confirmación, completa los pasajeros, agrega la referencia y confirma. Ahora la reserva se crea sin problema.
+
+En resumen: los avisos en rojo señalan datos faltantes, guarda antes de salir, si vuelves al Dashboard es por permisos, solo se cotiza lo verificado y una reserva necesita la referencia de pago y los documentos completos.
+
+Con esto completas la academia. Gracias por tu atención.

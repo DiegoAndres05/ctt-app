@@ -1,0 +1,106 @@
+{
+  "id": "OP-08",
+  "module": "reservations",
+  "category": "Gestión operativa",
+  "title": "Operar la reserva: proveedores, pagos y estados",
+  "subtitle": "Órdenes de servicio, abonos, voucher y ejecución del viaje",
+  "role": "operator",
+  "roleLabel": "Operador o Administrador (pagos y voucher: también Agente)",
+  "setup": [
+    { "flow": "createRequest", "with": { "product": "Día de playa en Islas del Rosario" } },
+    { "flow": "createPreReservation" },
+    { "flow": "verifyAvailable" },
+    { "flow": "createQuotation" },
+    { "flow": "issueQuotation" },
+    { "flow": "acceptQuotation" },
+    { "flow": "confirmReservation" }
+  ],
+  "startPath": "{{vars.resUrl}}",
+  "scenes": [
+    { "key": "cover", "type": "cover", "durationSec": 4 },
+    {
+      "key": "intro", "type": "card", "eyebrow": "Introducción",
+      "heading": "Confirmar es el comienzo de la operación",
+      "body": "Después de confirmar, operación envía las órdenes a los proveedores, registra los pagos y acompaña el viaje hasta completarlo.",
+      "narration": "Una reserva confirmada todavía tiene trabajo por delante: avisar a cada proveedor, cobrar el saldo, entregar el voucher al viajero y acompañar el viaje hasta que termine."
+    },
+    {
+      "key": "objective", "type": "objective", "eyebrow": "Objetivo", "heading": "Lo que aprenderás",
+      "bullets": ["Enviar la orden de servicio al proveedor", "Registrar un abono y ver el saldo", "Compartir el voucher con el viajero", "Pasar la reserva a En ejecución"],
+      "narration": "Vas a enviar la orden al proveedor, registrar el pago del saldo, compartir el voucher y avanzar la reserva a En ejecución."
+    },
+    {
+      "key": "demo", "type": "demo",
+      "segments": [
+        {
+          "key": "s01", "step": "La reserva",
+          "narration": "La reserva está Confirmada y con saldo pendiente. El recorrido del caso enlaza la solicitud, la pre-reserva y la cotización de origen.",
+          "actions": [
+            { "do": "waitFor", "target": { "css": "main h1" } },
+            { "do": "highlight", "target": { "css": "main h1" }, "ms": 1600, "zoom": 1.25 },
+            { "do": "highlight", "target": { "role": "navigation", "name": "Recorrido del caso" }, "ms": 2400 }
+          ]
+        },
+        {
+          "key": "s02", "step": "Orden al proveedor",
+          "narration": "En Servicios y proveedores, Copiar orden prepara el texto para el proveedor, sin precios de venta. Cuando se lo envíes, pulsa Marcar enviada.",
+          "actions": [
+            { "do": "highlight", "target": { "role": "button", "name": "Copiar orden" }, "ms": 1600 },
+            { "do": "click", "target": { "role": "button", "name": "Marcar enviada" } },
+            { "do": "assertText", "target": { "role": "region", "name": "Servicios y proveedores" }, "pattern": "Orden enviada" },
+            { "do": "highlight", "target": { "role": "region", "name": "Servicios y proveedores" }, "ms": 2200, "zoom": 1.15 }
+          ]
+        },
+        {
+          "key": "s03", "step": "Pasajeros",
+          "narration": "La sección Pasajeros muestra a cada viajero con su documento, tal como se registró al confirmar.",
+          "actions": [
+            { "do": "highlight", "target": { "role": "region", "name": "Pasajeros" }, "ms": 2400 }
+          ]
+        },
+        {
+          "key": "s04", "step": "Registrar un abono",
+          "narration": "Cuando el cliente pague el saldo, pulsa Registrar abono, escribe el monto, la referencia y confirma.",
+          "actions": [
+            { "do": "click", "target": { "role": "button", "name": "Registrar abono" } },
+            { "do": "type", "target": { "role": "spinbutton", "name": "Monto (COP)" }, "text": "340000", "clear": true },
+            { "do": "type", "target": { "role": "textbox", "name": "Referencia" }, "text": "TRF-DEMO-SALDO" },
+            { "do": "click", "target": { "inDialog": "Registrar abono", "role": "button", "name": "Registrar abono" } },
+            { "do": "assertText", "target": { "role": "region", "name": "Pagos" }, "pattern": "TRF-DEMO-SALDO" }
+          ]
+        },
+        {
+          "key": "s05", "step": "Saldo actualizado",
+          "narration": "El panel suma los abonos y recalcula el saldo. Los pagos no se borran: quedan como historial de la reserva.",
+          "actions": [
+            { "do": "highlight", "target": { "role": "region", "name": "Pagos" }, "ms": 3000, "zoom": 1.2 }
+          ]
+        },
+        {
+          "key": "s06", "step": "Voucher",
+          "narration": "El enlace del voucher se mostró al confirmar. Desde aquí puedes copiar el mensaje de WhatsApp para el viajero; si el enlace se pierde, un administrador puede reemitirlo.",
+          "actions": [
+            { "do": "highlight", "target": { "role": "region", "name": "Voucher" }, "ms": 3000 }
+          ]
+        },
+        {
+          "key": "s07", "step": "En ejecución",
+          "narration": "Cuando el viaje empieza, pulsa Pasar a en ejecución. Al terminar, el botón Completar cierra la reserva.",
+          "actions": [
+            { "do": "scrollTop" },
+            { "do": "click", "target": { "role": "button", "name": "Pasar a en ejecución" } },
+            { "do": "assertText", "target": { "css": "main" }, "pattern": "En ejecución" },
+            { "do": "highlight", "target": { "role": "button", "name": "Completar" }, "ms": 2200, "zoom": 1.25 }
+          ],
+          "callout": { "kind": "warning", "text": "Cancelar una reserva en ejecución requiere un administrador y un informe." }
+        }
+      ]
+    },
+    {
+      "key": "summary", "type": "summary", "eyebrow": "Resumen", "heading": "Recuerda",
+      "bullets": ["Marca enviada cada orden al proveedor", "Registra cada pago con su referencia", "Comparte el voucher por WhatsApp", "Confirmada → En ejecución → Completada"],
+      "narration": "En resumen: marca cada orden enviada, registra cada pago con su referencia, comparte el voucher y avanza la reserva de confirmada a en ejecución y, al final, a completada."
+    },
+    { "key": "outro", "type": "outro", "next": "Siguiente: Crear y emitir una cotización", "narration": "Con esto completas el ciclo operativo de una reserva. Gracias por tu atención." }
+  ]
+}

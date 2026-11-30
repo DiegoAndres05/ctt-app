@@ -1,0 +1,19 @@
+Cuando el cliente acepta la propuesta y paga su abono, llega el momento de confirmar la reserva. El panel no cobra en línea: tú registras el pago recibido y los datos de cada pasajero.
+
+Vas a abrir la confirmación desde la cotización aceptada, registrar el depósito, completar los pasajeros y confirmar.
+
+La cotización está Aceptada. Pulsa Confirmar reserva.
+
+Escribe el monto del abono que recibiste, la fecha del pago y el método. El panel propone el total, pero puedes registrar un abono parcial.
+
+Anota la referencia de la transferencia; el sistema la exige para confirmar. Agrega también los teléfonos de asistencia que verá el viajero en su voucher.
+
+Completa nombre, apellido y documento de cada pasajero. El número de pasajeros debe coincidir con la cotización.
+
+Pulsa Confirmar reserva. El sistema crea la reserva con su referencia RSV y muestra una sola vez el enlace del voucher para el viajero.
+
+Pulsa Ir al detalle. La reserva está Confirmada, con el abono registrado y el saldo pendiente calculado.
+
+Recuerda: solo se confirman cotizaciones aceptadas; registra el abono con su referencia, completa cada pasajero con su documento y copia el enlace del voucher en el momento de confirmar.
+
+En el siguiente tutorial operarás la reserva hasta completarla. Gracias por tu atención.

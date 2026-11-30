@@ -1,0 +1,21 @@
+Una reserva confirmada todavía tiene trabajo por delante: avisar a cada proveedor, cobrar el saldo, entregar el voucher al viajero y acompañar el viaje hasta que termine.
+
+Vas a enviar la orden al proveedor, registrar el pago del saldo, compartir el voucher y avanzar la reserva a En ejecución.
+
+La reserva está Confirmada y con saldo pendiente. El recorrido del caso enlaza la solicitud, la pre-reserva y la cotización de origen.
+
+En Servicios y proveedores, Copiar orden prepara el texto para el proveedor, sin precios de venta. Cuando se lo envíes, pulsa Marcar enviada.
+
+La sección Pasajeros muestra a cada viajero con su documento, tal como se registró al confirmar.
+
+Cuando el cliente pague el saldo, pulsa Registrar abono, escribe el monto, la referencia y confirma.
+
+El panel suma los abonos y recalcula el saldo. Los pagos no se borran: quedan como historial de la reserva.
+
+El enlace del voucher se mostró al confirmar. Desde aquí puedes copiar el mensaje de WhatsApp para el viajero; si el enlace se pierde, un administrador puede reemitirlo.
+
+Cuando el viaje empieza, pulsa Pasar a en ejecución. Al terminar, el botón Completar cierra la reserva.
+
+En resumen: marca cada orden enviada, registra cada pago con su referencia, comparte el voucher y avanza la reserva de confirmada a en ejecución y, al final, a completada.
+
+Con esto completas el ciclo operativo de una reserva. Gracias por tu atención.

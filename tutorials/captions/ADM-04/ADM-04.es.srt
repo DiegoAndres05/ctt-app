@@ -1,0 +1,68 @@
+1
+00:00:04,600 --> 00:00:10,071
+Las condiciones comerciales, como la
+vigencia, las formas de pago o la política de
+
+2
+00:00:10,071 --> 00:00:13,941
+cancelación, deben ser las
+mismas en todas las propuestas.
+
+3
+00:00:13,941 --> 00:00:19,078
+Por eso la agencia tiene una plantilla
+que se copia en cada cotización nueva.
+
+4
+00:00:20,578 --> 00:00:26,142
+Verás dónde se edita la plantilla, qué
+incluir, cómo guardarla y a qué cotizaciones
+
+5
+00:00:26,142 --> 00:00:26,813
+se aplica.
+
+6
+00:00:28,636 --> 00:00:32,132
+En Configuración, abre
+Condiciones de cotización.
+
+7
+00:00:34,610 --> 00:00:37,128
+Escribe las condiciones por defecto:
+
+8
+00:00:37,128 --> 00:00:43,005
+vigencia, formas de pago, políticas de
+cancelación y lo que el cliente debe aceptar.
+
+9
+00:00:48,490 --> 00:00:50,141
+Pulsa Guardar plantilla.
+
+10
+00:00:50,141 --> 00:00:54,612
+A partir de ahora, cada cotización
+nueva empezará con este texto.
+
+11
+00:00:57,608 --> 00:00:58,375
+En resumen:
+
+12
+00:00:58,375 --> 00:01:03,535
+el administrador mantiene la plantilla,
+que debe incluir vigencia, pagos y
+
+13
+00:01:03,535 --> 00:01:04,372
+cancelación;
+
+14
+00:01:04,372 --> 00:01:09,881
+se aplica a las cotizaciones nuevas y
+las emitidas conservan su texto original.
+
+15
+00:01:11,381 --> 00:01:13,018
+Gracias por tu atención.

@@ -1,0 +1,87 @@
+{
+  "id": "CAT-04",
+  "module": "catalog-pricing",
+  "category": "Configuración",
+  "title": "Adicionales y categorías internas",
+  "subtitle": "Extras que se suman a un servicio y la organización interna del catálogo",
+  "role": "operator",
+  "roleLabel": "Operador o Administrador",
+  "startPath": "/dashboard",
+  "scenes": [
+    { "key": "cover", "type": "cover", "durationSec": 4 },
+    {
+      "key": "intro", "type": "card", "eyebrow": "Introducción",
+      "heading": "Ordenar y complementar el catálogo",
+      "body": "Los adicionales son extras que se suman a un servicio. Las categorías internas ordenan el catálogo para el equipo.",
+      "narration": "Los adicionales son extras que el cliente puede sumar a un servicio, como un traslado o un seguro. Las categorías internas ayudan al equipo a ordenar y filtrar el catálogo."
+    },
+    {
+      "key": "objective", "type": "objective", "eyebrow": "Objetivo", "heading": "Lo que aprenderás",
+      "bullets": ["Llegar a los Ajustes del catálogo", "Crear un adicional con su unidad de cobro", "Crear una categoría interna", "Diferenciarla de las categorías públicas"],
+      "narration": "Aprenderás a crear un adicional y una categoría interna desde los Ajustes del catálogo."
+    },
+    {
+      "key": "demo", "type": "demo",
+      "segments": [
+        {
+          "key": "s01", "step": "Ajustes del catálogo",
+          "narration": "En CMS Turístico, abre Ajustes del catálogo. Arriba están los ajustes del sitio público y abajo los del catálogo interno.",
+          "actions": [
+            { "do": "ensureVisible", "target": { "role": "link", "name": "Ajustes del catálogo", "within": "nav" }, "toggle": { "role": "button", "name": "CMS Turístico", "within": "nav" } },
+            { "do": "click", "target": { "role": "link", "name": "Ajustes del catálogo", "within": "nav" } },
+            { "do": "waitFor", "target": { "role": "heading", "name": "Ajustes del catálogo", "level": 1 } },
+            { "do": "highlight", "target": { "role": "heading", "name": "Catálogo interno", "level": 2 }, "ms": 2000 }
+          ]
+        },
+        {
+          "key": "s02", "step": "Nuevo adicional",
+          "narration": "Abre Adicionales y pulsa Nuevo adicional.",
+          "actions": [
+            { "do": "click", "target": { "role": "link", "name": "Adicionales", "within": "main" } },
+            { "do": "click", "target": { "role": "link", "name": "Nuevo adicional" } },
+            { "do": "waitFor", "target": { "role": "heading", "name": "Nuevo complemento", "level": 1 } }
+          ]
+        },
+        {
+          "key": "s03", "step": "Datos del adicional",
+          "narration": "Escribe el nombre y la descripción, elige si se cobra por persona, por unidad o por servicio, y guarda.",
+          "actions": [
+            { "do": "type", "target": { "role": "textbox", "name": "Nombre *" }, "text": "Traslado aeropuerto - hotel" },
+            { "do": "type", "target": { "role": "textbox", "name": "Descripción" }, "text": "Vehículo privado con aire acondicionado." },
+            { "do": "select", "target": { "role": "combobox", "name": "Unidad de cobro" }, "option": "Por servicio" },
+            { "do": "click", "target": { "role": "button", "name": "Guardar" } },
+            { "do": "wait", "ms": 1500 }
+          ],
+          "callout": { "kind": "info", "text": "Los adicionales se pueden incluir en las pre-reservas como tipo «Complemento»." }
+        },
+        {
+          "key": "s04", "step": "Categorías internas",
+          "narration": "Ahora vuelve a los ajustes y abre Categorías internas. Esta taxonomía es solo para el equipo y no reemplaza las categorías públicas del sitio.",
+          "actions": [
+            { "do": "goto", "path": "/cms/settings" },
+            { "do": "click", "target": { "role": "link", "name": "Categorías internas" } },
+            { "do": "waitFor", "target": { "role": "heading", "name": "Categorías", "level": 1 } },
+            { "do": "highlight", "target": { "css": "main p", "nth": 0 }, "ms": 2200, "zoom": 1.2 }
+          ]
+        },
+        {
+          "key": "s05", "step": "Nueva categoría",
+          "narration": "Escribe el nombre de la nueva categoría y guarda. Aparecerá en la tabla y como opción en el editor de productos.",
+          "actions": [
+            { "do": "type", "target": { "role": "textbox", "name": "Nombre *" }, "text": "Bienestar {{persona.last}}" },
+            { "do": "click", "target": { "role": "button", "name": "Guardar" } },
+            { "do": "wait", "ms": 1200 },
+            { "do": "assertText", "target": { "css": "main table" }, "pattern": "Bienestar {{persona.last}}" },
+            { "do": "highlight", "target": { "css": "main table" }, "ms": 2400 }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "summary", "type": "summary", "eyebrow": "Resumen", "heading": "Recuerda",
+      "bullets": ["Adicionales: extras con unidad de cobro", "Se usan como complemento en pre-reservas", "Categorías internas: solo para el equipo", "Las públicas se gestionan aparte"],
+      "narration": "En resumen: los adicionales son extras con su unidad de cobro, las categorías internas ordenan el catálogo para el equipo y las categorías públicas se gestionan en los ajustes del sitio."
+    },
+    { "key": "outro", "type": "outro", "next": "Siguiente: Tu sitio público", "narration": "En el siguiente tutorial configurarás cómo se ve tu catálogo en el sitio. Gracias por tu atención." }
+  ]
+}

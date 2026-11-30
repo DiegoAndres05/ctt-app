@@ -1,0 +1,106 @@
+{
+  "id": "OP-04",
+  "module": "pre-reservations",
+  "category": "Gestión operativa",
+  "title": "Convertir una solicitud en pre-reserva",
+  "subtitle": "Servicios, proveedor y operador de verificación",
+  "role": "agent",
+  "roleLabel": "Agente, Operador o Administrador",
+  "setup": [ { "flow": "createRequest", "with": { "product": "Avistamiento de aves al amanecer", "channel": "Teléfono" } } ],
+  "startPath": "{{vars.requestUrl}}",
+  "scenes": [
+    { "key": "cover", "type": "cover", "durationSec": 4 },
+    {
+      "key": "intro", "type": "card", "eyebrow": "Introducción",
+      "heading": "De la intención al servicio concreto",
+      "body": "La pre-reserva detalla qué servicios quiere el cliente y con qué proveedor hay que confirmarlos.",
+      "narration": "Cuando el cliente ya sabe qué quiere, conviertes su solicitud en una pre-reserva. Ojo: una pre-reserva todavía no es una reserva; primero el equipo de operación debe confirmar la disponibilidad con cada proveedor."
+    },
+    {
+      "key": "objective", "type": "objective", "eyebrow": "Objetivo", "heading": "Lo que aprenderás",
+      "bullets": ["Crear la pre-reserva desde la solicitud", "Definir servicio, fechas y pasajeros", "Indicar el proveedor y el operador", "Comprobar el estado Pendiente de verificación"],
+      "narration": "Vas a crear una pre-reserva desde una solicitud, completar el servicio y el proveedor, asignar quién verificará y comprobar el resultado."
+    },
+    {
+      "key": "demo", "type": "demo",
+      "segments": [
+        {
+          "key": "s01", "step": "Desde la solicitud",
+          "narration": "Partimos de una solicitud en la que el cliente pidió un avistamiento de aves. Pulsa Crear pre-reserva.",
+          "actions": [
+            { "do": "highlight", "target": { "role": "heading", "name": "Intereses", "level": 2 }, "ms": 1800 },
+            { "do": "click", "target": { "role": "link", "name": "Crear pre-reserva" } },
+            { "do": "waitForUrl", "pattern": "^/sales/pre-reservations/new" }
+          ]
+        },
+        {
+          "key": "s02", "step": "El formulario",
+          "narration": "El panel trae las fechas y los pasajeros de la solicitud. Fíjate en el aviso: esto todavía no es una reserva confirmada.",
+          "actions": [
+            { "do": "waitFor", "target": { "role": "combobox", "name": "Producto *" } },
+            { "do": "highlight", "target": { "css": "main [role=status]" }, "ms": 2600, "zoom": 1.2 }
+          ]
+        },
+        {
+          "key": "s03", "step": "Elegir el servicio",
+          "narration": "Elige el producto del catálogo y revisa las fechas, los adultos, los niños y la cantidad.",
+          "actions": [
+            { "do": "select", "target": { "role": "combobox", "name": "Producto *" }, "option": "Avistamiento de aves al amanecer" },
+            { "do": "highlight", "target": { "role": "group", "within": "main" }, "ms": 2400 }
+          ]
+        },
+        {
+          "key": "s04", "step": "Datos del proveedor",
+          "narration": "Indica el proveedor y cómo contactarlo. El equipo de operación usará estos datos para confirmar la disponibilidad.",
+          "actions": [
+            { "do": "type", "target": { "role": "textbox", "name": "Proveedor" }, "text": "Reserva Natural El Ciénago" },
+            { "do": "type", "target": { "role": "textbox", "name": "Teléfono del proveedor" }, "text": "3005550300" },
+            { "do": "type", "target": { "role": "textbox", "name": "Correo del proveedor" }, "text": "reservas@cienago-demo.test" }
+          ]
+        },
+        {
+          "key": "s05", "step": "Alternativas",
+          "narration": "Si quieres ofrecer una opción de respaldo, agrega otro servicio y márcalo como alternativa. Las alternativas se verifican, pero no cuentan para el estado.",
+          "actions": [
+            { "do": "highlight", "target": { "role": "combobox", "name": "Es alternativa de" }, "ms": 2200, "zoom": 1.25 },
+            { "do": "highlight", "target": { "role": "button", "name": "+ Agregar servicio" }, "ms": 1600 }
+          ]
+        },
+        {
+          "key": "s06", "step": "Operador de verificación",
+          "narration": "Asigna el operador que confirmará la disponibilidad. También puedes dejarlo sin asignar para que lo tome quien gestione la cola.",
+          "actions": [
+            { "do": "scrollTo", "target": { "role": "heading", "name": "Verificación", "level": 2 } },
+            { "do": "select", "target": { "role": "combobox", "name": "Operador asignado" }, "option": "Carlos Méndez" }
+          ]
+        },
+        {
+          "key": "s07", "step": "Crear la pre-reserva",
+          "narration": "Pulsa Crear pre-reserva. El sistema le asigna una referencia que empieza por PRE y la deja Pendiente de verificación.",
+          "actions": [
+            { "do": "click", "target": { "role": "button", "name": "Crear pre-reserva" } },
+            { "do": "waitForUrl", "pattern": "^/sales/pre-reservations/[0-9a-f-]{36}$" },
+            { "do": "assertText", "target": { "css": "main h1" }, "pattern": "^PRE-\\d{5}$" },
+            { "do": "assertText", "target": { "css": "main" }, "pattern": "Pendiente de verificación" },
+            { "do": "highlight", "target": { "css": "main h1" }, "ms": 2200, "zoom": 1.3 }
+          ]
+        },
+        {
+          "key": "s08", "step": "Resultado",
+          "narration": "En el recorrido del caso verás que la solicitud pasó a En pre-reserva. El siguiente paso lo da el equipo de operación desde la cola de verificación.",
+          "actions": [
+            { "do": "assertText", "target": { "role": "navigation", "name": "Recorrido del caso" }, "pattern": "En pre-reserva" },
+            { "do": "highlight", "target": { "role": "navigation", "name": "Recorrido del caso" }, "ms": 3000 },
+            { "do": "highlight", "target": { "role": "table" }, "ms": 2600 }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "summary", "type": "summary", "eyebrow": "Resumen", "heading": "Recuerda",
+      "bullets": ["La pre-reserva no es una reserva confirmada", "Detalla servicio, fechas, pasajeros y proveedor", "Las alternativas no cuentan para el estado", "Queda Pendiente de verificación"],
+      "narration": "Recuerda: la pre-reserva detalla servicios, fechas, pasajeros y proveedor; las alternativas no cuentan para el estado, y todo queda pendiente hasta que operación verifique la disponibilidad."
+    },
+    { "key": "outro", "type": "outro", "next": "Siguiente: Verificar disponibilidad con proveedores", "narration": "En el siguiente tutorial verás cómo se verifica la disponibilidad. Gracias por tu atención." }
+  ]
+}

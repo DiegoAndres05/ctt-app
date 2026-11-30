@@ -1,0 +1,19 @@
+Los alojamientos funcionan como las experiencias, pero con datos propios: el tipo de inmueble, la ubicación, los horarios de entrada y salida y la ocupación máxima. Normalmente se cobran por noche.
+
+Vas a crear un alojamiento, completar sus datos operativos, definir su tarifa por noche y activarlo.
+
+En CMS Turístico, abre Alojamientos y pulsa Nuevo alojamiento.
+
+Escribe el nombre interno del alojamiento y, si quieres, una nota para el equipo.
+
+El tipo de inmueble y la ubicación son obligatorios. También puedes indicar los horarios de entrada y salida, y la ocupación máxima.
+
+Guarda el borrador. El contenido público en dos idiomas se completa igual que en una experiencia.
+
+En la sección de precios elige el tipo de cobro Por noche, escribe el monto y guarda la tarifa.
+
+Activa el alojamiento para que el equipo pueda incluirlo en pre-reservas y paquetes.
+
+Recuerda: el tipo de inmueble y la ubicación son obligatorios, indica horarios y ocupación, cobra por noche y activa el alojamiento solo cuando tenga tarifa vigente.
+
+En el siguiente tutorial armarás un paquete turístico. Gracias por tu atención.

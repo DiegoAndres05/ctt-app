@@ -1,0 +1,15 @@
+La auditoría registra las acciones importantes del panel: accesos, cambios de usuarios, emisiones de cotizaciones, reservas y publicaciones. Sirve para resolver dudas y revisar la seguridad, y no guarda datos personales de los clientes.
+
+Aprenderás a leer cada registro y a filtrar la auditoría por evento, por persona y por fechas.
+
+En Configuración, abre Auditoría. Los eventos más recientes aparecen primero.
+
+Cada fila indica la fecha, el evento, quién lo hizo, si fue correcto o fallido, y sobre qué tipo de recurso.
+
+Para investigar algo concreto, elige el tipo de evento. Por ejemplo, Cotización emitida.
+
+Acota por la persona que actuó y por un rango de fechas, y pulsa Filtrar.
+
+Recuerda: la auditoría no se puede modificar; fíltrala por evento, persona y fechas, revisa los intentos fallidos y ten presente que no almacena datos personales de los clientes.
+
+En el siguiente tutorial configurarás las condiciones de cotización. Gracias por tu atención.

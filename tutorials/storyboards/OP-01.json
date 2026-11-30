@@ -1,0 +1,174 @@
+{
+  "id": "OP-01",
+  "module": "customer-requests",
+  "category": "Gestión operativa",
+  "title": "Registrar una solicitud de cliente",
+  "subtitle": "Solicitudes asistidas por WhatsApp, teléfono o en persona",
+  "role": "operator",
+  "roleLabel": "Agente, Operador o Administrador",
+  "startPath": "/dashboard",
+  "scenes": [
+    { "key": "cover", "type": "cover", "durationSec": 4 },
+    {
+      "key": "intro",
+      "type": "card",
+      "eyebrow": "Introducción",
+      "heading": "Cada conversación empieza con una solicitud",
+      "body": "Las solicitudes del sitio web llegan solas. Las que recibes por WhatsApp, por teléfono o en persona las registras tú.",
+      "narration": "Cuando un viajero te escribe por WhatsApp, te llama o visita la agencia, lo primero es registrar su solicitud en el panel. Así todo el equipo ve el caso, sabe quién lo atiende y nada se pierde."
+    },
+    {
+      "key": "objective",
+      "type": "objective",
+      "eyebrow": "Objetivo",
+      "heading": "Lo que aprenderás",
+      "bullets": [
+        "Abrir la bandeja de Solicitudes",
+        "Registrar al cliente y los datos del viaje",
+        "Agregar intereses del catálogo o en texto libre",
+        "Guardar y comprobar la referencia SOL"
+      ],
+      "narration": "En este tutorial vas a crear una solicitud asistida de principio a fin: verás qué datos son obligatorios, cómo agregar los intereses del cliente y cómo comprobar que quedó registrada."
+    },
+    {
+      "key": "demo",
+      "type": "demo",
+      "segments": [
+        {
+          "key": "s01",
+          "step": "Abrir Solicitudes",
+          "narration": "Empecemos en el menú lateral. Dentro de Comercial, abre Solicitudes. Esta es la bandeja de tu agencia: cada fila muestra el canal, el estado y la persona responsable.",
+          "actions": [
+            { "do": "wait", "ms": 600 },
+            { "do": "ensureVisible", "target": { "role": "link", "name": "Solicitudes", "within": "nav" }, "toggle": { "role": "button", "name": "Comercial", "within": "nav" } },
+            { "do": "click", "target": { "role": "link", "name": "Solicitudes", "within": "nav" } },
+            { "do": "waitFor", "target": { "role": "heading", "name": "Solicitudes", "level": 1 } },
+            { "do": "wait", "ms": 500 },
+            { "do": "highlight", "target": { "css": "main table" }, "ms": 3200 }
+          ]
+        },
+        {
+          "key": "s02",
+          "step": "Nueva solicitud",
+          "narration": "Para registrar un caso que atiendes directamente, pulsa Nueva solicitud.",
+          "actions": [
+            { "do": "highlight", "target": { "role": "link", "name": "Nueva solicitud" }, "ms": 1400 },
+            { "do": "click", "target": { "role": "link", "name": "Nueva solicitud" } },
+            { "do": "waitFor", "target": { "role": "heading", "name": "Nueva solicitud", "level": 1 } }
+          ]
+        },
+        {
+          "key": "s03",
+          "step": "Campos obligatorios",
+          "narration": "Si intentas guardar sin completar nada, el sistema te muestra qué falta en cada sección. Es una forma rápida de reconocer los datos obligatorios.",
+          "actions": [
+            { "do": "scrollTo", "target": { "role": "button", "name": "Guardar solicitud" } },
+            { "do": "click", "target": { "role": "button", "name": "Guardar solicitud" } },
+            { "do": "wait", "ms": 700 },
+            { "do": "scrollTo", "target": { "role": "heading", "name": "Cliente", "level": 2 }, "block": "start" },
+            { "do": "highlight", "target": { "css": "main .field-error", "nth": 0 }, "ms": 2600, "zoom": 1.25 }
+          ],
+          "callout": { "kind": "tip", "text": "Nombre, un correo o teléfono, un interés y el aviso de privacidad son obligatorios." }
+        },
+        {
+          "key": "s04",
+          "step": "Canal",
+          "narration": "Primero indica por dónde llegó el cliente. En este ejemplo, nos llamó por teléfono.",
+          "actions": [
+            { "do": "scrollTo", "target": { "role": "heading", "name": "Nueva solicitud", "level": 1 }, "block": "start" },
+            { "do": "select", "target": { "label": "¿Por dónde llegó?" }, "option": "Teléfono" }
+          ]
+        },
+        {
+          "key": "s05",
+          "step": "Datos del cliente",
+          "narration": "Antes de crear un cliente nuevo, búscalo por nombre, correo o teléfono para no duplicarlo. Como esta persona es nueva, escribe su nombre, su apellido y al menos un correo o un teléfono. Los avisos en rojo se vuelven a revisar cuando guardas.",
+          "actions": [
+            { "do": "type", "target": { "label": "Buscar cliente existente" }, "text": "{{persona.first}}" },
+            { "do": "wait", "ms": 1200 },
+            { "do": "type", "target": { "label": "Nombre", "exact": true }, "text": "{{persona.first}}" },
+            { "do": "type", "target": { "label": "Apellido" }, "text": "{{persona.last}}" },
+            { "do": "type", "target": { "label": "Correo" }, "text": "{{persona.email}}" },
+            { "do": "type", "target": { "label": "Teléfono", "exact": true }, "text": "{{persona.phone}}" }
+          ]
+        },
+        {
+          "key": "s06",
+          "step": "Datos del viaje",
+          "narration": "Ahora completa las fechas del viaje y cuántas personas viajan. Los adultos son obligatorios; los niños son opcionales.",
+          "actions": [
+            { "do": "scrollTo", "target": { "role": "heading", "name": "Viaje", "level": 2 }, "block": "start" },
+            { "do": "fill", "target": { "label": "Fecha de inicio" }, "value": "{{date+45}}" },
+            { "do": "fill", "target": { "label": "Fecha de fin" }, "value": "{{date+49}}" },
+            { "do": "type", "target": { "label": "Adultos" }, "text": "2", "clear": true },
+            { "do": "type", "target": { "label": "Niños" }, "text": "1", "clear": true }
+          ]
+        },
+        {
+          "key": "s07",
+          "step": "Intereses",
+          "narration": "En Intereses, elige un producto del catálogo. Si el cliente pide algo que todavía no ofreces, agrega otro interés y descríbelo en texto libre.",
+          "actions": [
+            { "do": "scrollTo", "target": { "role": "heading", "name": "Intereses", "level": 2 }, "block": "start" },
+            { "do": "select", "target": { "css": "#product-0" }, "option": "Tour por el Centro Histórico" },
+            { "do": "type", "target": { "css": "#qty-0" }, "text": "3", "clear": true },
+            { "do": "click", "target": { "role": "button", "name": "+ Agregar interés" } },
+            { "do": "type", "target": { "css": "#free-1" }, "text": "Cena de celebración frente al mar" }
+          ]
+        },
+        {
+          "key": "s08",
+          "step": "Notas y privacidad",
+          "narration": "Anota los requerimientos especiales, como alergias o celebraciones. Por último, confirma que informaste al cliente sobre el tratamiento de sus datos; sin esta confirmación la solicitud no se guarda.",
+          "actions": [
+            { "do": "scrollTo", "target": { "role": "heading", "name": "Notas del cliente", "level": 2 }, "block": "start" },
+            { "do": "type", "target": { "label": "Requerimientos especiales" }, "text": "Viajan con un niño de 8 años. Celebran un cumpleaños." },
+            { "do": "check", "target": { "label": "Informé al cliente sobre el tratamiento de sus datos" } }
+          ],
+          "callout": { "kind": "info", "text": "Pide siempre el consentimiento antes de registrar datos personales." }
+        },
+        {
+          "key": "s09",
+          "step": "Guardar",
+          "narration": "Revisa que todo esté correcto y pulsa Guardar solicitud.",
+          "actions": [
+            { "do": "highlight", "target": { "role": "button", "name": "Guardar solicitud" }, "ms": 1200 },
+            { "do": "click", "target": { "role": "button", "name": "Guardar solicitud" } },
+            { "do": "waitForUrl", "pattern": "/sales/requests/[0-9a-f-]{36}$" },
+            { "do": "waitFor", "target": { "css": "main h1" } }
+          ]
+        },
+        {
+          "key": "s10",
+          "step": "Resultado",
+          "narration": "Listo. El sistema le asignó una referencia única que empieza por SOL, la dejó en estado Recibida y te asignó como responsable. Desde aquí continúas la gestión del caso.",
+          "actions": [
+            { "do": "wait", "ms": 600 },
+            { "do": "highlight", "target": { "css": "main header", "nth": 0 }, "ms": 5200, "zoom": 1.3 },
+            { "do": "assertText", "target": { "css": "main h1" }, "pattern": "^SOL-\\d{5}$" },
+            { "do": "assertText", "target": { "css": "main" }, "pattern": "Recibida" }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "summary",
+      "type": "summary",
+      "eyebrow": "Resumen",
+      "heading": "Recuerda",
+      "bullets": [
+        "Busca al cliente antes de crearlo",
+        "Nombre, un contacto, un interés y la privacidad son obligatorios",
+        "Usa texto libre para lo que aún no está en el catálogo",
+        "La referencia SOL identifica el caso en todo el panel"
+      ],
+      "narration": "Recapitulemos: busca siempre al cliente antes de crearlo, completa los datos obligatorios, usa texto libre cuando el producto no esté en el catálogo y guarda. La referencia SOL te acompañará durante todo el caso."
+    },
+    {
+      "key": "outro",
+      "type": "outro",
+      "next": "Siguiente: Gestionar la bandeja de solicitudes",
+      "narration": "En el siguiente tutorial verás cómo gestionar la bandeja de solicitudes. Gracias por tu atención."
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+1
+00:00:04,600 --> 00:00:09,036
+La bandeja de solicitudes es el punto
+de partida del trabajo comercial.
+
+2
+00:00:09,036 --> 00:00:14,285
+Mantenerla ordenada evita que un cliente
+quede sin respuesta y le da contexto a todo
+
+3
+00:00:14,285 --> 00:00:14,910
+el equipo.
+
+4
+00:00:16,410 --> 00:00:22,229
+Vas a filtrar la bandeja, tomar una solicitud
+sin responsable, avanzarla, dejar una
+
+5
+00:00:22,229 --> 00:00:25,454
+nota interna y descartar
+otra que ya no sigue.
+
+6
+00:00:27,279 --> 00:00:29,703
+Usa los filtros de la parte superior.
+
+7
+00:00:29,703 --> 00:00:35,206
+Por ejemplo, Estado Recibida y Responsable
+Sin asignar muestran los casos nuevos que
+
+8
+00:00:35,206 --> 00:00:36,255
+nadie ha tomado.
+
+9
+00:00:36,703 --> 00:00:39,176
+Abre la solicitud desde su referencia.
+
+10
+00:00:39,176 --> 00:00:44,251
+Verás el resumen del viaje, los intereses
+del cliente y el recorrido del caso.
+
+11
+00:00:44,703 --> 00:00:47,172
+En el panel Gestión, pulsa Asignarme.
+
+12
+00:00:47,172 --> 00:00:52,576
+Desde ahora eres la persona responsable
+y el caso aparece en tus filtros de Mías.
+
+13
+00:00:53,027 --> 00:00:58,060
+Cuando empiezas a trabajar el caso,
+ábrelo en Más acciones y elige Pasar a En
+
+14
+00:00:58,060 --> 00:00:58,583
+gestión.
+
+15
+00:00:58,583 --> 00:01:01,851
+Así el equipo sabe que ya
+hubo un primer contacto.
+
+16
+00:01:02,301 --> 00:01:05,258
+Registra lo conversado en una nota interna.
+
+17
+00:01:05,258 --> 00:01:07,458
+Las notas solo las ve el equipo;
+
+18
+00:01:07,458 --> 00:01:10,346
+evita escribir datos personales sensibles.
+
+19
+00:01:10,795 --> 00:01:13,568
+Si un caso no va a continuar, descártalo.
+
+20
+00:01:13,568 --> 00:01:18,911
+Vuelve a la bandeja, abre la solicitud
+y busca Descartar en la zona de peligro.
+
+21
+00:01:21,589 --> 00:01:24,854
+El motivo es obligatorio
+y queda en el historial.
+
+22
+00:01:24,854 --> 00:01:27,852
+Escríbelo y confirma
+con Descartar solicitud.
+
+23
+00:01:27,852 --> 00:01:31,517
+La solicitud queda cerrada
+y ya no admite pre‑reservas.
+
+24
+00:01:34,170 --> 00:01:34,772
+Recuerda:
+
+25
+00:01:34,772 --> 00:01:39,986
+revisa los casos sin asignar, asígnate
+antes de contactar al cliente, marca En
+
+26
+00:01:39,986 --> 00:01:44,397
+gestión al primer contacto y descarta
+siempre con un motivo claro.
+
+27
+00:01:45,897 --> 00:01:49,599
+En el siguiente tutorial verás
+el directorio de clientes.
+
+28
+00:01:49,599 --> 00:01:51,157
+Gracias por tu atención.

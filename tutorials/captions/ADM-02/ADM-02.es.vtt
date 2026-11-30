@@ -1,0 +1,115 @@
+WEBVTT
+Language: es-419
+
+1
+00:00:04.600 --> 00:00:06.775
+El panel tiene tres roles fijos:
+
+2
+00:00:06.775 --> 00:00:09.018
+Administrador, Operador y Agente.
+
+3
+00:00:09.018 --> 00:00:12.553
+No se crean roles nuevos ni
+se cambian sus permisos;
+
+4
+00:00:12.553 --> 00:00:17.651
+lo que haces es asignar a cada persona
+el rol que corresponde a su trabajo.
+
+5
+00:00:19.151 --> 00:00:24.416
+Revisaremos la descripción de cada rol, la
+matriz de permisos por sección y cómo ver
+
+6
+00:00:24.416 --> 00:00:25.732
+quién tiene cada uno.
+
+7
+00:00:27.560 --> 00:00:30.586
+En Configuración, abre Roles y permisos.
+
+8
+00:00:30.586 --> 00:00:32.553
+Es una página de consulta.
+
+9
+00:00:33.005 --> 00:00:38.743
+El Administrador gestiona la organización,
+los colaboradores, la auditoría y todo el
+
+10
+00:00:38.743 --> 00:00:41.818
+contenido, incluida la
+publicación del sitio.
+
+11
+00:00:42.268 --> 00:00:47.774
+El Operador edita el catálogo y las fichas
+públicas, pero no administra usuarios ni
+
+12
+00:00:47.774 --> 00:00:49.432
+la publicación del sitio.
+
+13
+00:00:49.884 --> 00:00:52.471
+El Agente atiende a los clientes:
+
+14
+00:00:52.471 --> 00:00:56.470
+solicitudes, pre-reservas,
+cotizaciones y reservas.
+
+15
+00:00:56.470 --> 00:00:58.743
+En el catálogo solo consulta.
+
+16
+00:00:59.194 --> 00:01:05.578
+La matriz resume, sección por sección, si
+cada rol administra, edita, consulta o no
+
+17
+00:01:05.578 --> 00:01:06.578
+tiene acceso.
+
+18
+00:01:07.029 --> 00:01:10.895
+Cada tarjeta indica cuántas
+personas activas tienen ese rol.
+
+19
+00:01:10.895 --> 00:01:13.860
+Con Ver abres la lista
+de usuarios de ese rol.
+
+20
+00:01:16.513 --> 00:01:17.247
+En resumen:
+
+21
+00:01:17.247 --> 00:01:22.851
+el administrador gestiona la organización
+y la publicación, el operador el catálogo,
+
+22
+00:01:22.851 --> 00:01:25.119
+y el agente la atención comercial.
+
+23
+00:01:25.119 --> 00:01:29.389
+Asigna siempre el rol más limitado
+que permita hacer el trabajo.
+
+24
+00:01:30.889 --> 00:01:34.193
+En el siguiente tutorial
+consultarás la auditoría.
+
+25
+00:01:34.193 --> 00:01:35.778
+Gracias por tu atención.

@@ -1,0 +1,21 @@
+Antes de enviar una propuesta, alguien tiene que confirmar con el proveedor que el servicio está disponible. Esa tarea vive en la cola de verificación y es responsabilidad del equipo de operación.
+
+Verás cómo encontrar lo pendiente, tomar una línea, registrar la respuesta del proveedor y dejar la pre-reserva lista para cotizar.
+
+En el menú Comercial, abre Verificación. Por defecto la cola muestra las líneas que requieren acción.
+
+Puedes filtrar por proveedor, por operador o agrupar por fecha. Aquí buscamos directamente la referencia de la pre-reserva.
+
+Pulsa Iniciar gestión antes de llamar al proveedor. Así tus compañeros saben que ya lo estás atendiendo y no lo duplican.
+
+Con la respuesta del proveedor, pulsa Registrar resultado y elige Disponible, No disponible o Alternativa sugerida.
+
+Anota con quién hablaste y por qué medio. Si el proveedor guarda el cupo hasta cierta fecha, indícala en Retención hasta.
+
+Pulsa Guardar. Como era la única línea, la pre-reserva queda totalmente verificada y el agente responsable recibe un aviso en el panel.
+
+Abre la pre-reserva desde el aviso. Ahora aparece Totalmente verificada y lista para cotizar.
+
+Recuerda: inicia la gestión antes de llamar, registra siempre quién confirmó y por qué medio, y ten presente que basta un servicio no disponible para que la pre-reserva requiera ajuste. Solo las totalmente verificadas se pueden cotizar.
+
+En el siguiente tutorial harás seguimiento a tus pre-reservas. Gracias por tu atención.

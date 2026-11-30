@@ -1,0 +1,280 @@
+{
+  "id": "CAT-03",
+  "module": "catalog-pricing",
+  "category": "Configuración",
+  "title": "Armar un paquete turístico",
+  "subtitle": "Componentes por día de itinerario y precio propio",
+  "role": "operator",
+  "roleLabel": "Operador o Administrador",
+  "startPath": "/dashboard",
+  "scenes": [
+    {
+      "key": "cover",
+      "type": "cover",
+      "durationSec": 4
+    },
+    {
+      "key": "intro",
+      "type": "card",
+      "eyebrow": "Introducción",
+      "heading": "Varias experiencias, una sola venta",
+      "body": "Un paquete combina experiencias y alojamientos por día de itinerario. Su precio se define aparte, no como suma.",
+      "narration": "Un paquete combina varias experiencias y alojamientos en un itinerario de varios días. Su precio no es la suma de los componentes: lo defines explícitamente, como en cualquier producto."
+    },
+    {
+      "key": "objective",
+      "type": "objective",
+      "eyebrow": "Objetivo",
+      "heading": "Lo que aprenderás",
+      "bullets": [
+        "Crear el paquete y su duración",
+        "Añadir componentes por día",
+        "Guardar el borrador",
+        "Revisar el itinerario resultante"
+      ],
+      "narration": "Vas a crear un paquete de tres días, añadir sus componentes por día, guardarlo y revisar el itinerario resultante."
+    },
+    {
+      "key": "demo",
+      "type": "demo",
+      "segments": [
+        {
+          "key": "s01",
+          "step": "Nuevo paquete",
+          "narration": "En CMS Turístico, abre Paquetes y pulsa Nuevo paquete. Fíjate en el aviso: el precio del paquete es explícito.",
+          "actions": [
+            {
+              "do": "ensureVisible",
+              "target": {
+                "role": "link",
+                "name": "Paquetes",
+                "within": "nav"
+              },
+              "toggle": {
+                "role": "button",
+                "name": "CMS Turístico",
+                "within": "nav"
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "link",
+                "name": "Paquetes",
+                "within": "nav"
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "link",
+                "name": "Nuevo paquete"
+              }
+            },
+            {
+              "do": "waitFor",
+              "target": {
+                "role": "heading",
+                "name": "Nuevo paquete",
+                "level": 1
+              }
+            },
+            {
+              "do": "highlight",
+              "target": {
+                "css": "main p",
+                "nth": 0
+              },
+              "ms": 2200,
+              "zoom": 1.2
+            }
+          ]
+        },
+        {
+          "key": "s02",
+          "step": "Datos del paquete",
+          "narration": "Escribe el nombre, una descripción y la duración en días y noches.",
+          "actions": [
+            {
+              "do": "type",
+              "target": {
+                "role": "textbox",
+                "name": "Nombre *"
+              },
+              "text": "Escapada Caribe 3 días {{persona.last}}"
+            },
+            {
+              "do": "type",
+              "target": {
+                "role": "textbox",
+                "name": "Descripción"
+              },
+              "text": "Ciudad, mar y naturaleza en un fin de semana largo."
+            },
+            {
+              "do": "type",
+              "target": {
+                "role": "spinbutton",
+                "name": "Días de itinerario"
+              },
+              "text": "3",
+              "clear": true
+            },
+            {
+              "do": "type",
+              "target": {
+                "role": "spinbutton",
+                "name": "Noches de itinerario"
+              },
+              "text": "2",
+              "clear": true
+            }
+          ]
+        },
+        {
+          "key": "s03",
+          "step": "Componentes",
+          "narration": "Elige un producto, indica el día del itinerario y pulsa Añadir. Repite para cada componente.",
+          "actions": [
+            {
+              "do": "select",
+              "target": {
+                "role": "combobox",
+                "name": "Producto"
+              },
+              "option": "Tour por el Centro Histórico (Experiencia)"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "+ Añadir"
+              }
+            },
+            {
+              "do": "select",
+              "target": {
+                "role": "combobox",
+                "name": "Producto"
+              },
+              "option": "Hotel Boutique Las Bóvedas (Alojamiento)"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "+ Añadir"
+              }
+            },
+            {
+              "do": "select",
+              "target": {
+                "role": "combobox",
+                "name": "Producto"
+              },
+              "option": "Día de playa en Islas del Rosario (Experiencia)"
+            },
+            {
+              "do": "type",
+              "target": {
+                "role": "spinbutton",
+                "name": "Día"
+              },
+              "text": "2",
+              "clear": true
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "+ Añadir"
+              }
+            },
+            {
+              "do": "highlight",
+              "target": {
+                "role": "group",
+                "name": "Componentes"
+              },
+              "ms": 2400
+            }
+          ]
+        },
+        {
+          "key": "s04",
+          "step": "Guardar",
+          "narration": "Guarda el borrador. El panel muestra el resumen del paquete con su estado y el itinerario día por día.",
+          "actions": [
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Guardar borrador"
+              }
+            },
+            {
+              "do": "waitForUrl",
+              "pattern": "^/cms/packages/[0-9a-f-]{36}$"
+            },
+            {
+              "do": "waitFor",
+              "target": {
+                "role": "heading",
+                "name": "Itinerario"
+              }
+            }
+          ]
+        },
+        {
+          "key": "s05",
+          "step": "Resultado",
+          "narration": "El paquete queda en Borrador con sus componentes ordenados por día. Recuerda que su precio se define de forma explícita, no como suma de los componentes.",
+          "actions": [
+            {
+              "do": "assertText",
+              "target": {
+                "css": "main"
+              },
+              "pattern": "Borrador"
+            },
+            {
+              "do": "assertText",
+              "target": {
+                "css": "main"
+              },
+              "pattern": "Día 2"
+            },
+            {
+              "do": "highlight",
+              "target": {
+                "role": "heading",
+                "name": "Itinerario"
+              },
+              "ms": 2600,
+              "zoom": 1.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "summary",
+      "type": "summary",
+      "eyebrow": "Resumen",
+      "heading": "Recuerda",
+      "bullets": [
+        "El paquete agrupa componentes por día",
+        "Usa productos del catálogo",
+        "El precio se define explícitamente",
+        "Se guarda primero como borrador"
+      ],
+      "narration": "En resumen: un paquete agrupa componentes del catálogo por día, se guarda primero como borrador y su precio se define de forma explícita."
+    },
+    {
+      "key": "outro",
+      "type": "outro",
+      "next": "Siguiente: Adicionales y categorías",
+      "narration": "En el siguiente tutorial crearás adicionales y categorías. Gracias por tu atención."
+    }
+  ]
+}

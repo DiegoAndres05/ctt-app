@@ -1,0 +1,253 @@
+{
+  "id": "NAV-01",
+  "module": "identity-access",
+  "category": "Navegación general",
+  "title": "Recorrido por el panel: menú, búsqueda y secciones",
+  "subtitle": "Orientarte en el panel en menos de tres minutos",
+  "role": "admin",
+  "roleLabel": "Cualquier colaborador",
+  "startPath": "/dashboard",
+  "scenes": [
+    {
+      "key": "cover",
+      "type": "cover",
+      "durationSec": 4
+    },
+    {
+      "key": "intro",
+      "type": "card",
+      "eyebrow": "Introducción",
+      "heading": "Todo el trabajo en un mismo lugar",
+      "body": "El menú lateral agrupa las operaciones del día y la gestión del catálogo. La barra superior te dice quién eres y te deja buscar cualquier caso.",
+      "narration": "El panel reúne el trabajo comercial, la operación y el catálogo de tu agencia. Antes de empezar conviene saber dónde está cada cosa y cómo encontrar un caso rápidamente."
+    },
+    {
+      "key": "objective",
+      "type": "objective",
+      "eyebrow": "Objetivo",
+      "heading": "Lo que aprenderás",
+      "bullets": [
+        "Las secciones del menú lateral",
+        "Qué indica la barra superior",
+        "Buscar un caso con la tecla barra",
+        "Contraer el menú"
+      ],
+      "narration": "Vas a recorrer las secciones del menú, leer la barra superior, usar la búsqueda global y contraer el menú para ganar espacio."
+    },
+    {
+      "key": "demo",
+      "type": "demo",
+      "segments": [
+        {
+          "key": "s01",
+          "step": "El menú lateral",
+          "narration": "El menú tiene dos bloques. Operaciones reúne el Dashboard, el trabajo Comercial y los Reportes. Gestión y ajustes reúne la Configuración y el CMS Turístico.",
+          "actions": [
+            {
+              "do": "highlight",
+              "target": {
+                "role": "navigation",
+                "name": "Principal"
+              },
+              "ms": 3200
+            },
+            {
+              "do": "assertText",
+              "target": {
+                "role": "navigation",
+                "name": "Principal"
+              },
+              "pattern": "(Gestión y ajustes|GESTIÓN Y AJUSTES)"
+            }
+          ]
+        },
+        {
+          "key": "s02",
+          "step": "Comercial",
+          "narration": "Comercial contiene el recorrido completo del caso: solicitudes, pre-reservas, cotizaciones, reservas, verificación y clientes.",
+          "actions": [
+            {
+              "do": "ensureVisible",
+              "target": {
+                "role": "link",
+                "name": "Solicitudes",
+                "within": "nav"
+              },
+              "toggle": {
+                "role": "button",
+                "name": "Comercial",
+                "within": "nav"
+              }
+            },
+            {
+              "do": "hover",
+              "target": {
+                "role": "link",
+                "name": "Solicitudes",
+                "within": "nav"
+              },
+              "ms": 500
+            },
+            {
+              "do": "hover",
+              "target": {
+                "role": "link",
+                "name": "Reservas",
+                "within": "nav"
+              },
+              "ms": 500
+            },
+            {
+              "do": "hover",
+              "target": {
+                "role": "link",
+                "name": "Clientes",
+                "within": "nav"
+              },
+              "ms": 500
+            }
+          ]
+        },
+        {
+          "key": "s03",
+          "step": "Gestión y ajustes",
+          "narration": "Configuración agrupa usuarios, roles, condiciones de cotización y auditoría. El CMS Turístico contiene experiencias, alojamientos, paquetes, el blog y los ajustes del catálogo.",
+          "actions": [
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Configuración",
+                "within": "nav"
+              }
+            },
+            {
+              "do": "wait",
+              "ms": 900
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "CMS Turístico",
+                "within": "nav"
+              }
+            },
+            {
+              "do": "wait",
+              "ms": 900
+            }
+          ],
+          "callout": {
+            "kind": "info",
+            "text": "Cada rol ve solo las secciones que le corresponden."
+          }
+        },
+        {
+          "key": "s04",
+          "step": "La barra superior",
+          "narration": "La barra superior muestra tu nombre, tu rol y tu agencia, y el botón para cerrar sesión.",
+          "actions": [
+            {
+              "do": "highlight",
+              "target": {
+                "text": "Agencia Demo Academia",
+                "exact": true,
+                "nth": 0
+              },
+              "ms": 2600,
+              "zoom": 1.25
+            }
+          ]
+        },
+        {
+          "key": "s05",
+          "step": "Búsqueda global",
+          "narration": "Para encontrar un caso desde cualquier pantalla, pulsa la tecla barra y escribe una referencia o el nombre del cliente. Con las flechas eliges el resultado y con Enter lo abres.",
+          "actions": [
+            {
+              "do": "press",
+              "key": "/",
+              "show": "/",
+              "ms": 700
+            },
+            {
+              "do": "typeKeys",
+              "text": "Ortiz"
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "press",
+              "key": "ArrowDown",
+              "show": "↓",
+              "ms": 500
+            },
+            {
+              "do": "press",
+              "key": "Enter",
+              "show": "Enter",
+              "ms": 800
+            },
+            {
+              "do": "waitForUrl",
+              "pattern": "^/sales/(customers|requests)/"
+            },
+            {
+              "do": "assertUrl",
+              "pattern": "^/sales/(customers|requests)/[0-9a-f-]{36}$"
+            }
+          ]
+        },
+        {
+          "key": "s06",
+          "step": "Contraer el menú",
+          "narration": "Si necesitas más espacio en pantalla, contrae el menú. Los íconos siguen disponibles y puedes expandirlo cuando quieras.",
+          "actions": [
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Contraer menú",
+                "within": "nav"
+              }
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Expandir menú",
+                "within": "nav"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "summary",
+      "type": "summary",
+      "eyebrow": "Resumen",
+      "heading": "Recuerda",
+      "bullets": [
+        "Operaciones: Dashboard, Comercial y Reportes",
+        "Gestión y ajustes: Configuración y CMS",
+        "Pulsa / para buscar cualquier caso",
+        "Contrae el menú para ganar espacio"
+      ],
+      "narration": "Recuerda: en Operaciones está el trabajo diario, en Gestión y ajustes la configuración y el catálogo, la tecla barra abre la búsqueda y puedes contraer el menú cuando lo necesites."
+    },
+    {
+      "key": "outro",
+      "type": "outro",
+      "next": "Siguiente: Tu Dashboard",
+      "narration": "En el siguiente tutorial aprenderás a leer tu Dashboard. Gracias por tu atención."
+    }
+  ]
+}

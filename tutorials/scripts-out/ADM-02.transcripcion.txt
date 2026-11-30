@@ -1,0 +1,19 @@
+El panel tiene tres roles fijos: Administrador, Operador y Agente. No se crean roles nuevos ni se cambian sus permisos; lo que haces es asignar a cada persona el rol que corresponde a su trabajo.
+
+Revisaremos la descripción de cada rol, la matriz de permisos por sección y cómo ver quién tiene cada uno.
+
+En Configuración, abre Roles y permisos. Es una página de consulta.
+
+El Administrador gestiona la organización, los colaboradores, la auditoría y todo el contenido, incluida la publicación del sitio.
+
+El Operador edita el catálogo y las fichas públicas, pero no administra usuarios ni la publicación del sitio.
+
+El Agente atiende a los clientes: solicitudes, pre-reservas, cotizaciones y reservas. En el catálogo solo consulta.
+
+La matriz resume, sección por sección, si cada rol administra, edita, consulta o no tiene acceso.
+
+Cada tarjeta indica cuántas personas activas tienen ese rol. Con Ver abres la lista de usuarios de ese rol.
+
+En resumen: el administrador gestiona la organización y la publicación, el operador el catálogo, y el agente la atención comercial. Asigna siempre el rol más limitado que permita hacer el trabajo.
+
+En el siguiente tutorial consultarás la auditoría. Gracias por tu atención.

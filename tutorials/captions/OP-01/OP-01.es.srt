@@ -1,0 +1,186 @@
+1
+00:00:04,600 --> 00:00:10,044
+Cuando un viajero te escribe por WhatsApp,
+te llama o visita la agencia, lo primero
+
+2
+00:00:10,044 --> 00:00:12,536
+es registrar su solicitud en el panel.
+
+3
+00:00:12,536 --> 00:00:17,127
+Así todo el equipo ve el caso, sabe
+quién lo atiende y nada se pierde.
+
+4
+00:00:18,627 --> 00:00:23,159
+En este tutorial vas a crear una
+solicitud asistida de principio a fin:
+
+5
+00:00:23,159 --> 00:00:28,201
+verás qué datos son obligatorios, cómo
+agregar los intereses del cliente y cómo
+
+6
+00:00:28,201 --> 00:00:30,180
+comprobar que quedó registrada.
+
+7
+00:00:32,006 --> 00:00:34,053
+Empecemos en el menú lateral.
+
+8
+00:00:34,053 --> 00:00:36,735
+Dentro de Comercial, abre Solicitudes.
+
+9
+00:00:36,735 --> 00:00:39,065
+Esta es la bandeja de tu agencia:
+
+10
+00:00:39,065 --> 00:00:43,512
+cada fila muestra el canal, el
+estado y la persona responsable.
+
+11
+00:00:43,962 --> 00:00:48,876
+Para registrar un caso que atiendes
+directamente, pulsa Nueva solicitud.
+
+12
+00:00:49,327 --> 00:00:54,618
+Si intentas guardar sin completar nada,
+el sistema te muestra qué falta en cada
+
+13
+00:00:54,618 --> 00:00:55,154
+sección.
+
+14
+00:00:55,154 --> 00:00:58,905
+Es una forma rápida de reconocer
+los datos obligatorios.
+
+15
+00:00:59,356 --> 00:01:02,224
+Primero indica por dónde llegó el cliente.
+
+16
+00:01:02,224 --> 00:01:04,955
+En este ejemplo, nos llamó por teléfono.
+
+17
+00:01:05,407 --> 00:01:10,680
+Antes de crear un cliente nuevo, búscalo
+por nombre, correo o teléfono para no
+
+18
+00:01:10,680 --> 00:01:11,424
+duplicarlo.
+
+19
+00:01:11,424 --> 00:01:17,103
+Como esta persona es nueva, escribe su
+nombre, su apellido y al menos un correo o un
+
+20
+00:01:17,103 --> 00:01:17,711
+teléfono.
+
+21
+00:01:17,711 --> 00:01:21,429
+Los avisos en rojo se vuelven
+a revisar cuando guardas.
+
+22
+00:01:21,881 --> 00:01:26,156
+Ahora completa las fechas del
+viaje y cuántas personas viajan.
+
+23
+00:01:26,156 --> 00:01:28,157
+Los adultos son obligatorios;
+
+24
+00:01:28,157 --> 00:01:29,881
+los niños son opcionales.
+
+25
+00:01:30,331 --> 00:01:33,410
+En Intereses, elige un
+producto del catálogo.
+
+26
+00:01:33,410 --> 00:01:39,089
+Si el cliente pide algo que todavía no
+ofreces, agrega otro interés y descríbelo en
+
+27
+00:01:39,089 --> 00:01:39,910
+texto libre.
+
+28
+00:01:40,360 --> 00:01:44,928
+Anota los requerimientos especiales,
+como alergias o celebraciones.
+
+29
+00:01:44,928 --> 00:01:50,451
+Por último, confirma que informaste al
+cliente sobre el tratamiento de sus datos;
+
+30
+00:01:50,451 --> 00:01:53,724
+sin esta confirmación la
+solicitud no se guarda.
+
+31
+00:01:54,175 --> 00:01:57,819
+Revisa que todo esté correcto
+y pulsa Guardar solicitud.
+
+32
+00:01:58,273 --> 00:01:58,678
+Listo.
+
+33
+00:01:58,678 --> 00:02:04,088
+El sistema le asignó una referencia única
+que empieza por SOL, la dejó en estado
+
+34
+00:02:04,088 --> 00:02:06,658
+Recibida y te asignó como responsable.
+
+35
+00:02:06,658 --> 00:02:09,430
+Desde aquí continúas la gestión del caso.
+
+36
+00:02:12,085 --> 00:02:13,035
+Recapitulemos:
+
+37
+00:02:13,035 --> 00:02:18,397
+busca siempre al cliente antes de crearlo,
+completa los datos obligatorios, usa
+
+38
+00:02:18,397 --> 00:02:22,673
+texto libre cuando el producto
+no esté en el catálogo y guarda.
+
+39
+00:02:22,673 --> 00:02:26,270
+La referencia SOL te acompañará
+durante todo el caso.
+
+40
+00:02:27,770 --> 00:02:32,447
+En el siguiente tutorial verás cómo
+gestionar la bandeja de solicitudes.
+
+41
+00:02:32,447 --> 00:02:34,006
+Gracias por tu atención.

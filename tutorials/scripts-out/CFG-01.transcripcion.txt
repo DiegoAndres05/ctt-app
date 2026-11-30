@@ -1,0 +1,17 @@
+Para que tu página web muestre el catálogo y reciba solicitudes de viajeros, necesita una clave pública de tu agencia. En este tutorial también verás cómo funciona la migración desde un sitio o un blog anterior.
+
+Vas a generar la clave pública, entender cuándo regenerarla o revocarla y revisar las pantallas de migración y de publicación del sitio.
+
+En Ajustes del catálogo, abre Clave pública. Lee el aviso: la clave solo sirve para leer lo publicado y enviar solicitudes.
+
+Pulsa Regenerar clave y confirma con Generar clave nueva. La clave completa se muestra una sola vez; en este video aparece difuminada. Si tu agencia aún no tiene clave, el botón se llama Generar clave.
+
+Después de copiarla, pulsa Ya la guardé. La tabla muestra tus claves con su estado. Al regenerar, la anterior sigue funcionando siete días; Revocar la corta de inmediato.
+
+Si tu agencia ya tenía un blog, por ejemplo en WordPress, la pantalla Migración del blog copia sus artículos con el mismo slug y fecha. Si no tienes blog previo, no la necesitas.
+
+Publicación del sitio indica cómo llega tu catálogo a la web. En publicación directa, lo que publicas en el panel aparece en el sitio sin pasos de copia.
+
+En resumen: la clave pública solo permite leer lo publicado y enviar solicitudes, se muestra una sola vez, al regenerarla la anterior sigue activa siete días y las pantallas de migración solo aplican si vienes de otro sitio.
+
+Gracias por tu atención.

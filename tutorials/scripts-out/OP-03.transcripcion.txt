@@ -1,0 +1,19 @@
+Cada viajero tiene un único perfil en tu agencia. Ahí se reúnen sus datos de contacto, su documento y todas sus solicitudes, para que nadie tenga que volver a preguntar lo mismo.
+
+Aprenderás a buscar un cliente, corregir sus datos, consultar su historial y entender cómo se protege su privacidad.
+
+En el menú Comercial, abre Clientes. El directorio muestra el correo, el teléfono y cuántas solicitudes tiene cada persona.
+
+Escribe parte del nombre, del correo o del teléfono en el buscador y abre su ficha.
+
+Corrige los datos que cambiaron. Por ejemplo, el cliente nos dio un nuevo número de teléfono. Necesitas al menos un correo o un teléfono.
+
+Si ya tienes su documento, elige el tipo y escribe el número. Luego pulsa Guardar cambios.
+
+Más abajo está el historial con todas sus solicitudes. Desde aquí también puedes crear una nueva solicitud para este cliente sin volver a escribir sus datos.
+
+Si un cliente pide borrar sus datos, un administrador puede anonimizarlo. Se eliminan su nombre y contacto, pero se conserva el historial comercial.
+
+En resumen: busca al cliente por cualquiera de sus datos, mantén su contacto al día, revisa su historial antes de llamar y pide a un administrador la anonimización cuando corresponda.
+
+En el siguiente tutorial convertirás una solicitud en pre‑reserva. Gracias por tu atención.

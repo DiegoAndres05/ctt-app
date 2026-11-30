@@ -1,0 +1,84 @@
+{
+  "id": "PP-01",
+  "module": "identity-access",
+  "category": "Primeros pasos",
+  "title": "Iniciar sesión y cambiar tu contraseña inicial",
+  "subtitle": "Tu primer ingreso al panel",
+  "role": "public",
+  "roleLabel": "Cualquier colaborador",
+  "setup": [ { "flow": "createCollaborator" } ],
+  "startPath": "/login",
+  "scenes": [
+    { "key": "cover", "type": "cover", "durationSec": 4 },
+    {
+      "key": "intro", "type": "card", "eyebrow": "Introducción",
+      "heading": "Bienvenida al panel",
+      "body": "Tu administrador te crea una cuenta con una contraseña temporal. En tu primer ingreso la cambias por una personal.",
+      "narration": "Para usar el panel necesitas la cuenta que te creó el administrador de tu agencia. La primera vez entrarás con una contraseña temporal y el sistema te pedirá cambiarla por una personal."
+    },
+    {
+      "key": "objective", "type": "objective", "eyebrow": "Objetivo", "heading": "Lo que aprenderás",
+      "bullets": ["Iniciar sesión con tu correo corporativo", "Cambiar la contraseña temporal", "Reconocer tu nombre, rol y agencia", "Cerrar sesión de forma segura"],
+      "narration": "Vas a iniciar sesión, cambiar tu contraseña temporal, reconocer tu rol en el panel y cerrar sesión."
+    },
+    {
+      "key": "demo", "type": "demo",
+      "segments": [
+        {
+          "key": "s01", "step": "Iniciar sesión",
+          "narration": "Escribe tu correo corporativo y la contraseña temporal que te dio el administrador, y pulsa Entrar.",
+          "actions": [
+            { "do": "type", "target": { "label": "Correo corporativo" }, "text": "{{vars.newEmail}}" },
+            { "do": "type", "target": { "label": "Contraseña" }, "text": "{{vars.tempPassword}}", "secret": true },
+            { "do": "click", "target": { "role": "button", "name": "Entrar" } },
+            { "do": "waitForUrl", "pattern": "^/change-password" }
+          ]
+        },
+        {
+          "key": "s02", "step": "Contraseña temporal",
+          "narration": "Como tu contraseña es temporal, el panel te lleva directamente a cambiarla. No podrás continuar hasta hacerlo.",
+          "actions": [
+            { "do": "waitFor", "target": { "role": "heading", "name": "Cambiar contraseña", "level": 1 } },
+            { "do": "highlight", "target": { "css": "main [role=status]" }, "ms": 2600, "zoom": 1.25 }
+          ]
+        },
+        {
+          "key": "s03", "step": "Nueva contraseña",
+          "narration": "Escribe la contraseña actual, luego tu nueva contraseña dos veces. Usa una contraseña larga que no uses en otros sitios.",
+          "actions": [
+            { "do": "type", "target": { "role": "textbox", "name": "Contraseña actual" }, "text": "{{vars.tempPassword}}", "secret": true },
+            { "do": "type", "target": { "role": "textbox", "name": "Nueva contraseña" }, "text": "{{vars.newPassword}}", "secret": true },
+            { "do": "type", "target": { "role": "textbox", "name": "Repite la nueva contraseña" }, "text": "{{vars.newPassword}}", "secret": true },
+            { "do": "click", "target": { "role": "button", "name": "Cambiar contraseña" } }
+          ],
+          "callout": { "kind": "tip", "text": "Nunca compartas tu contraseña: cada acción queda registrada a tu nombre." }
+        },
+        {
+          "key": "s04", "step": "Tu panel",
+          "narration": "Listo, ya estás en el Dashboard. Arriba ves tu nombre, tu rol y tu agencia; el menú de la izquierda muestra solo lo que tu rol permite.",
+          "actions": [
+            { "do": "waitForUrl", "pattern": "^/dashboard" },
+            { "do": "assertText", "target": { "css": "main h1" }, "pattern": "Hola, {{persona.first}}" },
+            { "do": "highlight", "target": { "css": "main h1" }, "ms": 2000, "zoom": 1.25 },
+            { "do": "highlight", "target": { "role": "navigation", "name": "Principal" }, "ms": 2400 }
+          ]
+        },
+        {
+          "key": "s05", "step": "Cerrar sesión",
+          "narration": "Cuando termines, especialmente en un equipo compartido, pulsa Cerrar sesión. El panel también cierra la sesión tras un período de inactividad.",
+          "actions": [
+            { "do": "click", "target": { "role": "button", "name": "Cerrar sesión", "nth": 0 } },
+            { "do": "waitForUrl", "pattern": "^/login" },
+            { "do": "assertUrl", "pattern": "^/login" }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "summary", "type": "summary", "eyebrow": "Resumen", "heading": "Recuerda",
+      "bullets": ["Entra con tu correo corporativo", "Cambia la contraseña temporal al primer ingreso", "Tu rol define lo que ves en el menú", "Cierra sesión al terminar"],
+      "narration": "Recuerda: entra con tu correo corporativo, cambia la contraseña temporal en el primer ingreso, fíjate en tu rol y cierra sesión al terminar."
+    },
+    { "key": "outro", "type": "outro", "next": "Siguiente: Recorrido por el panel", "narration": "En el siguiente tutorial recorrerás el panel. Gracias por tu atención." }
+  ]
+}

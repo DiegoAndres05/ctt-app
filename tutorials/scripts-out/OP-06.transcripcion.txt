@@ -1,0 +1,21 @@
+Cada pre-reserva tiene un estado que el sistema calcula a partir de sus servicios. Saber leerlo te dice qué hacer a continuación: esperar a operación, ajustar la propuesta o pasar a cotizar.
+
+Aprenderás a filtrar tus pre-reservas, leer su detalle e historial, reconocer cuándo están listas para cotizar y cancelarlas cuando el cliente desiste.
+
+En el menú Comercial, abre Pre-reservas. La tabla muestra el estado, cuántas líneas están verificadas y cuándo vence la retención.
+
+Filtra por estado. Pendiente de verificación significa que operación todavía no confirma ningún servicio.
+
+Abre la pre-reserva. Arriba ves su estado y el recorrido del caso; en Servicios, el resultado de cada línea y quién la verificó.
+
+La sección Cotizaciones te avisa si la pre-reserva es elegible. Mientras no esté totalmente verificada, no se puede cotizar.
+
+El historial registra cada cambio con fecha y persona. Úsalo para entender qué pasó antes de llamar al cliente.
+
+Si el cliente desiste, cancela la pre-reserva desde la zona de peligro. Escribe el motivo, que es obligatorio.
+
+Confirma con Cancelar pre-reserva. El estado cambia a Cancelada y queda registrado en el historial.
+
+En resumen: el estado lo calcula el sistema; si algún servicio no está disponible, la pre-reserva requiere ajuste; solo las totalmente verificadas se cotizan, y cancelar exige un motivo y es definitivo.
+
+En el siguiente tutorial crearás y emitirás una cotización. Gracias por tu atención.

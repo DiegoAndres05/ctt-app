@@ -1,0 +1,17 @@
+El sitio público muestra tu catálogo a los viajeros en español y en inglés. Desde los ajustes del sitio decides con qué filtros lo recorren, qué tipos de alojamiento y amenidades ofreces y cómo se presenta tu agencia.
+
+Vas a crear una categoría pública, revisar los tipos y amenidades y completar el perfil público de la agencia.
+
+En Ajustes del catálogo, abre Categorías públicas. Son los filtros con los que el viajero recorre tu catálogo.
+
+Para crear una, escribe el nombre en español y en inglés y un identificador. El identificador va en las direcciones del sitio y no cambia después.
+
+En Tipos y amenidades defines los tipos de alojamiento y las amenidades que eligen las fichas, también en dos idiomas.
+
+En Perfil público completa la identidad de la agencia: nombre comercial, color principal y los datos de contacto que verá el viajero. Los campos vacíos no se muestran.
+
+Indica los idiomas que ofreces y la moneda en que se presentan los precios. Cambiar la moneda no convierte los montos. Luego pulsa Guardar perfil.
+
+En resumen: las categorías públicas son los filtros del sitio, todo se escribe en dos idiomas, los identificadores no cambian y el perfil público muestra solo lo que completes.
+
+En el siguiente tutorial publicarás un artículo en el blog. Gracias por tu atención.

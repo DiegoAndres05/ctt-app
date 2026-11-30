@@ -1,0 +1,25 @@
+Con la pre-reserva totalmente verificada ya puedes preparar la propuesta. Los importes los calcula el sistema con las tarifas vigentes; tú decides los ajustes, los textos y cuándo emitirla.
+
+Vas a crear el borrador, revisar el desglose, aplicar un descuento, completar los textos y emitir la cotización.
+
+En Cotizaciones, pulsa Nueva cotización. Solo aparecen las pre-reservas listas para cotizar.
+
+Elige la pre-reserva y pulsa Crear borrador.
+
+El borrador muestra el desglose: precio unitario, base, impuestos y total por servicio. Estos importes salen de las tarifas y no se editan a mano.
+
+Para un descuento, escribe una etiqueta, elige porcentaje o monto fijo y el valor. Un agente puede ajustar hasta un quince por ciento acumulado.
+
+Completa qué incluye y qué no incluye el servicio. Las notas internas solo las ve el equipo. Guarda los textos.
+
+Las condiciones vienen de la plantilla de tu agencia. Si dejas la vigencia vacía, la propuesta vale cuarenta y ocho horas.
+
+Cuando todo esté listo, pulsa Emitir cotización. Se guardan las condiciones y se genera el enlace para el cliente.
+
+El enlace se muestra una sola vez. Cópialo, o copia el mensaje listo para WhatsApp con la referencia, el itinerario y el total.
+
+La cotización ya tiene su referencia COT y está Emitida, con su fecha de vigencia. Ahora queda esperar la respuesta del cliente.
+
+Recuerda: solo se cotizan pre-reservas totalmente verificadas, los importes los calcula el sistema, un agente ajusta hasta un quince por ciento y el enlace de la propuesta se muestra una sola vez.
+
+En el siguiente tutorial registrarás la respuesta del cliente. Gracias por tu atención.

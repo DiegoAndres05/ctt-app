@@ -1,0 +1,110 @@
+1
+00:00:04,600 --> 00:00:07,525
+Los reportes resumen lo
+que pasa en el panel:
+
+2
+00:00:07,525 --> 00:00:12,984
+cuántas solicitudes llegan hasta una reserva,
+cuánto tarda el equipo en cada etapa y
+
+3
+00:00:12,984 --> 00:00:15,258
+qué servicios generan más ingresos.
+
+4
+00:00:16,758 --> 00:00:22,589
+Recorrerás los tres reportes, cambiarás
+el período consultado y descargarás los
+
+5
+00:00:22,589 --> 00:00:23,549
+datos en CSV.
+
+6
+00:00:25,365 --> 00:00:27,739
+En el menú lateral, abre Reportes.
+
+7
+00:00:27,739 --> 00:00:30,114
+El primero es el embudo comercial.
+
+8
+00:00:30,565 --> 00:00:36,327
+Cada etapa muestra cuántos casos llegaron
+y qué porcentaje avanzó desde la etapa
+
+9
+00:00:36,327 --> 00:00:36,976
+anterior:
+
+10
+00:00:36,976 --> 00:00:42,162
+solicitudes, pre-reservas, verificadas,
+cotizaciones emitidas y reservas
+
+11
+00:00:42,162 --> 00:00:43,026
+confirmadas.
+
+12
+00:00:43,478 --> 00:00:48,506
+Ajusta las fechas Desde y Hasta, y si
+quieres el canal, y pulsa Consultar.
+
+13
+00:00:48,957 --> 00:00:54,550
+Con Descargar CSV obtienes los mismos
+datos en un archivo que puedes abrir en una
+
+14
+00:00:54,550 --> 00:00:55,655
+hoja de cálculo.
+
+15
+00:00:56,105 --> 00:01:01,227
+En Tiempos verás el promedio de respuesta
+a las solicitudes, de verificación y de
+
+16
+00:01:01,227 --> 00:01:05,022
+emisión de cotizaciones, y los
+casos que requieren atención.
+
+17
+00:01:05,474 --> 00:01:10,661
+Productos e ingresos resume las ventas
+por moneda, lo recaudado y el saldo, y
+
+18
+00:01:10,661 --> 00:01:13,894
+clasifica los servicios
+por reservas e ingresos.
+
+19
+00:01:16,549 --> 00:01:17,274
+En resumen:
+
+20
+00:01:17,274 --> 00:01:22,745
+el embudo te dice cuánto convierte cada
+etapa, los tiempos muestran dónde se demora
+
+21
+00:01:22,745 --> 00:01:26,238
+el equipo y el reporte de
+productos qué se vende más.
+
+22
+00:01:26,238 --> 00:01:29,402
+Filtra por fechas y exporta
+cuando lo necesites.
+
+23
+00:01:30,902 --> 00:01:35,006
+En el siguiente tutorial crearás
+una experiencia en el catálogo.
+
+24
+00:01:35,006 --> 00:01:36,545
+Gracias por tu atención.

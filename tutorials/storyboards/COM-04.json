@@ -1,0 +1,88 @@
+{
+  "id": "COM-04",
+  "module": "analytics",
+  "category": "Gestión comercial",
+  "title": "Reportes: embudo, tiempos y productos",
+  "subtitle": "Medir el desempeño comercial y operativo y exportarlo a CSV",
+  "role": "operator",
+  "roleLabel": "Agente (embudo) · Operador y Administrador (todos)",
+  "startPath": "/dashboard",
+  "scenes": [
+    { "key": "cover", "type": "cover", "durationSec": 4 },
+    {
+      "key": "intro", "type": "card", "eyebrow": "Introducción",
+      "heading": "Decisiones con datos del propio panel",
+      "body": "Tres reportes: cuántos casos avanzan, cuánto tardamos y qué servicios se venden.",
+      "narration": "Los reportes resumen lo que pasa en el panel: cuántas solicitudes llegan hasta una reserva, cuánto tarda el equipo en cada etapa y qué servicios generan más ingresos."
+    },
+    {
+      "key": "objective", "type": "objective", "eyebrow": "Objetivo", "heading": "Lo que aprenderás",
+      "bullets": ["Leer el embudo comercial", "Revisar los tiempos operativos", "Ver productos e ingresos", "Filtrar por fechas y descargar CSV"],
+      "narration": "Recorrerás los tres reportes, cambiarás el período consultado y descargarás los datos en CSV."
+    },
+    {
+      "key": "demo", "type": "demo",
+      "segments": [
+        {
+          "key": "s01", "step": "Abrir Reportes",
+          "narration": "En el menú lateral, abre Reportes. El primero es el embudo comercial.",
+          "actions": [
+            { "do": "click", "target": { "role": "button", "name": "Reportes", "within": "nav" } },
+            { "do": "wait", "ms": 500 },
+            { "do": "click", "target": { "role": "link", "name": "Embudo", "within": "nav" } },
+            { "do": "waitFor", "target": { "role": "heading", "name": "Embudo comercial", "level": 1 } }
+          ]
+        },
+        {
+          "key": "s02", "step": "Leer el embudo",
+          "narration": "Cada etapa muestra cuántos casos llegaron y qué porcentaje avanzó desde la etapa anterior: solicitudes, pre-reservas, verificadas, cotizaciones emitidas y reservas confirmadas.",
+          "actions": [
+            { "do": "highlight", "target": { "css": "main ul, main ol" }, "ms": 3600, "zoom": 1.12 }
+          ]
+        },
+        {
+          "key": "s03", "step": "Cambiar el período",
+          "narration": "Ajusta las fechas Desde y Hasta, y si quieres el canal, y pulsa Consultar.",
+          "actions": [
+            { "do": "fill", "target": { "role": "textbox", "name": "Desde" }, "value": "{{date+-30}}" },
+            { "do": "click", "target": { "role": "button", "name": "Consultar" } },
+            { "do": "wait", "ms": 900 }
+          ]
+        },
+        {
+          "key": "s04", "step": "Descargar CSV",
+          "narration": "Con Descargar CSV obtienes los mismos datos en un archivo que puedes abrir en una hoja de cálculo.",
+          "actions": [
+            { "do": "download", "target": { "role": "button", "name": "Descargar CSV" } }
+          ]
+        },
+        {
+          "key": "s05", "step": "Tiempos operativos",
+          "narration": "En Tiempos verás el promedio de respuesta a las solicitudes, de verificación y de emisión de cotizaciones, y los casos que requieren atención.",
+          "actions": [
+            { "do": "click", "target": { "role": "link", "name": "Tiempos", "within": "nav" } },
+            { "do": "waitFor", "target": { "role": "heading", "name": "Tiempos operativos", "level": 1 } },
+            { "do": "highlight", "target": { "css": "main dl" }, "ms": 2800, "zoom": 1.2 }
+          ]
+        },
+        {
+          "key": "s06", "step": "Productos e ingresos",
+          "narration": "Productos e ingresos resume las ventas por moneda, lo recaudado y el saldo, y clasifica los servicios por reservas e ingresos.",
+          "actions": [
+            { "do": "click", "target": { "role": "link", "name": "Productos", "within": "nav" } },
+            { "do": "waitFor", "target": { "role": "heading", "name": "Productos e ingresos", "level": 1 } },
+            { "do": "highlight", "target": { "role": "table", "name": "Resumen de ventas por moneda" }, "ms": 2600 },
+            { "do": "highlight", "target": { "css": "main table", "nth": 1 }, "ms": 2400 }
+          ],
+          "callout": { "kind": "info", "text": "Tiempos y Productos están disponibles para Operador y Administrador." }
+        }
+      ]
+    },
+    {
+      "key": "summary", "type": "summary", "eyebrow": "Resumen", "heading": "Recuerda",
+      "bullets": ["El embudo muestra la conversión por etapa", "Tiempos revela dónde se demora el equipo", "Productos muestra qué vende más", "Filtra por fechas y exporta a CSV"],
+      "narration": "En resumen: el embudo te dice cuánto convierte cada etapa, los tiempos muestran dónde se demora el equipo y el reporte de productos qué se vende más. Filtra por fechas y exporta cuando lo necesites."
+    },
+    { "key": "outro", "type": "outro", "next": "Siguiente: Crear una experiencia y su tarifa", "narration": "En el siguiente tutorial crearás una experiencia en el catálogo. Gracias por tu atención." }
+  ]
+}

@@ -1,0 +1,17 @@
+Un paquete combina varias experiencias y alojamientos en un itinerario de varios días. Su precio no es la suma de los componentes: lo defines explícitamente, como en cualquier producto.
+
+Vas a crear un paquete de tres días, añadir sus componentes por día, guardarlo y revisar el itinerario resultante.
+
+En CMS Turístico, abre Paquetes y pulsa Nuevo paquete. Fíjate en el aviso: el precio del paquete es explícito.
+
+Escribe el nombre, una descripción y la duración en días y noches.
+
+Elige un producto, indica el día del itinerario y pulsa Añadir. Repite para cada componente.
+
+Guarda el borrador. El panel muestra el resumen del paquete con su estado y el itinerario día por día.
+
+El paquete queda en Borrador con sus componentes ordenados por día. Recuerda que su precio se define de forma explícita, no como suma de los componentes.
+
+En resumen: un paquete agrupa componentes del catálogo por día, se guarda primero como borrador y su precio se define de forma explícita.
+
+En el siguiente tutorial crearás adicionales y categorías. Gracias por tu atención.

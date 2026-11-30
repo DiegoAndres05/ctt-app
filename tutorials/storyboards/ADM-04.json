@@ -1,0 +1,64 @@
+{
+  "id": "ADM-04",
+  "module": "quotations",
+  "category": "Administración",
+  "title": "Condiciones de cotización de la agencia",
+  "subtitle": "La plantilla de términos para las cotizaciones nuevas",
+  "role": "admin",
+  "roleLabel": "Administrador",
+  "startPath": "/dashboard",
+  "scenes": [
+    { "key": "cover", "type": "cover", "durationSec": 4 },
+    {
+      "key": "intro", "type": "card", "eyebrow": "Introducción",
+      "heading": "Las mismas reglas en cada propuesta",
+      "body": "La plantilla define el texto con el que empiezan todas las cotizaciones nuevas de la agencia.",
+      "narration": "Las condiciones comerciales, como la vigencia, las formas de pago o la política de cancelación, deben ser las mismas en todas las propuestas. Por eso la agencia tiene una plantilla que se copia en cada cotización nueva."
+    },
+    {
+      "key": "objective", "type": "objective", "eyebrow": "Objetivo", "heading": "Lo que aprenderás",
+      "bullets": ["Dónde está la plantilla", "Qué conviene incluir", "Guardar los cambios", "A qué cotizaciones afecta"],
+      "narration": "Verás dónde se edita la plantilla, qué incluir, cómo guardarla y a qué cotizaciones se aplica."
+    },
+    {
+      "key": "demo", "type": "demo",
+      "segments": [
+        {
+          "key": "s01", "step": "Abrir la plantilla",
+          "narration": "En Configuración, abre Condiciones de cotización.",
+          "actions": [
+            { "do": "ensureVisible", "target": { "role": "link", "name": "Condiciones de cotización", "within": "nav" }, "toggle": { "role": "button", "name": "Configuración", "within": "nav" } },
+            { "do": "click", "target": { "role": "link", "name": "Condiciones de cotización", "within": "nav" } },
+            { "do": "waitFor", "target": { "role": "heading", "name": "Condiciones de cotización", "level": 1 } },
+            { "do": "highlight", "target": { "css": "main p", "nth": 0 }, "ms": 2600, "zoom": 1.2 }
+          ]
+        },
+        {
+          "key": "s02", "step": "Redactar las condiciones",
+          "narration": "Escribe las condiciones por defecto: vigencia, formas de pago, políticas de cancelación y lo que el cliente debe aceptar.",
+          "actions": [
+            { "do": "type", "target": { "role": "textbox", "name": "Condiciones por defecto *" }, "clear": true, "text": "Propuesta válida hasta la fecha indicada y sujeta a disponibilidad. Para confirmar se requiere un abono del 50 %. Cancelaciones con más de 15 días: reembolso del 80 %." }
+          ]
+        },
+        {
+          "key": "s03", "step": "Guardar",
+          "narration": "Pulsa Guardar plantilla. A partir de ahora, cada cotización nueva empezará con este texto.",
+          "actions": [
+            { "do": "click", "target": { "role": "button", "name": "Guardar plantilla" } },
+            { "do": "wait", "ms": 1200 },
+            { "do": "reload" },
+            { "do": "assertValue", "target": { "role": "textbox", "name": "Condiciones por defecto *" }, "pattern": "abono del 50" },
+            { "do": "highlight", "target": { "role": "textbox", "name": "Condiciones por defecto *" }, "ms": 2400 }
+          ],
+          "callout": { "kind": "info", "text": "Las cotizaciones ya emitidas no cambian; cada borrador puede ajustar sus condiciones antes de emitirse." }
+        }
+      ]
+    },
+    {
+      "key": "summary", "type": "summary", "eyebrow": "Resumen", "heading": "Recuerda",
+      "bullets": ["Solo el administrador edita la plantilla", "Incluye vigencia, pagos y cancelación", "Aplica a las cotizaciones nuevas", "Las emitidas conservan su texto"],
+      "narration": "En resumen: el administrador mantiene la plantilla, que debe incluir vigencia, pagos y cancelación; se aplica a las cotizaciones nuevas y las emitidas conservan su texto original."
+    },
+    { "key": "outro", "type": "outro", "next": "Siguiente: Crear una experiencia y su tarifa", "narration": "Gracias por tu atención." }
+  ]
+}

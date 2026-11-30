@@ -1,0 +1,21 @@
+El blog te ayuda a atraer viajeros con contenido útil. Cada artículo se publica en español y en inglés; el panel puede traducir automáticamente el borrador, y tú lo revisas antes de publicarlo.
+
+Vas a crear un artículo, redactarlo en español, subir su portada, traducirlo al inglés y publicarlo.
+
+En Blog, pulsa Nuevo artículo. Primero define el slug, que forma la dirección del artículo en el sitio.
+
+Escribe el título, un resumen breve y el texto alternativo de la portada, que describe la imagen para quien no puede verla.
+
+Escribe el contenido por bloques: párrafos, subtítulos, listas, citas o imágenes. La vista previa de la derecha se actualiza al instante.
+
+Guarda el borrador. Con el artículo guardado ya puedes subir la imagen de portada.
+
+Cambia al idioma Inglés y pulsa Traducir desde Español. El texto se traduce en un servidor de la propia agencia, sin servicios externos, y queda como cambio sin guardar para que lo revises.
+
+Corrige lo que haga falta en la versión en inglés y guarda el borrador.
+
+Con los dos idiomas completos y la portada, pulsa Publicar. El artículo pasa a estar visible en el sitio público.
+
+En resumen: define el slug, redacta en español, guarda para subir la portada, traduce y revisa el inglés, y publica cuando ambos idiomas estén completos.
+
+Gracias por tu atención.

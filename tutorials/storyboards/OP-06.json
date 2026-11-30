@@ -1,0 +1,104 @@
+{
+  "id": "OP-06",
+  "module": "pre-reservations",
+  "category": "Gestión operativa",
+  "title": "Seguimiento de pre-reservas y sus estados",
+  "subtitle": "Listado, detalle, historial y cancelación",
+  "role": "agent",
+  "roleLabel": "Agente, Operador o Administrador",
+  "setup": [
+    { "flow": "createRequest", "with": { "product": "Clase de cocina caribeña" } },
+    { "flow": "createPreReservation", "with": { "product": "Clase de cocina caribeña", "provider": "Casa Sabores" } }
+  ],
+  "startPath": "/dashboard",
+  "scenes": [
+    { "key": "cover", "type": "cover", "durationSec": 4 },
+    {
+      "key": "intro", "type": "card", "eyebrow": "Introducción",
+      "heading": "El estado lo calcula el sistema",
+      "body": "Pendiente, parcialmente verificada, totalmente verificada, requiere ajuste, expirada o cancelada.",
+      "narration": "Cada pre-reserva tiene un estado que el sistema calcula a partir de sus servicios. Saber leerlo te dice qué hacer a continuación: esperar a operación, ajustar la propuesta o pasar a cotizar."
+    },
+    {
+      "key": "objective", "type": "objective", "eyebrow": "Objetivo", "heading": "Lo que aprenderás",
+      "bullets": ["Filtrar tus pre-reservas por estado", "Leer el detalle y el historial", "Saber cuándo se puede cotizar", "Cancelar una pre-reserva con motivo"],
+      "narration": "Aprenderás a filtrar tus pre-reservas, leer su detalle e historial, reconocer cuándo están listas para cotizar y cancelarlas cuando el cliente desiste."
+    },
+    {
+      "key": "demo", "type": "demo",
+      "segments": [
+        {
+          "key": "s01", "step": "Abrir Pre-reservas",
+          "narration": "En el menú Comercial, abre Pre-reservas. La tabla muestra el estado, cuántas líneas están verificadas y cuándo vence la retención.",
+          "actions": [
+            { "do": "ensureVisible", "target": { "role": "link", "name": "Pre-reservas", "within": "nav" }, "toggle": { "role": "button", "name": "Comercial", "within": "nav" } },
+            { "do": "click", "target": { "role": "link", "name": "Pre-reservas", "within": "nav" } },
+            { "do": "waitFor", "target": { "role": "heading", "name": "Pre-reservas", "level": 1 } },
+            { "do": "highlight", "target": { "css": "main table" }, "ms": 2600 }
+          ]
+        },
+        {
+          "key": "s02", "step": "Filtrar",
+          "narration": "Filtra por estado. Pendiente de verificación significa que operación todavía no confirma ningún servicio.",
+          "actions": [
+            { "do": "select", "target": { "role": "combobox", "name": "Estado" }, "option": "Pendiente de verificación" },
+            { "do": "wait", "ms": 900 },
+            { "do": "highlight", "target": { "role": "row", "hasText": "{{vars.preRef}}" }, "ms": 2200, "zoom": 1.2 }
+          ]
+        },
+        {
+          "key": "s03", "step": "Leer el detalle",
+          "narration": "Abre la pre-reserva. Arriba ves su estado y el recorrido del caso; en Servicios, el resultado de cada línea y quién la verificó.",
+          "actions": [
+            { "do": "click", "target": { "role": "link", "name": "{{vars.preRef}}" } },
+            { "do": "waitFor", "target": { "role": "heading", "level": 1, "name": "{{vars.preRef}}" } },
+            { "do": "scrollTo", "target": { "role": "heading", "name": "Servicios", "level": 2 }, "block": "start" },
+            { "do": "highlight", "target": { "css": "main table" }, "ms": 2400 }
+          ]
+        },
+        {
+          "key": "s04", "step": "¿Se puede cotizar?",
+          "narration": "La sección Cotizaciones te avisa si la pre-reserva es elegible. Mientras no esté totalmente verificada, no se puede cotizar.",
+          "actions": [
+            { "do": "scrollTo", "target": { "role": "heading", "name": "Cotizaciones", "level": 2 }, "block": "start" },
+            { "do": "highlight", "target": { "text": "No elegible para cotizar", "exact": false }, "ms": 2600, "zoom": 1.3 }
+          ]
+        },
+        {
+          "key": "s05", "step": "Historial",
+          "narration": "El historial registra cada cambio con fecha y persona. Úsalo para entender qué pasó antes de llamar al cliente.",
+          "actions": [
+            { "do": "scrollTo", "target": { "role": "heading", "name": "Historial", "level": 2 }, "block": "start" },
+            { "do": "highlight", "target": { "role": "heading", "name": "Historial", "level": 2 }, "ms": 2000 }
+          ]
+        },
+        {
+          "key": "s06", "step": "Cancelar",
+          "narration": "Si el cliente desiste, cancela la pre-reserva desde la zona de peligro. Escribe el motivo, que es obligatorio.",
+          "actions": [
+            { "do": "scrollTo", "target": { "role": "button", "name": "Cancelar pre-reserva…" } },
+            { "do": "click", "target": { "role": "button", "name": "Cancelar pre-reserva…" } },
+            { "do": "type", "target": { "role": "textbox", "name": "Motivo de la cancelación *" }, "text": "El cliente pospuso el viaje para el próximo año." }
+          ],
+          "callout": { "kind": "warning", "text": "Una pre-reserva cancelada no se puede reactivar." }
+        },
+        {
+          "key": "s07", "step": "Confirmar",
+          "narration": "Confirma con Cancelar pre-reserva. El estado cambia a Cancelada y queda registrado en el historial.",
+          "actions": [
+            { "do": "click", "target": { "role": "button", "name": "Cancelar pre-reserva" } },
+            { "do": "scrollTop" },
+            { "do": "assertText", "target": { "css": "main" }, "pattern": "Cancelada" },
+            { "do": "highlight", "target": { "css": "main h1" }, "ms": 2400, "zoom": 1.3 }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "summary", "type": "summary", "eyebrow": "Resumen", "heading": "Recuerda",
+      "bullets": ["El estado se calcula a partir de los servicios", "Requiere ajuste: algún servicio no está disponible", "Solo las totalmente verificadas se cotizan", "Cancelar exige motivo y es definitivo"],
+      "narration": "En resumen: el estado lo calcula el sistema; si algún servicio no está disponible, la pre-reserva requiere ajuste; solo las totalmente verificadas se cotizan, y cancelar exige un motivo y es definitivo."
+    },
+    { "key": "outro", "type": "outro", "next": "Siguiente: Crear y emitir una cotización", "narration": "En el siguiente tutorial crearás y emitirás una cotización. Gracias por tu atención." }
+  ]
+}

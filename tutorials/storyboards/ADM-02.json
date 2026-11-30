@@ -1,0 +1,219 @@
+{
+  "id": "ADM-02",
+  "module": "identity-access",
+  "category": "Administración",
+  "title": "Roles y permisos",
+  "subtitle": "Administrador, Operador y Agente: qué puede hacer cada uno",
+  "role": "admin",
+  "roleLabel": "Administrador",
+  "startPath": "/dashboard",
+  "scenes": [
+    {
+      "key": "cover",
+      "type": "cover",
+      "durationSec": 4
+    },
+    {
+      "key": "intro",
+      "type": "card",
+      "eyebrow": "Introducción",
+      "heading": "Tres roles fijos",
+      "body": "Los roles no se crean ni se editan: se asignan. El panel oculta lo que no corresponde y la base de datos lo impide.",
+      "narration": "El panel tiene tres roles fijos: Administrador, Operador y Agente. No se crean roles nuevos ni se cambian sus permisos; lo que haces es asignar a cada persona el rol que corresponde a su trabajo."
+    },
+    {
+      "key": "objective",
+      "type": "objective",
+      "eyebrow": "Objetivo",
+      "heading": "Lo que aprenderás",
+      "bullets": [
+        "Qué hace cada rol",
+        "Leer la matriz de permisos",
+        "Ver quién tiene cada rol",
+        "Elegir el rol correcto"
+      ],
+      "narration": "Revisaremos la descripción de cada rol, la matriz de permisos por sección y cómo ver quién tiene cada uno."
+    },
+    {
+      "key": "demo",
+      "type": "demo",
+      "segments": [
+        {
+          "key": "s01",
+          "step": "Abrir Roles y permisos",
+          "narration": "En Configuración, abre Roles y permisos. Es una página de consulta.",
+          "actions": [
+            {
+              "do": "ensureVisible",
+              "target": {
+                "role": "link",
+                "name": "Roles y permisos",
+                "within": "nav"
+              },
+              "toggle": {
+                "role": "button",
+                "name": "Configuración",
+                "within": "nav"
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "link",
+                "name": "Roles y permisos",
+                "within": "nav"
+              }
+            },
+            {
+              "do": "waitFor",
+              "target": {
+                "role": "heading",
+                "name": "Roles y permisos",
+                "level": 1
+              }
+            },
+            {
+              "do": "assertText",
+              "target": {
+                "css": "main table"
+              },
+              "pattern": "Usuarios, roles y auditoría"
+            }
+          ]
+        },
+        {
+          "key": "s02",
+          "step": "Administrador",
+          "narration": "El Administrador gestiona la organización, los colaboradores, la auditoría y todo el contenido, incluida la publicación del sitio.",
+          "actions": [
+            {
+              "do": "highlight",
+              "target": {
+                "role": "listitem",
+                "hasText": "Administra la organización"
+              },
+              "ms": 3000,
+              "zoom": 1.2
+            }
+          ]
+        },
+        {
+          "key": "s03",
+          "step": "Operador",
+          "narration": "El Operador edita el catálogo y las fichas públicas, pero no administra usuarios ni la publicación del sitio.",
+          "actions": [
+            {
+              "do": "highlight",
+              "target": {
+                "role": "listitem",
+                "hasText": "Edita el catálogo"
+              },
+              "ms": 3000,
+              "zoom": 1.2
+            }
+          ]
+        },
+        {
+          "key": "s04",
+          "step": "Agente",
+          "narration": "El Agente atiende a los clientes: solicitudes, pre-reservas, cotizaciones y reservas. En el catálogo solo consulta.",
+          "actions": [
+            {
+              "do": "highlight",
+              "target": {
+                "role": "listitem",
+                "hasText": "No crea ni publica"
+              },
+              "ms": 3000,
+              "zoom": 1.2
+            }
+          ]
+        },
+        {
+          "key": "s05",
+          "step": "La matriz",
+          "narration": "La matriz resume, sección por sección, si cada rol administra, edita, consulta o no tiene acceso.",
+          "actions": [
+            {
+              "do": "scrollTo",
+              "target": {
+                "css": "main table"
+              },
+              "block": "center"
+            },
+            {
+              "do": "highlight",
+              "target": {
+                "css": "main table"
+              },
+              "ms": 3600,
+              "zoom": 1.1
+            }
+          ],
+          "callout": {
+            "kind": "info",
+            "text": "Si un rol no tiene acceso, el menú no muestra la sección y la base de datos rechaza la operación."
+          }
+        },
+        {
+          "key": "s06",
+          "step": "Quién tiene cada rol",
+          "narration": "Cada tarjeta indica cuántas personas activas tienen ese rol. Con Ver abres la lista de usuarios de ese rol.",
+          "actions": [
+            {
+              "do": "scrollTop"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "link",
+                "name": "Ver Operador"
+              }
+            },
+            {
+              "do": "waitFor",
+              "target": {
+                "role": "heading",
+                "name": "Usuarios",
+                "level": 1
+              }
+            },
+            {
+              "do": "highlight",
+              "target": {
+                "css": "main table"
+              },
+              "ms": 2400
+            },
+            {
+              "do": "assertText",
+              "target": {
+                "css": "main table"
+              },
+              "pattern": "Operador"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "summary",
+      "type": "summary",
+      "eyebrow": "Resumen",
+      "heading": "Recuerda",
+      "bullets": [
+        "Administrador: organización, equipo y publicación",
+        "Operador: catálogo y fichas públicas",
+        "Agente: clientes y ventas",
+        "Asigna el menor rol que permita el trabajo"
+      ],
+      "narration": "En resumen: el administrador gestiona la organización y la publicación, el operador el catálogo, y el agente la atención comercial. Asigna siempre el rol más limitado que permita hacer el trabajo."
+    },
+    {
+      "key": "outro",
+      "type": "outro",
+      "next": "Siguiente: Consultar la auditoría",
+      "narration": "En el siguiente tutorial consultarás la auditoría. Gracias por tu atención."
+    }
+  ]
+}

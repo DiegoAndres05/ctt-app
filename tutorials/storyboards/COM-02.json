@@ -1,0 +1,313 @@
+{
+  "id": "COM-02",
+  "module": "quotations",
+  "category": "Gestión comercial",
+  "title": "Respuestas del cliente y nuevas versiones",
+  "subtitle": "Registrar lo que respondió el cliente y atender los cambios",
+  "role": "agent",
+  "roleLabel": "Agente, Operador o Administrador",
+  "setup": [
+    {
+      "flow": "createRequest",
+      "with": {
+        "product": "Atardecer en velero"
+      }
+    },
+    {
+      "flow": "createPreReservation",
+      "with": {
+        "product": "Atardecer en velero",
+        "provider": "Marina Santa Cruz"
+      }
+    },
+    {
+      "flow": "verifyAvailable"
+    },
+    {
+      "flow": "createQuotation"
+    },
+    {
+      "flow": "issueQuotation"
+    }
+  ],
+  "startPath": "{{vars.quoteUrl}}",
+  "scenes": [
+    {
+      "key": "cover",
+      "type": "cover",
+      "durationSec": 4
+    },
+    {
+      "key": "intro",
+      "type": "card",
+      "eyebrow": "Introducción",
+      "heading": "Cada respuesta queda registrada",
+      "body": "Aceptada, rechazada o con cambios: el panel guarda quién la registró y qué pasa después.",
+      "narration": "Después de enviar la propuesta, el cliente puede aceptarla, rechazarla o pedir cambios. Registrar su respuesta mantiene el caso al día y, si pide cambios, te permite crear una versión nueva sin perder la anterior."
+    },
+    {
+      "key": "objective",
+      "type": "objective",
+      "eyebrow": "Objetivo",
+      "heading": "Lo que aprenderás",
+      "bullets": [
+        "Registrar la respuesta del cliente",
+        "Crear una versión nueva de la cotización",
+        "Entender qué pasa con la versión anterior",
+        "Emitir la versión nueva"
+      ],
+      "narration": "Vas a registrar que el cliente pidió cambios, crear la versión dos, ajustar sus textos y emitirla."
+    },
+    {
+      "key": "demo",
+      "type": "demo",
+      "segments": [
+        {
+          "key": "s01",
+          "step": "Cotización emitida",
+          "narration": "Partimos de una cotización emitida, con su vigencia. El cliente nos escribió pidiendo un cambio.",
+          "actions": [
+            {
+              "do": "highlight",
+              "target": {
+                "css": "main h1"
+              },
+              "ms": 1600
+            },
+            {
+              "do": "highlight",
+              "target": {
+                "text": "Vigente hasta",
+                "exact": false
+              },
+              "ms": 2000,
+              "zoom": 1.25
+            }
+          ]
+        },
+        {
+          "key": "s02",
+          "step": "Registrar respuesta",
+          "narration": "Pulsa Registrar respuesta. Puedes marcarla como aceptada, rechazada o que requiere modificaciones. Queda anotado que la registró el equipo y no el cliente.",
+          "actions": [
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Registrar respuesta"
+              }
+            },
+            {
+              "do": "highlight",
+              "target": {
+                "role": "group",
+                "name": "¿Qué respondió el cliente?"
+              },
+              "ms": 3000
+            }
+          ]
+        },
+        {
+          "key": "s03",
+          "step": "Requiere modificaciones",
+          "narration": "Elige Requiere modificaciones y confirma. La cotización sigue emitida, pero el sistema te recuerda crear una versión nueva.",
+          "actions": [
+            {
+              "do": "check",
+              "target": {
+                "role": "radio",
+                "nameRegex": "^Requiere modificaciones"
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "inDialog": "Registrar respuesta del cliente",
+                "role": "button",
+                "name": "Registrar respuesta"
+              }
+            },
+            {
+              "do": "waitFor",
+              "target": {
+                "text": "Cree una versión nueva",
+                "exact": false
+              }
+            },
+            {
+              "do": "highlight",
+              "target": {
+                "text": "Cree una versión nueva",
+                "exact": false
+              },
+              "ms": 2200,
+              "zoom": 1.2
+            }
+          ]
+        },
+        {
+          "key": "s04",
+          "step": "Crear versión nueva",
+          "narration": "En Más acciones elige Crear nueva versión. La versión actual quedará como superada y la nueva abre como borrador con las tarifas vigentes. El enlace público no cambia.",
+          "actions": [
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Más acciones"
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Crear nueva versión…"
+              }
+            },
+            {
+              "do": "highlight",
+              "target": {
+                "role": "dialog",
+                "name": "¿Crear una versión nueva?"
+              },
+              "ms": 2600
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Crear versión"
+              }
+            },
+            {
+              "do": "waitFor",
+              "target": {
+                "role": "button",
+                "name": "Emitir cotización"
+              }
+            }
+          ]
+        },
+        {
+          "key": "s05",
+          "step": "Atender los cambios",
+          "narration": "Ya estás en la versión dos. Actualiza lo que pidió el cliente; aquí dejamos claro en las inclusiones el nuevo horario y guardamos los textos.",
+          "actions": [
+            {
+              "do": "assertText",
+              "target": {
+                "css": "main"
+              },
+              "pattern": "Versión 2"
+            },
+            {
+              "do": "scrollTo",
+              "target": {
+                "role": "heading",
+                "name": "Textos de la propuesta",
+                "level": 2
+              },
+              "block": "start"
+            },
+            {
+              "do": "type",
+              "target": {
+                "role": "textbox",
+                "name": "Inclusiones"
+              },
+              "text": "Salida un martes a las 5:00 p. m. con bebida de bienvenida."
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Guardar textos"
+              }
+            }
+          ],
+          "callout": {
+            "kind": "info",
+            "text": "Los ajustes de precio sobre una versión posterior a la primera los autoriza un administrador."
+          }
+        },
+        {
+          "key": "s06",
+          "step": "Emitir la versión 2",
+          "narration": "Emite la nueva versión. Como el enlace público no cambia, no se muestra uno nuevo: el cliente verá la versión vigente en el mismo enlace que ya tiene.",
+          "actions": [
+            {
+              "do": "scrollTop"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Emitir cotización"
+              }
+            },
+            {
+              "do": "waitFor",
+              "target": {
+                "role": "button",
+                "name": "Registrar respuesta"
+              }
+            },
+            {
+              "do": "wait",
+              "ms": 800
+            }
+          ]
+        },
+        {
+          "key": "s07",
+          "step": "Resultado",
+          "narration": "La versión dos queda emitida y el recorrido del caso lo refleja. Cuando el cliente acepte, registra su respuesta como aceptada para poder confirmar la reserva.",
+          "actions": [
+            {
+              "do": "assertText",
+              "target": {
+                "css": "main"
+              },
+              "pattern": "Versión 2"
+            },
+            {
+              "do": "assertText",
+              "target": {
+                "css": "main"
+              },
+              "pattern": "Emitida"
+            },
+            {
+              "do": "highlight",
+              "target": {
+                "role": "navigation",
+                "name": "Recorrido del caso"
+              },
+              "ms": 2800,
+              "zoom": 1.15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "summary",
+      "type": "summary",
+      "eyebrow": "Resumen",
+      "heading": "Recuerda",
+      "bullets": [
+        "Registra siempre la respuesta del cliente",
+        "Con cambios, crea una versión nueva",
+        "La versión anterior queda Superada",
+        "El enlace público se mantiene"
+      ],
+      "narration": "Recapitulemos: registra siempre la respuesta; si el cliente pide cambios, crea una versión nueva; la anterior queda superada y el cliente sigue usando el mismo enlace."
+    },
+    {
+      "key": "outro",
+      "type": "outro",
+      "next": "Siguiente: La propuesta pública",
+      "narration": "En el siguiente tutorial verás lo que ve tu viajero en la propuesta. Gracias por tu atención."
+    }
+  ]
+}

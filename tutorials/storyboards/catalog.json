@@ -1,0 +1,760 @@
+{
+  "$comment": "Catálogo educativo de la Academia CTTAdmin. Fuente: rutas de src/app/app.routes.ts, docs/modules/*.md e inventario real de reports/discovery/inventory.json (36 rutas × 3 roles). Cada video es autónomo. 'storyboard' completo (con acciones de navegador ejecutables) vive en storyboards/<id>.json cuando el video entra a producción; aquí se definen los beats de guion y storyboard de planificación.",
+  "categories": [
+    {
+      "id": "primeros-pasos",
+      "title": "Primeros pasos"
+    },
+    {
+      "id": "navegacion",
+      "title": "Navegación general"
+    },
+    {
+      "id": "operativa",
+      "title": "Gestión operativa"
+    },
+    {
+      "id": "comercial",
+      "title": "Gestión comercial"
+    },
+    {
+      "id": "administracion",
+      "title": "Administración"
+    },
+    {
+      "id": "configuracion",
+      "title": "Configuración"
+    },
+    {
+      "id": "flujos",
+      "title": "Flujos completos"
+    },
+    {
+      "id": "errores",
+      "title": "Resolución de errores frecuentes"
+    }
+  ],
+  "tutorials": [
+    {
+      "id": "PP-01",
+      "category": "primeros-pasos",
+      "module": "identity-access",
+      "title": "Iniciar sesión y cambiar tu contraseña inicial",
+      "description": "Cómo entrar al panel con tu correo corporativo y completar el cambio de contraseña obligatorio del primer ingreso.",
+      "audience": "Toda persona nueva en el equipo",
+      "role": "Cualquiera",
+      "prerequisites": [
+        "Haber recibido una invitación de un administrador"
+      ],
+      "objective": "Entrar al panel por primera vez y dejar una contraseña personal segura.",
+      "features": [
+        "/login",
+        "/change-password",
+        "cierre de sesión"
+      ],
+      "estimatedDuration": "2:00",
+      "script": "storyboards/PP-01.json",
+      "storyboard": "storyboards/PP-01.json",
+      "browserActions": "storyboards/PP-01.json",
+      "testData": "Cuenta de prueba con must_change_password = true creada en el fixture al grabar (no la del seed general).",
+      "expectedResult": "Llegas al Dashboard con tu nombre y rol visibles."
+    },
+    {
+      "id": "PP-02",
+      "category": "primeros-pasos",
+      "module": "identity-access",
+      "title": "Registrar una nueva agencia",
+      "description": "Alta de una agencia desde la pantalla pública de registro y primer ingreso del administrador.",
+      "audience": "Responsable de la agencia",
+      "role": "Público (sin sesión)",
+      "prerequisites": [],
+      "objective": "Crear la agencia y su cuenta de administrador.",
+      "features": [
+        "/register"
+      ],
+      "estimatedDuration": "2:00",
+      "script": "storyboards/PP-02.json",
+      "storyboard": "storyboards/PP-02.json",
+      "browserActions": "storyboards/PP-02.json",
+      "testData": "Agencia ficticia con correo .test (requiere Edge Function register-agency en local).",
+      "expectedResult": "Agencia creada y sesión del administrador iniciada."
+    },
+    {
+      "id": "NAV-01",
+      "category": "navegacion",
+      "module": "identity-access",
+      "title": "Recorrido por el panel: menú, búsqueda y secciones",
+      "description": "Orientación general: menú lateral por secciones (Operaciones, Gestión y ajustes), búsqueda global con «/», contraer el menú y qué ve cada rol.",
+      "audience": "Personas nuevas",
+      "role": "Cualquiera",
+      "prerequisites": [
+        "PP-01"
+      ],
+      "objective": "Moverte con confianza entre los módulos del panel.",
+      "features": [
+        "menú lateral",
+        "búsqueda global",
+        "contraer menú",
+        "barra superior con rol y agencia"
+      ],
+      "estimatedDuration": "2:30",
+      "script": "storyboards/NAV-01.json",
+      "storyboard": "storyboards/NAV-01.json",
+      "browserActions": "storyboards/NAV-01.json",
+      "testData": "Tenant Agencia Demo Academia.",
+      "expectedResult": "Sabes dónde está cada módulo según tu rol."
+    },
+    {
+      "id": "NAV-02",
+      "category": "navegacion",
+      "module": "analytics",
+      "title": "Tu Dashboard: embudo, tiempos e ingresos",
+      "description": "Lectura del Dashboard: saludo, embudo comercial, ingresos y la lista «Requieren atención».",
+      "audience": "Agentes y operadores",
+      "role": "Cualquiera",
+      "prerequisites": [
+        "NAV-01"
+      ],
+      "objective": "Usar el Dashboard para priorizar el trabajo del día.",
+      "features": [
+        "/dashboard"
+      ],
+      "estimatedDuration": "2:00",
+      "script": "storyboards/NAV-02.json",
+      "storyboard": "storyboards/NAV-02.json",
+      "browserActions": "storyboards/NAV-02.json",
+      "testData": "Tenant demo con solicitudes y pre-reservas.",
+      "expectedResult": "Abres un pendiente directamente desde el Dashboard."
+    },
+    {
+      "id": "OP-01",
+      "category": "operativa",
+      "module": "customer-requests",
+      "title": "Registrar una solicitud de cliente",
+      "description": "Crear una solicitud asistida (WhatsApp, teléfono o presencial): datos del cliente, viaje, intereses del catálogo y aviso de privacidad.",
+      "audience": "Agentes, operadores y administradores",
+      "role": "Agente o superior",
+      "prerequisites": [
+        "Sesión iniciada"
+      ],
+      "objective": "Registrar correctamente una solicitud y verificar su referencia SOL.",
+      "features": [
+        "/sales/requests",
+        "/sales/requests/new",
+        "validaciones del formulario",
+        "detalle de la solicitud"
+      ],
+      "estimatedDuration": "3:00",
+      "script": "storyboards/OP-01.json",
+      "storyboard": "storyboards/OP-01.json",
+      "browserActions": "storyboards/OP-01.json",
+      "testData": "Persona ficticia rotativa (scenarios/personas.json), producto «Tour por el Centro Histórico» del tenant demo.",
+      "expectedResult": "Se abre el detalle de la nueva solicitud SOL-##### en estado Recibida, asignada a quien la registró.",
+      "pilot": true
+    },
+    {
+      "id": "OP-02",
+      "category": "operativa",
+      "module": "customer-requests",
+      "title": "Gestionar la bandeja de solicitudes",
+      "description": "Filtrar por estado, canal y responsable; asignar; pasar a En gestión; agregar notas internas; descartar con motivo.",
+      "audience": "Agentes y operadores",
+      "role": "Agente o superior",
+      "prerequisites": [
+        "OP-01"
+      ],
+      "objective": "Mantener la bandeja ordenada y cada solicitud con responsable y estado correcto.",
+      "features": [
+        "filtros",
+        "assign_request",
+        "set_request_status",
+        "notas",
+        "descartar (motivo 1–500)"
+      ],
+      "estimatedDuration": "3:30",
+      "script": "storyboards/OP-02.json",
+      "storyboard": "storyboards/OP-02.json",
+      "browserActions": "storyboards/OP-02.json",
+      "testData": "SOL-00001 y SOL-00004 del tenant demo.",
+      "expectedResult": "Solicitud en gestión con nota; otra descartada con motivo."
+    },
+    {
+      "id": "OP-03",
+      "category": "operativa",
+      "module": "customer-requests",
+      "title": "Directorio y ficha de clientes",
+      "description": "Buscar clientes, editar su perfil y revisar su historial de solicitudes. Anonimización (solo administrador).",
+      "audience": "Agentes y operadores",
+      "role": "Agente o superior (anonimizar: Administrador)",
+      "prerequisites": [
+        "OP-01"
+      ],
+      "objective": "Mantener los datos del cliente correctos y respetar su privacidad.",
+      "features": [
+        "/sales/customers",
+        "/sales/customers/:id",
+        "update_customer",
+        "anonymize_customer"
+      ],
+      "estimatedDuration": "2:30",
+      "script": "storyboards/OP-03.json",
+      "storyboard": "storyboards/OP-03.json",
+      "browserActions": "storyboards/OP-03.json",
+      "testData": "Cliente ficticio del tenant demo.",
+      "expectedResult": "Perfil actualizado y visible en la ficha."
+    },
+    {
+      "id": "OP-04",
+      "category": "operativa",
+      "module": "pre-reservations",
+      "title": "Convertir una solicitud en pre-reserva",
+      "description": "Crear una pre-reserva desde una solicitud: líneas principales, alternativas y vencimiento del bloqueo.",
+      "audience": "Agentes",
+      "role": "Agente o superior",
+      "prerequisites": [
+        "OP-01",
+        "OP-02"
+      ],
+      "objective": "Preparar la pre-reserva que el equipo de operación verificará.",
+      "features": [
+        "/sales/pre-reservations/new",
+        "conversión desde solicitud"
+      ],
+      "estimatedDuration": "3:30",
+      "script": "storyboards/OP-04.json",
+      "storyboard": "storyboards/OP-04.json",
+      "browserActions": "storyboards/OP-04.json",
+      "testData": "Solicitud en gestión del tenant demo.",
+      "expectedResult": "Pre-reserva PRE en estado Pendiente de verificación y la solicitud En pre-reserva."
+    },
+    {
+      "id": "OP-05",
+      "category": "operativa",
+      "module": "pre-reservations",
+      "title": "Verificar disponibilidad con proveedores",
+      "description": "Usar la cola de verificación: marcar líneas disponibles, no disponibles o con alternativa, y entender el estado derivado.",
+      "audience": "Operadores",
+      "role": "Operador o Administrador",
+      "prerequisites": [
+        "OP-04"
+      ],
+      "objective": "Dejar cada pre-reserva verificada o con el ajuste requerido.",
+      "features": [
+        "/sales/verification",
+        "record_item_verification",
+        "estados derivados"
+      ],
+      "estimatedDuration": "3:30",
+      "script": "storyboards/OP-05.json",
+      "storyboard": "storyboards/OP-05.json",
+      "browserActions": "storyboards/OP-05.json",
+      "testData": "Pre-reserva pendiente del tenant demo.",
+      "expectedResult": "Pre-reserva en Totalmente verificada y elegible para cotizar."
+    },
+    {
+      "id": "OP-06",
+      "category": "operativa",
+      "module": "pre-reservations",
+      "title": "Seguimiento de pre-reservas y sus estados",
+      "description": "Listado, filtros, detalle, consolidación, vencimientos y cancelación con motivo.",
+      "audience": "Agentes",
+      "role": "Agente o superior",
+      "prerequisites": [
+        "OP-04"
+      ],
+      "objective": "Saber en qué punto está cada pre-reserva y qué hacer después.",
+      "features": [
+        "/sales/pre-reservations",
+        "/sales/pre-reservations/:id",
+        "cancelación"
+      ],
+      "estimatedDuration": "3:00",
+      "script": "storyboards/OP-06.json",
+      "storyboard": "storyboards/OP-06.json",
+      "browserActions": "storyboards/OP-06.json",
+      "testData": "Pre-reservas del tenant demo.",
+      "expectedResult": "Identificas las pre-reservas listas para cotizar."
+    },
+    {
+      "id": "OP-07",
+      "category": "operativa",
+      "module": "reservations",
+      "title": "Confirmar una reserva con abono manual",
+      "description": "Convertir una cotización aceptada en reserva confirmada registrando el abono.",
+      "audience": "Agentes",
+      "role": "Agente o superior",
+      "prerequisites": [
+        "COM-01",
+        "COM-02"
+      ],
+      "objective": "Confirmar la reserva y dejar registrado el pago recibido.",
+      "features": [
+        "/sales/reservations/new"
+      ],
+      "estimatedDuration": "3:00",
+      "script": "storyboards/OP-07.json",
+      "storyboard": "storyboards/OP-07.json",
+      "browserActions": "storyboards/OP-07.json",
+      "testData": "Cotización aceptada del tenant demo; montos ficticios en COP.",
+      "expectedResult": "Reserva en estado Confirmada."
+    },
+    {
+      "id": "OP-08",
+      "category": "operativa",
+      "module": "reservations",
+      "title": "Operar la reserva: proveedores, pagos y estados",
+      "description": "Seguimiento de la reserva, órdenes de servicio, estados (en curso, completada, cancelada) y voucher público.",
+      "audience": "Agentes y operadores",
+      "role": "Operador o Administrador (pagos y voucher: también Agente)",
+      "prerequisites": [
+        "OP-07"
+      ],
+      "objective": "Operar la reserva hasta completarla.",
+      "features": [
+        "/sales/reservations/:id",
+        "/r/:token"
+      ],
+      "estimatedDuration": "3:00",
+      "script": "storyboards/OP-08.json",
+      "storyboard": "storyboards/OP-08.json",
+      "browserActions": "storyboards/OP-08.json",
+      "testData": "Reserva confirmada del tenant demo.",
+      "expectedResult": "Voucher visible para el viajero."
+    },
+    {
+      "id": "COM-01",
+      "category": "comercial",
+      "module": "quotations",
+      "title": "Crear y emitir una cotización",
+      "description": "Desde una pre-reserva verificada: borrador, precios calculados en el servidor, ajuste (hasta 15 %), textos y emisión.",
+      "audience": "Agentes",
+      "role": "Agente o superior",
+      "prerequisites": [
+        "OP-05"
+      ],
+      "objective": "Emitir una propuesta comercial lista para enviar.",
+      "features": [
+        "/sales/quotations/new",
+        "/sales/quotations/:versionId",
+        "issue_quotation"
+      ],
+      "estimatedDuration": "4:00",
+      "script": "storyboards/COM-01.json",
+      "storyboard": "storyboards/COM-01.json",
+      "browserActions": "storyboards/COM-01.json",
+      "testData": "Pre-reserva verificada del tenant demo.",
+      "expectedResult": "Cotización en estado Emitida con enlace público."
+    },
+    {
+      "id": "COM-02",
+      "category": "comercial",
+      "module": "quotations",
+      "title": "Respuestas del cliente y nuevas versiones",
+      "description": "Registrar aceptación, rechazo o cambios solicitados; crear una nueva versión; copiar el texto para WhatsApp; imprimir.",
+      "audience": "Agentes",
+      "role": "Agente o superior (anular: Administrador)",
+      "prerequisites": [
+        "COM-01"
+      ],
+      "objective": "Llevar la negociación hasta la aceptación con trazabilidad.",
+      "features": [
+        "record_quotation_response",
+        "create_quotation_version",
+        "void_quotation"
+      ],
+      "estimatedDuration": "3:30",
+      "script": "storyboards/COM-02.json",
+      "storyboard": "storyboards/COM-02.json",
+      "browserActions": "storyboards/COM-02.json",
+      "testData": "Cotización emitida del tenant demo.",
+      "expectedResult": "Versión 2 emitida y versión 1 Superada."
+    },
+    {
+      "id": "COM-03",
+      "category": "comercial",
+      "module": "quotations",
+      "title": "La propuesta pública: lo que ve tu viajero",
+      "description": "Enlace público /q/:token: qué muestra, qué no muestra y cómo el viajero acepta.",
+      "audience": "Agentes",
+      "role": "Agente o superior",
+      "prerequisites": [
+        "COM-01"
+      ],
+      "objective": "Explicar al viajero cómo aceptar su propuesta.",
+      "features": [
+        "/q/:token",
+        "accept_public_quotation"
+      ],
+      "estimatedDuration": "2:00",
+      "script": "storyboards/COM-03.json",
+      "storyboard": "storyboards/COM-03.json",
+      "browserActions": "storyboards/COM-03.json",
+      "testData": "Cotización emitida del tenant demo.",
+      "expectedResult": "Cotización Aceptada desde el enlace público."
+    },
+    {
+      "id": "COM-04",
+      "category": "comercial",
+      "module": "analytics",
+      "title": "Reportes: embudo, tiempos y productos",
+      "description": "Reportes de embudo (agente+), tiempos operativos y ranking de productos (operador+), filtros y exportación CSV.",
+      "audience": "Líderes comerciales y operadores",
+      "role": "Agente (embudo) / Operador (tiempos, productos)",
+      "prerequisites": [
+        "NAV-02"
+      ],
+      "objective": "Medir el desempeño comercial y operativo.",
+      "features": [
+        "/reports/funnel",
+        "/reports/ops",
+        "/reports/products",
+        "CSV"
+      ],
+      "estimatedDuration": "3:00",
+      "script": "storyboards/COM-04.json",
+      "storyboard": "storyboards/COM-04.json",
+      "browserActions": "storyboards/COM-04.json",
+      "testData": "Datos del tenant demo.",
+      "expectedResult": "CSV descargado (en carpeta local de la grabación)."
+    },
+    {
+      "id": "CAT-01",
+      "category": "configuracion",
+      "module": "catalog-pricing",
+      "title": "Crear una experiencia y su tarifa",
+      "description": "Editor de experiencias: información básica, detalles operativos, categorías, adicionales, idiomas ES/EN, tarifa y activación.",
+      "audience": "Operadores de catálogo",
+      "role": "Operador o Administrador",
+      "prerequisites": [
+        "NAV-01"
+      ],
+      "objective": "Publicar una experiencia con precio vigente.",
+      "features": [
+        "/cms/experiences/new",
+        "upsert_pricing_scheme"
+      ],
+      "estimatedDuration": "4:00",
+      "script": "storyboards/CAT-01.json",
+      "storyboard": "storyboards/CAT-01.json",
+      "browserActions": "storyboards/CAT-01.json",
+      "testData": "Experiencia ficticia.",
+      "expectedResult": "Experiencia activa en el listado."
+    },
+    {
+      "id": "CAT-02",
+      "category": "configuracion",
+      "module": "catalog-pricing",
+      "title": "Gestionar alojamientos",
+      "description": "Alta y edición de alojamientos: tipo, ubicación, ocupación, check-in/out y tarifa por noche.",
+      "audience": "Operadores de catálogo",
+      "role": "Operador o Administrador",
+      "prerequisites": [
+        "CAT-01"
+      ],
+      "objective": "Registrar un alojamiento con su tarifa.",
+      "features": [
+        "/cms/accommodations/new"
+      ],
+      "estimatedDuration": "3:00",
+      "script": "storyboards/CAT-02.json",
+      "storyboard": "storyboards/CAT-02.json",
+      "browserActions": "storyboards/CAT-02.json",
+      "testData": "Alojamiento ficticio.",
+      "expectedResult": "Alojamiento activo."
+    },
+    {
+      "id": "CAT-03",
+      "category": "configuracion",
+      "module": "catalog-pricing",
+      "title": "Armar un paquete turístico",
+      "description": "Constructor de paquetes: añadir componentes, orden, precio y publicación.",
+      "audience": "Operadores de catálogo",
+      "role": "Operador o Administrador",
+      "prerequisites": [
+        "CAT-01",
+        "CAT-02"
+      ],
+      "objective": "Combinar productos en un paquete vendible.",
+      "features": [
+        "/cms/packages/new"
+      ],
+      "estimatedDuration": "3:30",
+      "script": "storyboards/CAT-03.json",
+      "storyboard": "storyboards/CAT-03.json",
+      "browserActions": "storyboards/CAT-03.json",
+      "testData": "Productos del tenant demo.",
+      "expectedResult": "Paquete guardado."
+    },
+    {
+      "id": "CAT-04",
+      "category": "configuracion",
+      "module": "catalog-pricing",
+      "title": "Adicionales y categorías internas",
+      "description": "Crear complementos (adicionales) y categorías internas del catálogo.",
+      "audience": "Operadores de catálogo",
+      "role": "Operador o Administrador",
+      "prerequisites": [
+        "CAT-01"
+      ],
+      "objective": "Organizar el catálogo y ofrecer extras.",
+      "features": [
+        "/cms/settings/addons",
+        "/cms/settings/categories"
+      ],
+      "estimatedDuration": "2:30",
+      "script": "storyboards/CAT-04.json",
+      "storyboard": "storyboards/CAT-04.json",
+      "browserActions": "storyboards/CAT-04.json",
+      "testData": "Datos ficticios.",
+      "expectedResult": "Adicional y categoría disponibles en el editor."
+    },
+    {
+      "id": "CAT-05",
+      "category": "configuracion",
+      "module": "catalog-pricing",
+      "title": "Tu sitio público: categorías, tipos, amenidades y perfil",
+      "description": "Ajustes del sitio público: categorías públicas, tipos de alojamiento, amenidades y perfil público de la agencia.",
+      "audience": "Operadores de catálogo",
+      "role": "Operador o Administrador",
+      "prerequisites": [
+        "CAT-01"
+      ],
+      "objective": "Preparar cómo se ve tu catálogo en la web.",
+      "features": [
+        "/cms/settings/public-categories",
+        "/cms/settings/public-taxonomies",
+        "/cms/settings/public-profile"
+      ],
+      "estimatedDuration": "3:30",
+      "script": "storyboards/CAT-05.json",
+      "storyboard": "storyboards/CAT-05.json",
+      "browserActions": "storyboards/CAT-05.json",
+      "testData": "Datos ficticios.",
+      "expectedResult": "Perfil público guardado."
+    },
+    {
+      "id": "CAT-06",
+      "category": "configuracion",
+      "module": "catalog-pricing",
+      "title": "Blog: escribir, traducir y publicar un artículo",
+      "description": "Editor del blog con bloques, traducción ES↔EN con LibreTranslate local (cuota por hora), revisión y publicación.",
+      "audience": "Equipo de contenidos",
+      "role": "Operador o Administrador",
+      "prerequisites": [
+        "NAV-01"
+      ],
+      "objective": "Publicar un artículo bilingüe.",
+      "features": [
+        "/cms/blog",
+        "/cms/blog/:id",
+        "translate-blog"
+      ],
+      "estimatedDuration": "4:00",
+      "script": "storyboards/CAT-06.json",
+      "storyboard": "storyboards/CAT-06.json",
+      "browserActions": "storyboards/CAT-06.json",
+      "testData": "Artículo ficticio; requiere contenedor LibreTranslate local.",
+      "expectedResult": "Artículo publicado en ES y EN."
+    },
+    {
+      "id": "ADM-01",
+      "category": "administracion",
+      "module": "identity-access",
+      "title": "Gestionar los usuarios de tu equipo",
+      "description": "Crear colaboradores, asignar rol, desactivar y reactivar cuentas.",
+      "audience": "Administradores",
+      "role": "Administrador",
+      "prerequisites": [
+        "NAV-01"
+      ],
+      "objective": "Dar y retirar acceso al panel de forma segura.",
+      "features": [
+        "/settings/users",
+        "/settings/users/new",
+        "/settings/users/:id"
+      ],
+      "estimatedDuration": "3:00",
+      "script": "storyboards/ADM-01.json",
+      "storyboard": "storyboards/ADM-01.json",
+      "browserActions": "storyboards/ADM-01.json",
+      "testData": "Colaborador ficticio @academia-demo.test.",
+      "expectedResult": "Colaborador creado con el rol correcto."
+    },
+    {
+      "id": "ADM-02",
+      "category": "administracion",
+      "module": "identity-access",
+      "title": "Roles y permisos",
+      "description": "Lectura de la matriz de roles: Administrador, Operador y Agente.",
+      "audience": "Administradores",
+      "role": "Administrador",
+      "prerequisites": [
+        "ADM-01"
+      ],
+      "objective": "Elegir el rol adecuado para cada persona.",
+      "features": [
+        "/settings/roles"
+      ],
+      "estimatedDuration": "2:00",
+      "script": "storyboards/ADM-02.json",
+      "storyboard": "storyboards/ADM-02.json",
+      "browserActions": "storyboards/ADM-02.json",
+      "testData": "—",
+      "expectedResult": "Comprendes la matriz."
+    },
+    {
+      "id": "ADM-03",
+      "category": "administracion",
+      "module": "identity-access",
+      "title": "Consultar la auditoría",
+      "description": "Filtrar el registro de auditoría por evento, persona y fecha.",
+      "audience": "Administradores",
+      "role": "Administrador",
+      "prerequisites": [
+        "NAV-01"
+      ],
+      "objective": "Rastrear quién hizo qué y cuándo.",
+      "features": [
+        "/settings/audit"
+      ],
+      "estimatedDuration": "2:00",
+      "script": "storyboards/ADM-03.json",
+      "storyboard": "storyboards/ADM-03.json",
+      "browserActions": "storyboards/ADM-03.json",
+      "testData": "Eventos del tenant demo.",
+      "expectedResult": "Eventos filtrados."
+    },
+    {
+      "id": "ADM-04",
+      "category": "administracion",
+      "module": "quotations",
+      "title": "Condiciones de cotización de la agencia",
+      "description": "Plantilla de términos que aplica a todas las cotizaciones de la agencia.",
+      "audience": "Administradores",
+      "role": "Administrador",
+      "prerequisites": [
+        "COM-01"
+      ],
+      "objective": "Mantener condiciones comerciales uniformes.",
+      "features": [
+        "/settings/quotation-terms"
+      ],
+      "estimatedDuration": "1:30",
+      "script": "storyboards/ADM-04.json",
+      "storyboard": "storyboards/ADM-04.json",
+      "browserActions": "storyboards/ADM-04.json",
+      "testData": "Texto ficticio.",
+      "expectedResult": "Plantilla guardada."
+    },
+    {
+      "id": "CFG-01",
+      "category": "configuracion",
+      "module": "identity-access",
+      "title": "Conectar tu sitio: clave pública, migración y publicación",
+      "description": "Generar, regenerar y revocar la clave pública; migración del blog y modo de publicación del sitio.",
+      "audience": "Administradores técnicos",
+      "role": "Administrador",
+      "prerequisites": [
+        "CAT-05"
+      ],
+      "objective": "Conectar el sitio público con el panel.",
+      "features": [
+        "/cms/settings/public-key",
+        "/cms/settings/blog-migration",
+        "/cms/settings/cutover"
+      ],
+      "estimatedDuration": "3:00",
+      "script": "storyboards/CFG-01.json",
+      "storyboard": "storyboards/CFG-01.json",
+      "browserActions": "storyboards/CFG-01.json",
+      "testData": "Clave generada en local; se difumina en el render.",
+      "expectedResult": "Clave generada."
+    },
+    {
+      "id": "CFG-02",
+      "category": "configuracion",
+      "module": "catalog-pricing",
+      "title": "Publicación del sitio (cutover)",
+      "description": "Cómo llega tu catálogo al sitio y cómo completar la migración desde un sitio existente.",
+      "audience": "Administradores",
+      "role": "Administrador",
+      "prerequisites": [
+        "CFG-01"
+      ],
+      "objective": "Completar el paso a producción del sitio público.",
+      "features": [
+        "/cms/settings/cutover"
+      ],
+      "estimatedDuration": "2:30",
+      "script": [
+        "Estados",
+        "Completar cutover"
+      ],
+      "storyboard": [
+        "Portada",
+        "Intro",
+        "Pantalla",
+        "Resumen",
+        "Cierre"
+      ],
+      "browserActions": [
+        "revisar",
+        "marcar migración"
+      ],
+      "testData": "Tenant demo (local).",
+      "expectedResult": "Estado de publicación actualizado.",
+      "mergedInto": "CFG-01",
+      "note": "Integrado en CFG-01: en el tenant de demostración (publicación directa) la pantalla es informativa y activar el modo migración cambiaría la fuente del sitio; se explica en CFG-01 sin ejecutarlo."
+    },
+    {
+      "id": "FLU-01",
+      "category": "flujos",
+      "module": "end-to-end",
+      "title": "De la solicitud a la reserva confirmada",
+      "description": "Flujo completo con cambio de rol: solicitud → pre-reserva → verificación → cotización → aceptación → reserva.",
+      "audience": "Todo el equipo",
+      "role": "Agente + Operador",
+      "prerequisites": [
+        "OP-01",
+        "OP-04",
+        "OP-05",
+        "COM-01",
+        "OP-07"
+      ],
+      "objective": "Ver cómo encajan los módulos en un caso real.",
+      "features": [
+        "todos los módulos comerciales"
+      ],
+      "estimatedDuration": "7:00",
+      "script": "storyboards/FLU-01.json",
+      "storyboard": "storyboards/FLU-01.json",
+      "browserActions": "storyboards/FLU-01.json",
+      "testData": "Persona ficticia rotativa.",
+      "expectedResult": "Reserva confirmada del caso."
+    },
+    {
+      "id": "ERR-01",
+      "category": "errores",
+      "module": "transversal",
+      "title": "Errores frecuentes y cómo resolverlos",
+      "description": "Validaciones de formularios, acceso denegado por rol, cotización desactualizada (QUOTATION_STALE), pre-reserva expirada y cambios sin guardar.",
+      "audience": "Todo el equipo",
+      "role": "Cualquiera",
+      "prerequisites": [
+        "NAV-01"
+      ],
+      "objective": "Reconocer cada mensaje y saber qué hacer.",
+      "features": [
+        "mensajes de error del panel",
+        "unsavedChangesGuard",
+        "roleGuard"
+      ],
+      "estimatedDuration": "4:00",
+      "script": "storyboards/ERR-01.json",
+      "storyboard": "storyboards/ERR-01.json",
+      "browserActions": "storyboards/ERR-01.json",
+      "testData": "Tenant demo.",
+      "expectedResult": "Cada error resuelto."
+    }
+  ]
+}

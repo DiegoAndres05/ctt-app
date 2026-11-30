@@ -1,0 +1,23 @@
+Cuando el cliente ya sabe qué quiere, conviertes su solicitud en una pre-reserva. Ojo: una pre-reserva todavía no es una reserva; primero el equipo de operación debe confirmar la disponibilidad con cada proveedor.
+
+Vas a crear una pre-reserva desde una solicitud, completar el servicio y el proveedor, asignar quién verificará y comprobar el resultado.
+
+Partimos de una solicitud en la que el cliente pidió un avistamiento de aves. Pulsa Crear pre-reserva.
+
+El panel trae las fechas y los pasajeros de la solicitud. Fíjate en el aviso: esto todavía no es una reserva confirmada.
+
+Elige el producto del catálogo y revisa las fechas, los adultos, los niños y la cantidad.
+
+Indica el proveedor y cómo contactarlo. El equipo de operación usará estos datos para confirmar la disponibilidad.
+
+Si quieres ofrecer una opción de respaldo, agrega otro servicio y márcalo como alternativa. Las alternativas se verifican, pero no cuentan para el estado.
+
+Asigna el operador que confirmará la disponibilidad. También puedes dejarlo sin asignar para que lo tome quien gestione la cola.
+
+Pulsa Crear pre-reserva. El sistema le asigna una referencia que empieza por PRE y la deja Pendiente de verificación.
+
+En el recorrido del caso verás que la solicitud pasó a En pre-reserva. El siguiente paso lo da el equipo de operación desde la cola de verificación.
+
+Recuerda: la pre-reserva detalla servicios, fechas, pasajeros y proveedor; las alternativas no cuentan para el estado, y todo queda pendiente hasta que operación verifique la disponibilidad.
+
+En el siguiente tutorial verás cómo se verifica la disponibilidad. Gracias por tu atención.

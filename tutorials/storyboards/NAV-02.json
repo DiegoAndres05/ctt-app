@@ -1,0 +1,224 @@
+{
+  "id": "NAV-02",
+  "module": "analytics",
+  "category": "Navegación general",
+  "title": "Tu Dashboard: embudo, tiempos e ingresos",
+  "subtitle": "Empezar el día sabiendo qué atender primero",
+  "role": "operator",
+  "roleLabel": "Cualquier colaborador",
+  "startPath": "/dashboard",
+  "scenes": [
+    {
+      "key": "cover",
+      "type": "cover",
+      "durationSec": 4
+    },
+    {
+      "key": "intro",
+      "type": "card",
+      "eyebrow": "Introducción",
+      "heading": "Una foto del mes en una sola pantalla",
+      "body": "El Dashboard resume el embudo, lo que requiere atención, los tiempos medios y los ingresos.",
+      "narration": "El Dashboard es la primera pantalla que ves al entrar. En un vistazo te dice cómo va el mes, qué casos necesitan atención y cuánto tarda el equipo en responder."
+    },
+    {
+      "key": "objective",
+      "type": "objective",
+      "eyebrow": "Objetivo",
+      "heading": "Lo que aprenderás",
+      "bullets": [
+        "Usar los accesos rápidos",
+        "Leer el embudo del mes",
+        "Detectar lo que requiere atención",
+        "Revisar tiempos e ingresos"
+      ],
+      "narration": "Recorreremos cada bloque del Dashboard y cómo saltar desde ahí al detalle."
+    },
+    {
+      "key": "demo",
+      "type": "demo",
+      "segments": [
+        {
+          "key": "s01",
+          "step": "Saludo y accesos",
+          "narration": "Arriba ves el mes, tu agencia y accesos rápidos para ir a la cola de verificación o registrar una nueva solicitud.",
+          "actions": [
+            {
+              "do": "highlight",
+              "target": {
+                "css": "main h1"
+              },
+              "ms": 1600
+            },
+            {
+              "do": "highlight",
+              "target": {
+                "role": "link",
+                "name": "Nueva solicitud"
+              },
+              "ms": 1600,
+              "zoom": 1.2
+            },
+            {
+              "do": "assertText",
+              "target": {
+                "css": "main h1"
+              },
+              "pattern": "Hola, Carlos Méndez"
+            }
+          ]
+        },
+        {
+          "key": "s02",
+          "step": "Indicadores",
+          "narration": "Las tarjetas muestran cuántas solicitudes, verificaciones, cotizaciones emitidas y reservas confirmadas hubo en el mes. Cada tarjeta lleva a su listado.",
+          "actions": [
+            {
+              "do": "highlight",
+              "target": {
+                "role": "link",
+                "nameRegex": "^Solicitudes \\d+"
+              },
+              "ms": 2600,
+              "zoom": 1.15
+            }
+          ]
+        },
+        {
+          "key": "s03",
+          "step": "Embudo",
+          "narration": "El embudo compara cada etapa con la anterior. Si una etapa cae mucho, ahí está el cuello de botella. Con Detalle abres el reporte completo.",
+          "actions": [
+            {
+              "do": "scrollTo",
+              "target": {
+                "role": "heading",
+                "name": "Embudo",
+                "level": 2
+              },
+              "block": "start"
+            },
+            {
+              "do": "highlight",
+              "target": {
+                "role": "article",
+                "hasText": "Embudo"
+              },
+              "ms": 3000
+            }
+          ]
+        },
+        {
+          "key": "s04",
+          "step": "Requieren atención",
+          "narration": "Requieren atención lista los casos que llevan días sin movimiento. Revísalo cada mañana para que ningún cliente quede esperando.",
+          "actions": [
+            {
+              "do": "scrollTo",
+              "target": {
+                "role": "heading",
+                "name": "Requieren atención",
+                "level": 2
+              },
+              "block": "start"
+            },
+            {
+              "do": "highlight",
+              "target": {
+                "role": "article",
+                "hasText": "Requieren atención"
+              },
+              "ms": 2600
+            }
+          ]
+        },
+        {
+          "key": "s05",
+          "step": "Tiempos e ingresos",
+          "narration": "Tiempos medios del mes muestra cuánto tardamos en responder, verificar y emitir. Ingresos resume lo reservado en el período.",
+          "actions": [
+            {
+              "do": "scrollTo",
+              "target": {
+                "role": "heading",
+                "name": "Tiempos medios del mes",
+                "level": 2
+              },
+              "block": "start"
+            },
+            {
+              "do": "highlight",
+              "target": {
+                "role": "article",
+                "hasText": "Tiempos medios del mes"
+              },
+              "ms": 2200
+            },
+            {
+              "do": "highlight",
+              "target": {
+                "role": "article",
+                "hasText": "Ingresos"
+              },
+              "ms": 2200
+            }
+          ]
+        },
+        {
+          "key": "s06",
+          "step": "Ir al detalle",
+          "narration": "Desde cualquier bloque puedes ir al detalle. Por ejemplo, Detalle del embudo abre el reporte con filtros y exportación.",
+          "actions": [
+            {
+              "do": "scrollTo",
+              "target": {
+                "role": "heading",
+                "name": "Embudo",
+                "level": 2
+              },
+              "block": "start"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "link",
+                "name": "Detalle"
+              }
+            },
+            {
+              "do": "waitFor",
+              "target": {
+                "role": "heading",
+                "name": "Embudo comercial",
+                "level": 1
+              }
+            },
+            {
+              "do": "assertUrl",
+              "pattern": "^/reports/funnel"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "summary",
+      "type": "summary",
+      "eyebrow": "Resumen",
+      "heading": "Recuerda",
+      "bullets": [
+        "Empieza el día en el Dashboard",
+        "El embudo muestra dónde se pierden casos",
+        "Atiende primero lo que requiere atención",
+        "Cada bloque lleva a su detalle"
+      ],
+      "narration": "En resumen: empieza el día en el Dashboard, usa el embudo para detectar cuellos de botella, atiende primero lo que requiere atención y entra al detalle cuando lo necesites."
+    },
+    {
+      "key": "outro",
+      "type": "outro",
+      "next": "Siguiente: Registrar una solicitud de cliente",
+      "narration": "En el siguiente tutorial registrarás una solicitud de cliente. Gracias por tu atención."
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+1
+00:00:04,600 --> 00:00:08,498
+Como administrador decides quién
+entra al panel y con qué rol.
+
+2
+00:00:08,498 --> 00:00:11,076
+Cada persona debe tener su propia cuenta:
+
+3
+00:00:11,076 --> 00:00:15,980
+así la auditoría registra quién hizo cada
+cambio y puedes retirar un acceso en
+
+4
+00:00:15,980 --> 00:00:16,546
+segundos.
+
+5
+00:00:18,046 --> 00:00:23,766
+Aprenderás a consultar el equipo, crear un
+colaborador, cambiar su rol y desactivar
+
+6
+00:00:23,766 --> 00:00:24,456
+su acceso.
+
+7
+00:00:26,278 --> 00:00:29,494
+En el menú, abre Configuración
+y luego Usuarios.
+
+8
+00:00:29,494 --> 00:00:34,185
+La tabla muestra el rol, el estado
+y el último acceso de cada persona.
+
+9
+00:00:34,636 --> 00:00:35,942
+Pulsa Nuevo usuario.
+
+10
+00:00:35,942 --> 00:00:40,189
+Escribe el nombre completo y el
+correo corporativo de la persona.
+
+11
+00:00:44,139 --> 00:00:49,004
+Elige su rol y define una contraseña
+temporal de al menos ocho caracteres.
+
+12
+00:00:49,004 --> 00:00:51,042
+Compártela por un canal seguro:
+
+13
+00:00:51,042 --> 00:00:54,264
+la persona deberá cambiarla
+en su primer ingreso.
+
+14
+00:00:54,715 --> 00:00:56,221
+Pulsa Crear colaborador.
+
+15
+00:00:56,221 --> 00:01:01,243
+Se abre su ficha con los datos de la cuenta
+y el cambio de contraseña pendiente.
+
+16
+00:01:01,695 --> 00:01:06,323
+Si sus responsabilidades cambian,
+elige otro rol y pulsa Cambiar rol.
+
+17
+00:01:06,323 --> 00:01:09,207
+El cambio queda registrado en la auditoría.
+
+18
+00:01:09,659 --> 00:01:14,846
+Cuando alguien deja el equipo, cambia
+el estado a Inactivo y pulsa Actualizar
+
+19
+00:01:14,846 --> 00:01:15,318
+estado.
+
+20
+00:01:15,318 --> 00:01:18,551
+Pierde el acceso, pero su
+historial se conserva.
+
+21
+00:01:21,203 --> 00:01:21,788
+Recuerda:
+
+22
+00:01:21,788 --> 00:01:27,119
+una cuenta por persona, contraseña temporal
+por un canal seguro, el rol adecuado a
+
+23
+00:01:27,119 --> 00:01:32,126
+cada responsabilidad y desactivación
+inmediata cuando alguien deja el equipo.
+
+24
+00:01:33,626 --> 00:01:37,900
+En el siguiente tutorial revisarás
+la matriz de roles y permisos.
+
+25
+00:01:37,900 --> 00:01:39,478
+Gracias por tu atención.

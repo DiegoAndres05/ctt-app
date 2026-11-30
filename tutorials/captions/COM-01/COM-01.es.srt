@@ -1,0 +1,143 @@
+1
+00:00:04,600 --> 00:00:09,490
+Con la pre-reserva totalmente verificada
+ya puedes preparar la propuesta.
+
+2
+00:00:09,490 --> 00:00:13,576
+Los importes los calcula el
+sistema con las tarifas vigentes;
+
+3
+00:00:13,576 --> 00:00:17,127
+tú decides los ajustes, los
+textos y cuándo emitirla.
+
+4
+00:00:18,627 --> 00:00:24,329
+Vas a crear el borrador, revisar el
+desglose, aplicar un descuento, completar los
+
+5
+00:00:24,329 --> 00:00:26,440
+textos y emitir la cotización.
+
+6
+00:00:28,252 --> 00:00:31,254
+En Cotizaciones, pulsa Nueva cotización.
+
+7
+00:00:31,254 --> 00:00:35,080
+Solo aparecen las pre-reservas
+listas para cotizar.
+
+8
+00:00:35,530 --> 00:00:38,306
+Elige la pre-reserva y pulsa Crear borrador.
+
+9
+00:00:39,308 --> 00:00:41,561
+El borrador muestra el desglose:
+
+10
+00:00:41,561 --> 00:00:45,362
+precio unitario, base,
+impuestos y total por servicio.
+
+11
+00:00:45,362 --> 00:00:49,445
+Estos importes salen de las
+tarifas y no se editan a mano.
+
+12
+00:00:49,896 --> 00:00:55,424
+Para un descuento, escribe una etiqueta,
+elige porcentaje o monto fijo y el valor.
+
+13
+00:00:55,424 --> 00:00:59,536
+Un agente puede ajustar hasta
+un quince por ciento acumulado.
+
+14
+00:00:59,987 --> 00:01:03,374
+Completa qué incluye y qué
+no incluye el servicio.
+
+15
+00:01:03,374 --> 00:01:06,151
+Las notas internas solo las ve el equipo.
+
+16
+00:01:06,151 --> 00:01:07,371
+Guarda los textos.
+
+17
+00:01:11,403 --> 00:01:14,851
+Las condiciones vienen de
+la plantilla de tu agencia.
+
+18
+00:01:14,851 --> 00:01:19,275
+Si dejas la vigencia vacía, la
+propuesta vale cuarenta y ocho horas.
+
+19
+00:01:19,726 --> 00:01:22,996
+Cuando todo esté listo,
+pulsa Emitir cotización.
+
+20
+00:01:22,996 --> 00:01:27,423
+Se guardan las condiciones y se
+genera el enlace para el cliente.
+
+21
+00:01:27,872 --> 00:01:30,175
+El enlace se muestra una sola vez.
+
+22
+00:01:30,175 --> 00:01:35,727
+Cópialo, o copia el mensaje listo para
+WhatsApp con la referencia, el itinerario y
+
+23
+00:01:35,727 --> 00:01:36,337
+el total.
+
+24
+00:01:36,787 --> 00:01:42,245
+La cotización ya tiene su referencia COT
+y está Emitida, con su fecha de vigencia.
+
+25
+00:01:42,245 --> 00:01:45,240
+Ahora queda esperar la
+respuesta del cliente.
+
+26
+00:01:47,898 --> 00:01:48,499
+Recuerda:
+
+27
+00:01:48,499 --> 00:01:53,840
+solo se cotizan pre-reservas totalmente
+verificadas, los importes los calcula el
+
+28
+00:01:53,840 --> 00:01:59,382
+sistema, un agente ajusta hasta un quince
+por ciento y el enlace de la propuesta se
+
+29
+00:01:59,382 --> 00:02:00,784
+muestra una sola vez.
+
+30
+00:02:02,284 --> 00:02:06,285
+En el siguiente tutorial registrarás
+la respuesta del cliente.
+
+31
+00:02:06,285 --> 00:02:07,834
+Gracias por tu atención.

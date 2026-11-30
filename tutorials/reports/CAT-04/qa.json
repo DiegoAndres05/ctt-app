@@ -1,0 +1,172 @@
+{
+  "id": "CAT-04",
+  "status": "passed",
+  "validatedAt": "2026-11-29T23:37:57.158Z",
+  "video": "output/CAT-04.mp4",
+  "sizeMb": 7.6,
+  "durationSec": 87.98,
+  "checks": [
+    {
+      "area": "Formato",
+      "name": "Contenedor MP4",
+      "status": "pass",
+      "detail": "mov,mp4,m4a,3gp,3g2,mj2"
+    },
+    {
+      "area": "Formato",
+      "name": "Códec de video H.264",
+      "status": "pass",
+      "detail": "h264 (High)"
+    },
+    {
+      "area": "Formato",
+      "name": "Resolución 1920×1080",
+      "status": "pass",
+      "detail": "1920×1080"
+    },
+    {
+      "area": "Formato",
+      "name": "Relación de aspecto 16:9",
+      "status": "pass",
+      "detail": "16:9"
+    },
+    {
+      "area": "Formato",
+      "name": "30 FPS constantes",
+      "status": "pass",
+      "detail": "r=30/1 avg=30/1"
+    },
+    {
+      "area": "Formato",
+      "name": "Píxel yuv420p (compatibilidad)",
+      "status": "pass",
+      "detail": "yuv420p"
+    },
+    {
+      "area": "Formato",
+      "name": "Audio AAC",
+      "status": "pass",
+      "detail": "aac 48000 Hz 2 ch"
+    },
+    {
+      "area": "Formato",
+      "name": "Pista de subtítulos (mov_text, es)",
+      "status": "pass",
+      "detail": "mov_text lang=spa"
+    },
+    {
+      "area": "Formato",
+      "name": "Duración = línea de tiempo",
+      "status": "pass",
+      "detail": "87.98s vs 87.97s"
+    },
+    {
+      "area": "Formato",
+      "name": "Fuente nativa 1920×1080 (sin escalado)",
+      "status": "pass",
+      "detail": "Grabación original capturada a 1920×1080 con deviceScaleFactor 1"
+    },
+    {
+      "area": "Reproducción",
+      "name": "Decodificación completa sin errores",
+      "status": "pass",
+      "detail": "ffmpeg decodificó todos los fotogramas y muestras"
+    },
+    {
+      "area": "Imagen",
+      "name": "Sin pantallas negras inesperadas (≥0,4 s)",
+      "status": "pass",
+      "detail": "ninguna"
+    },
+    {
+      "area": "Audio",
+      "name": "Sonoridad integrada −20…−14 LUFS",
+      "status": "pass",
+      "detail": "-16.3 LUFS"
+    },
+    {
+      "area": "Audio",
+      "name": "Pico verdadero ≤ −1 dBFS (sin saturación)",
+      "status": "pass",
+      "detail": "-5.3 dBFS"
+    },
+    {
+      "area": "Audio",
+      "name": "Sin silencios largos (> 6 s)",
+      "status": "pass",
+      "detail": "ninguno"
+    },
+    {
+      "area": "Sincronía",
+      "name": "Voz alineada al inicio de cada paso (±1 fotograma)",
+      "status": "pass",
+      "detail": "desfase máximo 1 fotogramas"
+    },
+    {
+      "area": "Sincronía",
+      "name": "La narración no invade el paso siguiente",
+      "status": "pass",
+      "detail": "5 pasos correctos"
+    },
+    {
+      "area": "Sincronía",
+      "name": "Cursor y clics registrados desde la interacción real",
+      "status": "pass",
+      "detail": "334 posiciones, 11 clics"
+    },
+    {
+      "area": "Subtítulos",
+      "name": "SRT/WebVTT válidos y sincronizados con la voz",
+      "status": "pass",
+      "detail": "21 subtítulos"
+    },
+    {
+      "area": "Subtítulos",
+      "name": "Velocidad de lectura ≤ 20 caracteres/s",
+      "status": "pass",
+      "detail": "máximo 16.4 c/s"
+    },
+    {
+      "area": "Subtítulos",
+      "name": "WebVTT presente",
+      "status": "pass",
+      "detail": "CAT-04.es.vtt"
+    },
+    {
+      "area": "Funcional",
+      "name": "Operación demostrada verificada en la app real",
+      "status": "pass",
+      "detail": "Bienestar Paredes · /cms/settings/categories"
+    },
+    {
+      "area": "Funcional",
+      "name": "Entorno local (sin producción)",
+      "status": "pass",
+      "detail": "http://localhost:4300"
+    },
+    {
+      "area": "Privacidad",
+      "name": "Sin tokens, contraseñas, tarjetas ni correos reales",
+      "status": "pass",
+      "detail": "solo dominios .test y datos ficticios"
+    },
+    {
+      "area": "Privacidad",
+      "name": "Inicio de sesión fuera de cámara",
+      "status": "pass",
+      "detail": "La grabación empieza después de autenticar; el campo contraseña nunca se filma."
+    },
+    {
+      "area": "Privacidad",
+      "name": "Enlaces con token y claves difuminados",
+      "status": "pass",
+      "detail": "Mecanismo activo en la grabación (difumina /q/…, /r/… y pk_…); comprobación visual en los fotogramas de revisión, sin OCR."
+    },
+    {
+      "area": "Imagen",
+      "name": "Fotogramas de revisión extraídos",
+      "status": "pass",
+      "detail": "reports/CAT-04/frames/ (11) + contact-sheet.jpg"
+    }
+  ]
+}

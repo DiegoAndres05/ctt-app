@@ -1,0 +1,117 @@
+1
+00:00:04,600 --> 00:00:08,207
+El blog te ayuda a atraer
+viajeros con contenido útil.
+
+2
+00:00:08,207 --> 00:00:11,413
+Cada artículo se publica
+en español y en inglés;
+
+3
+00:00:11,413 --> 00:00:16,556
+el panel puede traducir automáticamente
+el borrador, y tú lo revisas antes de
+
+4
+00:00:16,556 --> 00:00:17,291
+publicarlo.
+
+5
+00:00:18,791 --> 00:00:24,516
+Vas a crear un artículo, redactarlo en
+español, subir su portada, traducirlo al
+
+6
+00:00:24,516 --> 00:00:25,966
+inglés y publicarlo.
+
+7
+00:00:27,784 --> 00:00:29,932
+En Blog, pulsa Nuevo artículo.
+
+8
+00:00:29,932 --> 00:00:35,088
+Primero define el slug, que forma la
+dirección del artículo en el sitio.
+
+9
+00:00:35,539 --> 00:00:40,500
+Escribe el título, un resumen breve y
+el texto alternativo de la portada, que
+
+10
+00:00:40,500 --> 00:00:43,400
+describe la imagen para
+quien no puede verla.
+
+11
+00:00:49,567 --> 00:00:52,067
+Escribe el contenido por bloques:
+
+12
+00:00:52,067 --> 00:00:55,629
+párrafos, subtítulos,
+listas, citas o imágenes.
+
+13
+00:00:55,629 --> 00:00:59,796
+La vista previa de la derecha
+se actualiza al instante.
+
+14
+00:01:00,607 --> 00:01:01,800
+Guarda el borrador.
+
+15
+00:01:01,800 --> 00:01:05,693
+Con el artículo guardado ya puedes
+subir la imagen de portada.
+
+16
+00:01:08,863 --> 00:01:12,467
+Cambia al idioma Inglés y
+pulsa Traducir desde Español.
+
+17
+00:01:12,467 --> 00:01:17,840
+El texto se traduce en un servidor de la
+propia agencia, sin servicios externos, y
+
+18
+00:01:17,840 --> 00:01:21,116
+queda como cambio sin
+guardar para que lo revises.
+
+19
+00:01:21,566 --> 00:01:25,501
+Corrige lo que haga falta en la
+versión en inglés y guarda el borrador.
+
+20
+00:01:26,731 --> 00:01:30,749
+Con los dos idiomas completos
+y la portada, pulsa Publicar.
+
+21
+00:01:30,749 --> 00:01:34,358
+El artículo pasa a estar
+visible en el sitio público.
+
+22
+00:01:37,014 --> 00:01:37,807
+En resumen:
+
+23
+00:01:37,807 --> 00:01:43,722
+define el slug, redacta en español, guarda
+para subir la portada, traduce y revisa
+
+24
+00:01:43,722 --> 00:01:47,905
+el inglés, y publica cuando
+ambos idiomas estén completos.
+
+25
+00:01:49,405 --> 00:01:51,043
+Gracias por tu atención.

@@ -1,0 +1,85 @@
+1
+00:00:04,600 --> 00:00:08,633
+La auditoría registra las
+acciones importantes del panel:
+
+2
+00:00:08,633 --> 00:00:14,435
+accesos, cambios de usuarios, emisiones de
+cotizaciones, reservas y publicaciones.
+
+3
+00:00:14,435 --> 00:00:20,167
+Sirve para resolver dudas y revisar la
+seguridad, y no guarda datos personales de
+
+4
+00:00:20,167 --> 00:00:21,086
+los clientes.
+
+5
+00:00:22,586 --> 00:00:27,972
+Aprenderás a leer cada registro y a filtrar
+la auditoría por evento, por persona y
+
+6
+00:00:27,972 --> 00:00:28,694
+por fechas.
+
+7
+00:00:30,513 --> 00:00:32,863
+En Configuración, abre Auditoría.
+
+8
+00:00:32,863 --> 00:00:35,924
+Los eventos más recientes aparecen primero.
+
+9
+00:00:36,375 --> 00:00:42,003
+Cada fila indica la fecha, el evento,
+quién lo hizo, si fue correcto o fallido, y
+
+10
+00:00:42,003 --> 00:00:43,810
+sobre qué tipo de recurso.
+
+11
+00:00:44,262 --> 00:00:48,294
+Para investigar algo concreto,
+elige el tipo de evento.
+
+12
+00:00:48,294 --> 00:00:50,640
+Por ejemplo, Cotización emitida.
+
+13
+00:00:51,091 --> 00:00:55,759
+Acota por la persona que actuó y por
+un rango de fechas, y pulsa Filtrar.
+
+14
+00:01:01,120 --> 00:01:01,745
+Recuerda:
+
+15
+00:01:01,745 --> 00:01:04,176
+la auditoría no se puede modificar;
+
+16
+00:01:04,176 --> 00:01:09,871
+fíltrala por evento, persona y fechas,
+revisa los intentos fallidos y ten presente
+
+17
+00:01:09,871 --> 00:01:13,274
+que no almacena datos
+personales de los clientes.
+
+18
+00:01:14,774 --> 00:01:19,220
+En el siguiente tutorial configurarás
+las condiciones de cotización.
+
+19
+00:01:19,220 --> 00:01:20,789
+Gracias por tu atención.

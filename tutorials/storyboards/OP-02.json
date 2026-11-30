@@ -1,0 +1,119 @@
+{
+  "id": "OP-02",
+  "module": "customer-requests",
+  "category": "Gestión operativa",
+  "title": "Gestionar la bandeja de solicitudes",
+  "subtitle": "Filtrar, asignar, avanzar, anotar y descartar",
+  "role": "agent",
+  "roleLabel": "Agente, Operador o Administrador",
+  "setup": [
+    { "flow": "createRequest", "with": { "product": "Kayak en manglares", "channel": "Teléfono" } },
+    { "actions": [
+      { "do": "select", "target": { "role": "combobox", "name": "Asignar a" }, "option": "Sin asignar" },
+      { "do": "wait", "ms": 800 },
+      { "do": "set", "name": "workRef", "value": "{{vars.requestRef}}" }
+    ] },
+    { "flow": "createRequest", "with": { "product": "Clase de cocina caribeña", "channel": "WhatsApp" } },
+    { "actions": [ { "do": "set", "name": "discardRef", "value": "{{vars.requestRef}}" } ] }
+  ],
+  "startPath": "/sales/requests",
+  "scenes": [
+    { "key": "cover", "type": "cover", "durationSec": 4 },
+    {
+      "key": "intro", "type": "card", "eyebrow": "Introducción",
+      "heading": "Una bandeja ordenada es un cliente bien atendido",
+      "body": "Cada solicitud necesita un responsable, un estado claro y el contexto de lo que se habló.",
+      "narration": "La bandeja de solicitudes es el punto de partida del trabajo comercial. Mantenerla ordenada evita que un cliente quede sin respuesta y le da contexto a todo el equipo."
+    },
+    {
+      "key": "objective", "type": "objective", "eyebrow": "Objetivo", "heading": "Lo que aprenderás",
+      "bullets": ["Filtrar la bandeja por estado y responsable", "Asignarte una solicitud", "Pasarla a En gestión y dejar una nota", "Descartar una solicitud con su motivo"],
+      "narration": "Vas a filtrar la bandeja, tomar una solicitud sin responsable, avanzarla, dejar una nota interna y descartar otra que ya no sigue."
+    },
+    {
+      "key": "demo", "type": "demo",
+      "segments": [
+        {
+          "key": "s01", "step": "Filtrar la bandeja",
+          "narration": "Usa los filtros de la parte superior. Por ejemplo, Estado Recibida y Responsable Sin asignar muestran los casos nuevos que nadie ha tomado.",
+          "actions": [
+            { "do": "select", "target": { "role": "combobox", "name": "Estado" }, "option": "Recibida" },
+            { "do": "select", "target": { "role": "combobox", "name": "Responsable" }, "option": "Sin asignar" },
+            { "do": "wait", "ms": 700 },
+            { "do": "highlight", "target": { "css": "main table" }, "ms": 2600 }
+          ]
+        },
+        {
+          "key": "s02", "step": "Abrir la solicitud",
+          "narration": "Abre la solicitud desde su referencia. Verás el resumen del viaje, los intereses del cliente y el recorrido del caso.",
+          "actions": [
+            { "do": "click", "target": { "role": "link", "name": "{{vars.workRef}}" } },
+            { "do": "waitFor", "target": { "role": "heading", "level": 1, "name": "{{vars.workRef}}" } },
+            { "do": "highlight", "target": { "role": "navigation", "name": "Recorrido del caso" }, "ms": 2600 }
+          ]
+        },
+        {
+          "key": "s03", "step": "Asignarte la solicitud",
+          "narration": "En el panel Gestión, pulsa Asignarme. Desde ahora eres la persona responsable y el caso aparece en tus filtros de Mías.",
+          "actions": [
+            { "do": "click", "target": { "role": "button", "name": "Asignarme" } },
+            { "do": "assertText", "target": { "css": "main" }, "pattern": "Responsable: Lucía Herrera" },
+            { "do": "highlight", "target": { "role": "heading", "name": "Gestión", "level": 2 }, "ms": 1800, "zoom": 1.25 }
+          ]
+        },
+        {
+          "key": "s04", "step": "Pasar a En gestión",
+          "narration": "Cuando empiezas a trabajar el caso, ábrelo en Más acciones y elige Pasar a En gestión. Así el equipo sabe que ya hubo un primer contacto.",
+          "actions": [
+            { "do": "scrollTop" },
+            { "do": "click", "target": { "role": "button", "name": "Más acciones" } },
+            { "do": "click", "target": { "role": "button", "name": "Pasar a En gestión" } },
+            { "do": "assertText", "target": { "css": "main" }, "pattern": "En gestión" },
+            { "do": "highlight", "target": { "css": "main h1" }, "ms": 1800 }
+          ]
+        },
+        {
+          "key": "s05", "step": "Agregar una nota interna",
+          "narration": "Registra lo conversado en una nota interna. Las notas solo las ve el equipo; evita escribir datos personales sensibles.",
+          "actions": [
+            { "do": "type", "target": { "role": "textbox", "name": "Nueva nota *" }, "text": "Prefiere salida temprano. Enviar opciones por WhatsApp mañana." },
+            { "do": "click", "target": { "role": "button", "name": "Agregar nota" } },
+            { "do": "assertText", "target": { "css": "main" }, "pattern": "Prefiere salida temprano" }
+          ],
+          "callout": { "kind": "tip", "text": "Las notas no se pueden editar ni borrar: escribe hechos y próximos pasos." }
+        },
+        {
+          "key": "s06", "step": "Descartar otra solicitud",
+          "narration": "Si un caso no va a continuar, descártalo. Vuelve a la bandeja, abre la solicitud y busca Descartar en la zona de peligro.",
+          "actions": [
+            { "do": "scrollTop" },
+            { "do": "click", "target": { "role": "link", "name": "Volver a solicitudes" } },
+            { "do": "select", "target": { "role": "combobox", "name": "Responsable" }, "option": "Todos" },
+            { "do": "click", "target": { "role": "link", "name": "{{vars.discardRef}}" } },
+            { "do": "waitFor", "target": { "role": "heading", "level": 1, "name": "{{vars.discardRef}}" } },
+            { "do": "scrollTo", "target": { "role": "button", "name": "Descartar…" } },
+            { "do": "click", "target": { "role": "button", "name": "Descartar…" } }
+          ]
+        },
+        {
+          "key": "s07", "step": "Indicar el motivo",
+          "narration": "El motivo es obligatorio y queda en el historial. Escríbelo y confirma con Descartar solicitud. La solicitud queda cerrada y ya no admite pre‑reservas.",
+          "actions": [
+            { "do": "type", "target": { "role": "textbox", "name": "Motivo del descarte *" }, "text": "El cliente decidió viajar en otra fecha." },
+            { "do": "click", "target": { "role": "button", "name": "Descartar solicitud" } },
+            { "do": "scrollTop" },
+            { "do": "assertText", "target": { "css": "main" }, "pattern": "Descartada" },
+            { "do": "highlight", "target": { "css": "main h1" }, "ms": 2200, "zoom": 1.25 }
+          ],
+          "callout": { "kind": "warning", "text": "Descartar no se puede deshacer." }
+        }
+      ]
+    },
+    {
+      "key": "summary", "type": "summary", "eyebrow": "Resumen", "heading": "Recuerda",
+      "bullets": ["Filtra por Sin asignar para ver casos nuevos", "Asígnate antes de contactar al cliente", "Pasa a En gestión al primer contacto", "Descarta siempre con un motivo claro"],
+      "narration": "Recuerda: revisa los casos sin asignar, asígnate antes de contactar al cliente, marca En gestión al primer contacto y descarta siempre con un motivo claro."
+    },
+    { "key": "outro", "type": "outro", "next": "Siguiente: Directorio y ficha de clientes", "narration": "En el siguiente tutorial verás el directorio de clientes. Gracias por tu atención." }
+  ]
+}

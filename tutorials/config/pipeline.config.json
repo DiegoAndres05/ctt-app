@@ -1,0 +1,73 @@
+{
+  "product": {
+    "name": "CTTAdmin",
+    "tagline": "Academia de uso del panel",
+    "systemVersionFrom": "../package.json"
+  },
+  "app": {
+    "baseUrl": "http://localhost:4300",
+    "allowedHosts": [
+      "localhost",
+      "127.0.0.1"
+    ],
+    "locale": "es-CO",
+    "timezoneId": "America/Bogota"
+  },
+  "accounts": {
+    "admin": "admin@academia-demo.test",
+    "operator": "operador@academia-demo.test",
+    "agent": "agente@academia-demo.test",
+    "passwordEnv": "TUTORIALS_DEMO_PASSWORD",
+    "passwordSource": "fixtures/academy-tenant.sql",
+    "names": {
+      "admin": "Andrea Morales",
+      "operator": "Carlos Méndez",
+      "agent": "Lucía Herrera"
+    }
+  },
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "crf": 18,
+    "x264Preset": "medium",
+    "renderConcurrency": 4,
+    "burnInCaptions": true
+  },
+  "recording": {
+    "jpegQuality": 92,
+    "typingDelayMs": 65,
+    "cursorStepMs": 16,
+    "cursorSpeedPxPerSec": 1400,
+    "segmentGapMs": 450
+  },
+  "tts": {
+    "engine": "macos-say",
+    "voice": "Paulina",
+    "rate": 172,
+    "sampleRate": 48000,
+    "lexicon": {
+      "CTTAdmin": "C T T Admin",
+      "SOL-": "SOL ",
+      "WhatsApp": "uatsap",
+      "pre-reserva": "prerreserva",
+      "pre-reservas": "prerreservas"
+    },
+    "external": {
+      "enabled": false,
+      "note": "Servicios TTS externos (p. ej. ElevenLabs, Azure) solo con autorización explícita: generan costos."
+    }
+  },
+  "brand": {
+    "primary": "#0f766e",
+    "primaryDark": "#134e4a",
+    "primarySoft": "#ccfbf1",
+    "accent": "#5eead4",
+    "text": "#1e293b",
+    "muted": "#64748b",
+    "bg": "#f8f9fd",
+    "surface": "#ffffff",
+    "warning": "#c2410c",
+    "fontFamily": "system-ui, -apple-system, 'Helvetica Neue', sans-serif"
+  }
+}

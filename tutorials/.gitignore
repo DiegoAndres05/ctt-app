@@ -1,0 +1,15 @@
+# Heavy or regenerable media: not committed by default (see README «Qué se versiona»).
+node_modules/
+recordings/
+audio/
+output/
+thumbnails/
+remotion/public/
+reports/*/frames/
+reports/*/contact-sheet.jpg
+reports/discovery/*/
+.persona-index
+logs/
+.auth/
+reports/probe/
+storyboards/_test/

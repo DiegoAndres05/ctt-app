@@ -1,0 +1,291 @@
+{
+  "id": "CAT-02",
+  "module": "catalog-pricing",
+  "category": "Configuración",
+  "title": "Gestionar alojamientos",
+  "subtitle": "Tipo de inmueble, ubicación, ocupación y tarifa por noche",
+  "role": "operator",
+  "roleLabel": "Operador o Administrador",
+  "startPath": "/dashboard",
+  "scenes": [
+    {
+      "key": "cover",
+      "type": "cover",
+      "durationSec": 4
+    },
+    {
+      "key": "intro",
+      "type": "card",
+      "eyebrow": "Introducción",
+      "heading": "Alojamientos con sus propias reglas",
+      "body": "Además de los datos comunes del catálogo, un alojamiento tiene tipo de inmueble, ubicación, horarios de entrada y salida y ocupación máxima.",
+      "narration": "Los alojamientos funcionan como las experiencias, pero con datos propios: el tipo de inmueble, la ubicación, los horarios de entrada y salida y la ocupación máxima. Normalmente se cobran por noche."
+    },
+    {
+      "key": "objective",
+      "type": "objective",
+      "eyebrow": "Objetivo",
+      "heading": "Lo que aprenderás",
+      "bullets": [
+        "Crear un alojamiento",
+        "Completar sus detalles operativos",
+        "Definir una tarifa por noche",
+        "Activarlo para cotizar"
+      ],
+      "narration": "Vas a crear un alojamiento, completar sus datos operativos, definir su tarifa por noche y activarlo."
+    },
+    {
+      "key": "demo",
+      "type": "demo",
+      "segments": [
+        {
+          "key": "s01",
+          "step": "Nuevo alojamiento",
+          "narration": "En CMS Turístico, abre Alojamientos y pulsa Nuevo alojamiento.",
+          "actions": [
+            {
+              "do": "ensureVisible",
+              "target": {
+                "role": "link",
+                "name": "Alojamientos",
+                "within": "nav"
+              },
+              "toggle": {
+                "role": "button",
+                "name": "CMS Turístico",
+                "within": "nav"
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "link",
+                "name": "Alojamientos",
+                "within": "nav"
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "link",
+                "name": "Nuevo alojamiento"
+              }
+            },
+            {
+              "do": "waitFor",
+              "target": {
+                "role": "heading",
+                "name": "Nuevo alojamiento",
+                "level": 1
+              }
+            }
+          ]
+        },
+        {
+          "key": "s02",
+          "step": "Datos básicos",
+          "narration": "Escribe el nombre interno del alojamiento y, si quieres, una nota para el equipo.",
+          "actions": [
+            {
+              "do": "type",
+              "target": {
+                "role": "textbox",
+                "name": "Nombre *"
+              },
+              "text": "Posada Brisa Marina {{persona.last}}"
+            },
+            {
+              "do": "type",
+              "target": {
+                "role": "textbox",
+                "name": "Descripción interna"
+              },
+              "text": "Confirmar disponibilidad con 48 horas de antelación."
+            }
+          ]
+        },
+        {
+          "key": "s03",
+          "step": "Detalles operativos",
+          "narration": "El tipo de inmueble y la ubicación son obligatorios. También puedes indicar los horarios de entrada y salida, y la ocupación máxima.",
+          "actions": [
+            {
+              "do": "type",
+              "target": {
+                "role": "textbox",
+                "name": "Tipo de inmueble *"
+              },
+              "text": "Posada"
+            },
+            {
+              "do": "type",
+              "target": {
+                "role": "textbox",
+                "name": "Ubicación *"
+              },
+              "text": "Barú"
+            },
+            {
+              "do": "highlight",
+              "target": {
+                "role": "textbox",
+                "name": "Check-in"
+              },
+              "ms": 1400
+            },
+            {
+              "do": "type",
+              "target": {
+                "role": "spinbutton",
+                "name": "Ocupación máxima"
+              },
+              "text": "4",
+              "clear": true
+            }
+          ]
+        },
+        {
+          "key": "s04",
+          "step": "Guardar borrador",
+          "narration": "Guarda el borrador. El contenido público en dos idiomas se completa igual que en una experiencia.",
+          "actions": [
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Guardar borrador"
+              }
+            },
+            {
+              "do": "waitForUrl",
+              "pattern": "^/cms/accommodations/[0-9a-f-]{36}$"
+            },
+            {
+              "do": "waitFor",
+              "target": {
+                "role": "button",
+                "name": "Guardar tarifa"
+              }
+            }
+          ]
+        },
+        {
+          "key": "s05",
+          "step": "Tarifa por noche",
+          "narration": "En la sección de precios elige el tipo de cobro Por noche, escribe el monto y guarda la tarifa.",
+          "actions": [
+            {
+              "do": "scrollTo",
+              "target": {
+                "role": "heading",
+                "name": "Definir o versionar tarifa",
+                "level": 3
+              },
+              "block": "start"
+            },
+            {
+              "do": "select",
+              "target": {
+                "role": "combobox",
+                "name": "Tipo de cobro"
+              },
+              "option": "Por noche"
+            },
+            {
+              "do": "type",
+              "target": {
+                "role": "spinbutton",
+                "name": "Monto"
+              },
+              "text": "380000",
+              "clear": true
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Guardar tarifa"
+              }
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            }
+          ],
+          "callout": {
+            "kind": "tip",
+            "text": "Usa «Precio de temporada» para fechas de alta demanda."
+          }
+        },
+        {
+          "key": "s06",
+          "step": "Activar",
+          "narration": "Activa el alojamiento para que el equipo pueda incluirlo en pre-reservas y paquetes.",
+          "actions": [
+            {
+              "do": "scrollTo",
+              "target": {
+                "role": "combobox",
+                "name": "Estado comercial"
+              }
+            },
+            {
+              "do": "select",
+              "target": {
+                "role": "combobox",
+                "name": "Estado comercial"
+              },
+              "option": "Activo"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Actualizar estado"
+              }
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "assertText",
+              "target": {
+                "css": "main"
+              },
+              "pattern": "El producto está activo"
+            },
+            {
+              "do": "highlight",
+              "target": {
+                "role": "heading",
+                "name": "Publicación",
+                "level": 2
+              },
+              "ms": 2200
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "summary",
+      "type": "summary",
+      "eyebrow": "Resumen",
+      "heading": "Recuerda",
+      "bullets": [
+        "Tipo de inmueble y ubicación son obligatorios",
+        "Indica horarios y ocupación máxima",
+        "Los alojamientos suelen cobrarse por noche",
+        "Activa solo con tarifa vigente"
+      ],
+      "narration": "Recuerda: el tipo de inmueble y la ubicación son obligatorios, indica horarios y ocupación, cobra por noche y activa el alojamiento solo cuando tenga tarifa vigente."
+    },
+    {
+      "key": "outro",
+      "type": "outro",
+      "next": "Siguiente: Armar un paquete turístico",
+      "narration": "En el siguiente tutorial armarás un paquete turístico. Gracias por tu atención."
+    }
+  ]
+}

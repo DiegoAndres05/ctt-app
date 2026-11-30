@@ -1,0 +1,456 @@
+{
+  "id": "ERR-01",
+  "module": "transversal",
+  "category": "Resolución de errores frecuentes",
+  "title": "Errores frecuentes y cómo resolverlos",
+  "subtitle": "Campos obligatorios, permisos, cambios sin guardar, cotización no elegible y pagos",
+  "role": "agent",
+  "roleLabel": "Cualquier colaborador",
+  "setup": [
+    {
+      "flow": "createRequest"
+    },
+    {
+      "flow": "createPreReservation"
+    },
+    {
+      "flow": "verifyAvailable"
+    },
+    {
+      "flow": "createQuotation"
+    },
+    {
+      "flow": "issueQuotation"
+    },
+    {
+      "flow": "acceptQuotation"
+    },
+    {
+      "flow": "createRequest",
+      "with": {
+        "product": "Clase de cocina caribeña"
+      }
+    },
+    {
+      "flow": "createPreReservation",
+      "with": {
+        "product": "Clase de cocina caribeña",
+        "provider": "Casa Sabores"
+      }
+    }
+  ],
+  "startPath": "/sales/requests/new",
+  "scenes": [
+    {
+      "key": "cover",
+      "type": "cover",
+      "durationSec": 4
+    },
+    {
+      "key": "intro",
+      "type": "card",
+      "eyebrow": "Introducción",
+      "heading": "Un mensaje de error es una pista",
+      "body": "La mayoría de los errores del panel indican un dato que falta, un paso previo pendiente o una acción que tu rol no permite.",
+      "narration": "Cuando el panel no te deja avanzar, casi siempre es por una de tres razones: falta un dato, falta un paso previo o tu rol no permite esa acción. Veamos los casos más frecuentes y cómo resolverlos."
+    },
+    {
+      "key": "objective",
+      "type": "objective",
+      "eyebrow": "Objetivo",
+      "heading": "Lo que aprenderás",
+      "bullets": [
+        "Campos obligatorios en los formularios",
+        "Salir con cambios sin guardar",
+        "Pantallas sin permiso para tu rol",
+        "Cotizar antes de verificar",
+        "Confirmar una reserva sin referencia de pago"
+      ],
+      "narration": "Recorreremos cinco situaciones reales: campos obligatorios, cambios sin guardar, acceso sin permiso, cotización no elegible y confirmación sin referencia de pago."
+    },
+    {
+      "key": "demo",
+      "type": "demo",
+      "segments": [
+        {
+          "key": "s01",
+          "step": "Campos obligatorios",
+          "narration": "Si guardas un formulario incompleto, cada sección marca en rojo lo que falta. Completa esos campos y vuelve a guardar.",
+          "actions": [
+            {
+              "do": "scrollTo",
+              "target": {
+                "role": "button",
+                "name": "Guardar solicitud"
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Guardar solicitud"
+              }
+            },
+            {
+              "do": "scrollTo",
+              "target": {
+                "role": "heading",
+                "name": "Cliente",
+                "level": 2
+              },
+              "block": "start"
+            },
+            {
+              "do": "highlight",
+              "target": {
+                "css": "main .field-error",
+                "nth": 0
+              },
+              "ms": 2400,
+              "zoom": 1.25
+            }
+          ]
+        },
+        {
+          "key": "s02",
+          "step": "Cambios sin guardar",
+          "narration": "Si escribiste algo y sales de la pantalla, el panel te pregunta antes de descartar. Elige Seguir editando para no perder tu trabajo.",
+          "actions": [
+            {
+              "do": "type",
+              "target": {
+                "label": "Nombre",
+                "exact": true
+              },
+              "text": "Sara"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "link",
+                "name": "Dashboard",
+                "within": "nav"
+              }
+            },
+            {
+              "do": "waitFor",
+              "target": {
+                "role": "dialog",
+                "name": "¿Salir sin guardar?"
+              }
+            },
+            {
+              "do": "highlight",
+              "target": {
+                "role": "dialog",
+                "name": "¿Salir sin guardar?"
+              },
+              "ms": 2000
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Salir sin guardar"
+              }
+            }
+          ]
+        },
+        {
+          "key": "s03",
+          "step": "Sin permiso",
+          "narration": "Si abres una sección que tu rol no permite, por ejemplo Usuarios siendo agente, el panel te devuelve al Dashboard. Pide a un administrador el rol adecuado si lo necesitas.",
+          "actions": [
+            {
+              "do": "goto",
+              "path": "/settings/users"
+            },
+            {
+              "do": "waitForUrl",
+              "pattern": "^/dashboard"
+            },
+            {
+              "do": "assertUrl",
+              "pattern": "^/dashboard"
+            },
+            {
+              "do": "highlight",
+              "target": {
+                "css": "main h1"
+              },
+              "ms": 2000
+            }
+          ],
+          "callout": {
+            "kind": "info",
+            "text": "Además de ocultar la pantalla, la base de datos rechaza la operación."
+          }
+        },
+        {
+          "key": "s04",
+          "step": "Cotización no elegible",
+          "narration": "Si una pre-reserva todavía no está totalmente verificada, no aparece para cotizar. En su detalle verás el motivo. Espera a que operación verifique la disponibilidad.",
+          "actions": [
+            {
+              "do": "goto",
+              "path": "{{vars.preUrl}}"
+            },
+            {
+              "do": "scrollTo",
+              "target": {
+                "role": "heading",
+                "name": "Cotizaciones",
+                "level": 2
+              },
+              "block": "start"
+            },
+            {
+              "do": "highlight",
+              "target": {
+                "text": "No elegible para cotizar",
+                "exact": false
+              },
+              "ms": 2600,
+              "zoom": 1.3
+            }
+          ]
+        },
+        {
+          "key": "s05",
+          "step": "Pago sin referencia",
+          "narration": "Al confirmar una reserva sin la referencia de la transferencia, el panel responde Revisa los datos ingresados. Escribe la referencia, revisa que cada pasajero tenga documento y vuelve a confirmar.",
+          "actions": [
+            {
+              "do": "goto",
+              "path": "{{vars.quoteUrl}}"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "link",
+                "name": "Confirmar reserva"
+              }
+            },
+            {
+              "do": "waitFor",
+              "target": {
+                "role": "spinbutton",
+                "name": "Monto del depósito (COP) *"
+              }
+            },
+            {
+              "do": "fill",
+              "target": {
+                "inGroup": "Pasajero 1",
+                "role": "textbox",
+                "name": "Nombre"
+              },
+              "value": "{{persona.first}}"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "inGroup": "Pasajero 1",
+                "role": "textbox",
+                "name": "Apellido"
+              },
+              "value": "{{persona.last}}"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "inGroup": "Pasajero 1",
+                "role": "textbox",
+                "name": "Número"
+              },
+              "value": "DEMO-0001"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "inGroup": "Pasajero 2",
+                "role": "textbox",
+                "name": "Nombre"
+              },
+              "value": "Andrea"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "inGroup": "Pasajero 2",
+                "role": "textbox",
+                "name": "Apellido"
+              },
+              "value": "{{persona.last}}"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "inGroup": "Pasajero 2",
+                "role": "textbox",
+                "name": "Número"
+              },
+              "value": "DEMO-0002"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Confirmar reserva"
+              }
+            },
+            {
+              "do": "waitFor",
+              "target": {
+                "text": "Revisa los datos ingresados",
+                "exact": false
+              }
+            },
+            {
+              "do": "highlight",
+              "target": {
+                "text": "Revisa los datos ingresados",
+                "exact": false
+              },
+              "ms": 2400,
+              "zoom": 1.25
+            }
+          ],
+          "callout": {
+            "kind": "warning",
+            "text": "La referencia de pago y el documento de cada pasajero son obligatorios aunque el formulario no los marque."
+          }
+        },
+        {
+          "key": "s06",
+          "step": "Corregir y confirmar",
+          "narration": "El formulario se cierra tras el error, así que vuelve a abrir la confirmación, completa los pasajeros, agrega la referencia y confirma. Ahora la reserva se crea sin problema.",
+          "actions": [
+            {
+              "do": "goto",
+              "path": "{{vars.quoteUrl}}"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "link",
+                "name": "Confirmar reserva"
+              }
+            },
+            {
+              "do": "waitFor",
+              "target": {
+                "role": "spinbutton",
+                "name": "Monto del depósito (COP) *"
+              }
+            },
+            {
+              "do": "fill",
+              "target": {
+                "inGroup": "Pasajero 1",
+                "role": "textbox",
+                "name": "Nombre"
+              },
+              "value": "{{persona.first}}"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "inGroup": "Pasajero 1",
+                "role": "textbox",
+                "name": "Apellido"
+              },
+              "value": "{{persona.last}}"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "inGroup": "Pasajero 1",
+                "role": "textbox",
+                "name": "Número"
+              },
+              "value": "DEMO-0001"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "inGroup": "Pasajero 2",
+                "role": "textbox",
+                "name": "Nombre"
+              },
+              "value": "Andrea"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "inGroup": "Pasajero 2",
+                "role": "textbox",
+                "name": "Apellido"
+              },
+              "value": "{{persona.last}}"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "inGroup": "Pasajero 2",
+                "role": "textbox",
+                "name": "Número"
+              },
+              "value": "DEMO-0002"
+            },
+            {
+              "do": "type",
+              "target": {
+                "role": "textbox",
+                "name": "Referencia de transferencia"
+              },
+              "text": "TRF-DEMO-{{vars.preRef}}"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Confirmar reserva"
+              }
+            },
+            {
+              "do": "waitFor",
+              "target": {
+                "text": "confirmada. El voucher se muestra una sola vez.",
+                "exact": false
+              }
+            },
+            {
+              "do": "highlight",
+              "target": {
+                "text": "confirmada. El voucher se muestra una sola vez.",
+                "exact": false
+              },
+              "ms": 2200
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "summary",
+      "type": "summary",
+      "eyebrow": "Resumen",
+      "heading": "Recuerda",
+      "bullets": [
+        "Rojo: falta un dato obligatorio",
+        "Antes de salir, guarda o confirma",
+        "Sin permiso: vuelves al Dashboard",
+        "Solo se cotiza lo totalmente verificado",
+        "Reserva: referencia y documentos completos"
+      ],
+      "narration": "En resumen: los avisos en rojo señalan datos faltantes, guarda antes de salir, si vuelves al Dashboard es por permisos, solo se cotiza lo verificado y una reserva necesita la referencia de pago y los documentos completos."
+    },
+    {
+      "key": "outro",
+      "type": "outro",
+      "next": "Academia CTTAdmin",
+      "narration": "Con esto completas la academia. Gracias por tu atención."
+    }
+  ]
+}

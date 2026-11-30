@@ -1,0 +1,147 @@
+1
+00:00:04,600 --> 00:00:07,369
+En este tutorial seguimos un caso completo:
+
+2
+00:00:07,369 --> 00:00:11,942
+desde que el cliente nos escribe
+hasta que su reserva queda confirmada.
+
+3
+00:00:11,942 --> 00:00:16,386
+Lo hacemos con una cuenta de
+administrador para ver todas las etapas;
+
+4
+00:00:16,386 --> 00:00:18,962
+en el día a día, cada rol hace su parte.
+
+5
+00:00:20,462 --> 00:00:25,667
+Verás cómo se encadenan las seis etapas,
+qué habilita cada una y cómo el recorrido
+
+6
+00:00:25,667 --> 00:00:28,079
+del caso te muestra en qué punto está.
+
+7
+00:00:29,889 --> 00:00:30,572
+Etapa uno:
+
+8
+00:00:30,572 --> 00:00:32,759
+el agente registra la solicitud.
+
+9
+00:00:32,759 --> 00:00:37,680
+El cliente llegó por WhatsApp y quiere
+un día de playa para dos adultos.
+
+10
+00:00:44,554 --> 00:00:45,210
+Etapa dos:
+
+11
+00:00:45,210 --> 00:00:50,462
+con el servicio claro, se crea la pre-reserva
+con su proveedor y el operador que
+
+12
+00:00:50,462 --> 00:00:51,184
+verificará.
+
+13
+00:00:52,469 --> 00:00:53,196
+Etapa tres:
+
+14
+00:00:53,196 --> 00:00:58,417
+operación confirma con el proveedor y
+registra que el servicio está disponible.
+
+15
+00:00:58,417 --> 00:01:01,259
+La pre-reserva queda totalmente verificada.
+
+16
+00:01:03,336 --> 00:01:04,178
+Etapa cuatro:
+
+17
+00:01:04,178 --> 00:01:08,584
+el agente crea la cotización con
+los precios del sistema y la emite.
+
+18
+00:01:08,584 --> 00:01:12,277
+El enlace para el cliente
+aparece difuminado en el video.
+
+19
+00:01:12,727 --> 00:01:13,642
+Etapa cinco:
+
+20
+00:01:13,642 --> 00:01:15,015
+el cliente acepta.
+
+21
+00:01:15,015 --> 00:01:19,514
+Si respondió por WhatsApp, el
+agente registra la respuesta;
+
+22
+00:01:19,514 --> 00:01:22,794
+si usó el enlace, la aceptación llega sola.
+
+23
+00:01:23,244 --> 00:01:24,032
+Etapa seis:
+
+24
+00:01:24,032 --> 00:01:29,909
+con el abono recibido, se confirma la
+reserva registrando el pago y los pasajeros.
+
+25
+00:01:37,062 --> 00:01:40,246
+El recorrido del caso
+enlaza las seis etapas:
+
+26
+00:01:40,246 --> 00:01:45,623
+solicitud, pre-reserva verificada,
+cotización aceptada y reserva confirmada.
+
+27
+00:01:45,623 --> 00:01:49,869
+Desde aquí, operación sigue con
+los proveedores y los pagos.
+
+28
+00:01:52,524 --> 00:01:53,332
+En resumen:
+
+29
+00:01:53,332 --> 00:01:58,547
+solicitud, pre-reserva, verificación,
+cotización, aceptación y reserva.
+
+30
+00:01:58,547 --> 00:02:04,569
+Cada etapa habilita la siguiente y el
+recorrido del caso te muestra siempre en qué
+
+31
+00:02:04,569 --> 00:02:05,377
+punto está.
+
+32
+00:02:06,877 --> 00:02:11,554
+En el siguiente tutorial verás cómo
+resolver los errores más frecuentes.
+
+33
+00:02:11,554 --> 00:02:13,113
+Gracias por tu atención.

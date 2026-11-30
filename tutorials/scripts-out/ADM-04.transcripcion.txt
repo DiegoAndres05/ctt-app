@@ -1,0 +1,13 @@
+Las condiciones comerciales, como la vigencia, las formas de pago o la política de cancelación, deben ser las mismas en todas las propuestas. Por eso la agencia tiene una plantilla que se copia en cada cotización nueva.
+
+Verás dónde se edita la plantilla, qué incluir, cómo guardarla y a qué cotizaciones se aplica.
+
+En Configuración, abre Condiciones de cotización.
+
+Escribe las condiciones por defecto: vigencia, formas de pago, políticas de cancelación y lo que el cliente debe aceptar.
+
+Pulsa Guardar plantilla. A partir de ahora, cada cotización nueva empezará con este texto.
+
+En resumen: el administrador mantiene la plantilla, que debe incluir vigencia, pagos y cancelación; se aplica a las cotizaciones nuevas y las emitidas conservan su texto original.
+
+Gracias por tu atención.

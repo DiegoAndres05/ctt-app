@@ -1,0 +1,92 @@
+{
+  "id": "OP-03",
+  "module": "customer-requests",
+  "category": "Gestión operativa",
+  "title": "Directorio y ficha de clientes",
+  "subtitle": "Buscar, actualizar datos y revisar el historial",
+  "role": "agent",
+  "roleLabel": "Agente, Operador o Administrador",
+  "setup": [ { "flow": "createRequest", "with": { "product": "Atardecer en velero" } } ],
+  "startPath": "/dashboard",
+  "scenes": [
+    { "key": "cover", "type": "cover", "durationSec": 4 },
+    {
+      "key": "intro", "type": "card", "eyebrow": "Introducción",
+      "heading": "Un solo perfil por viajero",
+      "body": "El panel crea el perfil del cliente con su primera solicitud y lo reutiliza en las siguientes.",
+      "narration": "Cada viajero tiene un único perfil en tu agencia. Ahí se reúnen sus datos de contacto, su documento y todas sus solicitudes, para que nadie tenga que volver a preguntar lo mismo."
+    },
+    {
+      "key": "objective", "type": "objective", "eyebrow": "Objetivo", "heading": "Lo que aprenderás",
+      "bullets": ["Encontrar un cliente en el directorio", "Actualizar su teléfono y documento", "Revisar su historial de solicitudes", "Saber quién puede anonimizar datos"],
+      "narration": "Aprenderás a buscar un cliente, corregir sus datos, consultar su historial y entender cómo se protege su privacidad."
+    },
+    {
+      "key": "demo", "type": "demo",
+      "segments": [
+        {
+          "key": "s01", "step": "Abrir Clientes",
+          "narration": "En el menú Comercial, abre Clientes. El directorio muestra el correo, el teléfono y cuántas solicitudes tiene cada persona.",
+          "actions": [
+            { "do": "ensureVisible", "target": { "role": "link", "name": "Clientes", "within": "nav" }, "toggle": { "role": "button", "name": "Comercial", "within": "nav" } },
+            { "do": "click", "target": { "role": "link", "name": "Clientes", "within": "nav" } },
+            { "do": "waitFor", "target": { "role": "heading", "name": "Clientes", "level": 1 } },
+            { "do": "highlight", "target": { "css": "main table" }, "ms": 2400 }
+          ]
+        },
+        {
+          "key": "s02", "step": "Buscar al cliente",
+          "narration": "Escribe parte del nombre, del correo o del teléfono en el buscador y abre su ficha.",
+          "actions": [
+            { "do": "type", "target": { "role": "searchbox", "name": "Buscar" }, "text": "{{persona.last}}" },
+            { "do": "wait", "ms": 900 },
+            { "do": "click", "target": { "role": "link", "name": "{{persona.first}} {{persona.last}}" } },
+            { "do": "waitFor", "target": { "role": "heading", "level": 1, "name": "{{persona.first}} {{persona.last}}" } }
+          ]
+        },
+        {
+          "key": "s03", "step": "Actualizar el contacto",
+          "narration": "Corrige los datos que cambiaron. Por ejemplo, el cliente nos dio un nuevo número de teléfono. Necesitas al menos un correo o un teléfono.",
+          "actions": [
+            { "do": "type", "target": { "role": "textbox", "name": "Teléfono" }, "text": "3005559876", "clear": true }
+          ]
+        },
+        {
+          "key": "s04", "step": "Registrar el documento",
+          "narration": "Si ya tienes su documento, elige el tipo y escribe el número. Luego pulsa Guardar cambios.",
+          "actions": [
+            { "do": "select", "target": { "role": "combobox", "name": "Tipo" }, "option": "Pasaporte" },
+            { "do": "type", "target": { "role": "textbox", "name": "Número" }, "text": "DEMO-PA-1234" },
+            { "do": "click", "target": { "role": "button", "name": "Guardar cambios" } },
+            { "do": "wait", "ms": 900 },
+            { "do": "assertValue", "target": { "role": "textbox", "name": "Teléfono" }, "pattern": "^\\+573005559876$" },
+            { "do": "highlight", "target": { "role": "textbox", "name": "Teléfono" }, "ms": 2200, "zoom": 1.3 }
+          ],
+          "callout": { "kind": "info", "text": "El panel guarda el teléfono en formato internacional (+57…)." }
+        },
+        {
+          "key": "s05", "step": "Revisar el historial",
+          "narration": "Más abajo está el historial con todas sus solicitudes. Desde aquí también puedes crear una nueva solicitud para este cliente sin volver a escribir sus datos.",
+          "actions": [
+            { "do": "scrollTo", "target": { "role": "heading", "name": "Historial de solicitudes", "level": 2 }, "block": "start" },
+            { "do": "highlight", "target": { "role": "link", "name": "Nueva solicitud para este cliente" }, "ms": 2600 }
+          ]
+        },
+        {
+          "key": "s06", "step": "Privacidad",
+          "narration": "Si un cliente pide borrar sus datos, un administrador puede anonimizarlo. Se eliminan su nombre y contacto, pero se conserva el historial comercial.",
+          "actions": [
+            { "do": "wait", "ms": 600 }
+          ],
+          "callout": { "kind": "warning", "text": "Anonimizar es exclusivo del rol Administrador y no se puede deshacer." }
+        }
+      ]
+    },
+    {
+      "key": "summary", "type": "summary", "eyebrow": "Resumen", "heading": "Recuerda",
+      "bullets": ["Busca por nombre, correo o teléfono", "Mantén al menos un contacto actualizado", "El historial reúne todas sus solicitudes", "La anonimización la hace un administrador"],
+      "narration": "En resumen: busca al cliente por cualquiera de sus datos, mantén su contacto al día, revisa su historial antes de llamar y pide a un administrador la anonimización cuando corresponda."
+    },
+    { "key": "outro", "type": "outro", "next": "Siguiente: Convertir una solicitud en pre‑reserva", "narration": "En el siguiente tutorial convertirás una solicitud en pre‑reserva. Gracias por tu atención." }
+  ]
+}

@@ -1,0 +1,21 @@
+La bandeja de solicitudes es el punto de partida del trabajo comercial. Mantenerla ordenada evita que un cliente quede sin respuesta y le da contexto a todo el equipo.
+
+Vas a filtrar la bandeja, tomar una solicitud sin responsable, avanzarla, dejar una nota interna y descartar otra que ya no sigue.
+
+Usa los filtros de la parte superior. Por ejemplo, Estado Recibida y Responsable Sin asignar muestran los casos nuevos que nadie ha tomado.
+
+Abre la solicitud desde su referencia. Verás el resumen del viaje, los intereses del cliente y el recorrido del caso.
+
+En el panel Gestión, pulsa Asignarme. Desde ahora eres la persona responsable y el caso aparece en tus filtros de Mías.
+
+Cuando empiezas a trabajar el caso, ábrelo en Más acciones y elige Pasar a En gestión. Así el equipo sabe que ya hubo un primer contacto.
+
+Registra lo conversado en una nota interna. Las notas solo las ve el equipo; evita escribir datos personales sensibles.
+
+Si un caso no va a continuar, descártalo. Vuelve a la bandeja, abre la solicitud y busca Descartar en la zona de peligro.
+
+El motivo es obligatorio y queda en el historial. Escríbelo y confirma con Descartar solicitud. La solicitud queda cerrada y ya no admite pre‑reservas.
+
+Recuerda: revisa los casos sin asignar, asígnate antes de contactar al cliente, marca En gestión al primer contacto y descarta siempre con un motivo claro.
+
+En el siguiente tutorial verás el directorio de clientes. Gracias por tu atención.

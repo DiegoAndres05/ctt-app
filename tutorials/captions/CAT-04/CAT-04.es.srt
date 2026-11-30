@@ -1,0 +1,95 @@
+1
+00:00:04,600 --> 00:00:09,458
+Los adicionales son extras que el cliente
+puede sumar a un servicio, como un
+
+2
+00:00:09,458 --> 00:00:10,801
+traslado o un seguro.
+
+3
+00:00:10,801 --> 00:00:15,467
+Las categorías internas ayudan al
+equipo a ordenar y filtrar el catálogo.
+
+4
+00:00:16,967 --> 00:00:21,739
+Aprenderás a crear un adicional y una
+categoría interna desde los Ajustes del
+
+5
+00:00:21,739 --> 00:00:22,297
+catálogo.
+
+6
+00:00:24,114 --> 00:00:27,231
+En CMS Turístico, abre Ajustes del catálogo.
+
+7
+00:00:27,231 --> 00:00:32,614
+Arriba están los ajustes del sitio
+público y abajo los del catálogo interno.
+
+8
+00:00:33,066 --> 00:00:35,668
+Abre Adicionales y pulsa Nuevo adicional.
+
+9
+00:00:36,479 --> 00:00:42,101
+Escribe el nombre y la descripción, elige
+si se cobra por persona, por unidad o por
+
+10
+00:00:42,101 --> 00:00:43,388
+servicio, y guarda.
+
+11
+00:00:48,226 --> 00:00:51,796
+Ahora vuelve a los ajustes
+y abre Categorías internas.
+
+12
+00:00:51,796 --> 00:00:57,084
+Esta taxonomía es solo para el equipo y
+no reemplaza las categorías públicas del
+
+13
+00:00:57,084 --> 00:00:57,480
+sitio.
+
+14
+00:00:57,930 --> 00:01:00,919
+Escribe el nombre de la
+nueva categoría y guarda.
+
+15
+00:01:00,919 --> 00:01:04,700
+Aparecerá en la tabla y como
+opción en el editor de productos.
+
+16
+00:01:07,529 --> 00:01:08,239
+En resumen:
+
+17
+00:01:08,239 --> 00:01:13,530
+los adicionales son extras con su unidad
+de cobro, las categorías internas ordenan
+
+18
+00:01:13,530 --> 00:01:18,950
+el catálogo para el equipo y las categorías
+públicas se gestionan en los ajustes del
+
+19
+00:01:18,950 --> 00:01:19,338
+sitio.
+
+20
+00:01:20,838 --> 00:01:25,530
+En el siguiente tutorial configurarás
+cómo se ve tu catálogo en el sitio.
+
+21
+00:01:25,530 --> 00:01:27,073
+Gracias por tu atención.

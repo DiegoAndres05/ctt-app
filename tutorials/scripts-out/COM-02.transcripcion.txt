@@ -1,0 +1,21 @@
+Después de enviar la propuesta, el cliente puede aceptarla, rechazarla o pedir cambios. Registrar su respuesta mantiene el caso al día y, si pide cambios, te permite crear una versión nueva sin perder la anterior.
+
+Vas a registrar que el cliente pidió cambios, crear la versión dos, ajustar sus textos y emitirla.
+
+Partimos de una cotización emitida, con su vigencia. El cliente nos escribió pidiendo un cambio.
+
+Pulsa Registrar respuesta. Puedes marcarla como aceptada, rechazada o que requiere modificaciones. Queda anotado que la registró el equipo y no el cliente.
+
+Elige Requiere modificaciones y confirma. La cotización sigue emitida, pero el sistema te recuerda crear una versión nueva.
+
+En Más acciones elige Crear nueva versión. La versión actual quedará como superada y la nueva abre como borrador con las tarifas vigentes. El enlace público no cambia.
+
+Ya estás en la versión dos. Actualiza lo que pidió el cliente; aquí dejamos claro en las inclusiones el nuevo horario y guardamos los textos.
+
+Emite la nueva versión. Como el enlace público no cambia, no se muestra uno nuevo: el cliente verá la versión vigente en el mismo enlace que ya tiene.
+
+La versión dos queda emitida y el recorrido del caso lo refleja. Cuando el cliente acepte, registra su respuesta como aceptada para poder confirmar la reserva.
+
+Recapitulemos: registra siempre la respuesta; si el cliente pide cambios, crea una versión nueva; la anterior queda superada y el cliente sigue usando el mismo enlace.
+
+En el siguiente tutorial verás lo que ve tu viajero en la propuesta. Gracias por tu atención.

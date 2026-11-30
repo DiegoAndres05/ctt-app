@@ -1,0 +1,94 @@
+1
+00:00:04,600 --> 00:00:10,157
+Cuando emites una cotización, el viajero
+recibe un enlace privado a su propuesta.
+
+2
+00:00:10,157 --> 00:00:15,165
+Conocer esa página te ayuda a explicarle
+cómo revisarla y cómo aceptarla.
+
+3
+00:00:16,665 --> 00:00:21,267
+Recorreremos la propuesta tal como la ve
+el viajero y haremos la aceptación en
+
+4
+00:00:21,267 --> 00:00:21,620
+línea.
+
+5
+00:00:23,427 --> 00:00:24,937
+Así se ve la propuesta:
+
+6
+00:00:24,937 --> 00:00:29,861
+la referencia de la cotización, la
+versión vigente y el número de viajeros.
+
+7
+00:00:30,313 --> 00:00:35,201
+El itinerario lista cada servicio con
+sus fechas, la cantidad y el precio.
+
+8
+00:00:35,652 --> 00:00:40,798
+Debajo están el desglose con el total y
+las condiciones con la fecha de vigencia.
+
+9
+00:00:40,798 --> 00:00:43,339
+Después de esa fecha la propuesta vence.
+
+10
+00:00:43,789 --> 00:00:48,351
+Al final, el viajero puede aceptar
+la propuesta o indicar que requiere
+
+11
+00:00:48,351 --> 00:00:49,329
+modificaciones.
+
+12
+00:00:49,778 --> 00:00:52,550
+Para aceptar, pulsa Aceptar propuesta.
+
+13
+00:00:52,550 --> 00:00:55,760
+La página muestra el total y pide confirmar.
+
+14
+00:00:56,210 --> 00:01:01,031
+Al confirmar, el sistema revalida la
+propuesta y registra la aceptación.
+
+15
+00:01:01,031 --> 00:01:06,254
+En el panel, la cotización pasa a Aceptada
+y ya se puede confirmar la reserva.
+
+16
+00:01:08,906 --> 00:01:09,687
+En resumen:
+
+17
+00:01:09,687 --> 00:01:15,502
+el viajero abre su propuesta sin cuenta,
+revisa itinerario, total y condiciones, y
+
+18
+00:01:15,502 --> 00:01:17,559
+la acepta antes de que venza.
+
+19
+00:01:17,559 --> 00:01:20,042
+Tú verás la aceptación en el panel.
+
+20
+00:01:21,542 --> 00:01:26,138
+En el siguiente tutorial confirmarás
+la reserva con el abono del cliente.
+
+21
+00:01:26,138 --> 00:01:27,649
+Gracias por tu atención.

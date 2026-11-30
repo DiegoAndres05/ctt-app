@@ -1,0 +1,5 @@
+{
+  "$comment": "Personas 100 % ficticias. Se generan combinando nombre × apellido según un contador persistente (recordings/.persona-index), de modo que cada grabación usa un cliente nuevo y no choca con la unicidad de correo/teléfono por agencia. Dominio .test y teléfonos 300 555 xxxx (rango de demostración).",
+  "firsts": ["Valentina", "Sebastián", "Camila", "Daniel", "Gabriela", "Felipe", "Natalia", "Mateo", "Juliana", "Nicolás", "Sofía", "Tomás", "Mariana", "Samuel", "Laura", "Emilio", "Isabella", "Martín", "Paula", "Joaquín"],
+  "lasts": ["Ríos", "Duarte", "Restrepo", "Paredes", "Montoya", "Arango", "Cárdenas", "Salazar", "Pineda", "Vargas", "Ospina", "Guerrero", "Mejía", "Zuluaga", "Bernal", "Rincón", "Acosta", "Escobar", "Valencia", "Navarro"]
+}

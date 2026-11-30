@@ -6,7 +6,7 @@ const angular = require('angular-eslint');
 const prettier = require('eslint-config-prettier/flat');
 
 module.exports = defineConfig([
-  globalIgnores(['dist/', 'build/', '.angular/', 'node_modules/', 'coverage/', 'supabase/', '*.min.js']),
+  globalIgnores(['dist/', 'build/', '.angular/', 'node_modules/', 'coverage/', 'supabase/', 'tutorials/', '*.min.js']),
   {
     files: ['**/*.ts'],
     extends: [

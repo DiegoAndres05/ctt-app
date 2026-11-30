@@ -1,0 +1,96 @@
+{
+  "id": "ADM-01",
+  "module": "identity-access",
+  "category": "Administración",
+  "title": "Gestionar los usuarios de tu equipo",
+  "subtitle": "Crear colaboradores, cambiar su rol y desactivar accesos",
+  "role": "admin",
+  "roleLabel": "Administrador",
+  "startPath": "/dashboard",
+  "scenes": [
+    { "key": "cover", "type": "cover", "durationSec": 4 },
+    {
+      "key": "intro", "type": "card", "eyebrow": "Introducción",
+      "heading": "Cada persona con su propia cuenta",
+      "body": "Las cuentas son personales: así la auditoría sabe quién hizo cada cosa y puedes retirar un acceso sin afectar a nadie más.",
+      "narration": "Como administrador decides quién entra al panel y con qué rol. Cada persona debe tener su propia cuenta: así la auditoría registra quién hizo cada cambio y puedes retirar un acceso en segundos."
+    },
+    {
+      "key": "objective", "type": "objective", "eyebrow": "Objetivo", "heading": "Lo que aprenderás",
+      "bullets": ["Consultar el equipo", "Crear un colaborador con contraseña temporal", "Cambiar su rol", "Desactivar una cuenta"],
+      "narration": "Aprenderás a consultar el equipo, crear un colaborador, cambiar su rol y desactivar su acceso."
+    },
+    {
+      "key": "demo", "type": "demo",
+      "segments": [
+        {
+          "key": "s01", "step": "Abrir Usuarios",
+          "narration": "En el menú, abre Configuración y luego Usuarios. La tabla muestra el rol, el estado y el último acceso de cada persona.",
+          "actions": [
+            { "do": "ensureVisible", "target": { "role": "link", "name": "Usuarios", "within": "nav" }, "toggle": { "role": "button", "name": "Configuración", "within": "nav" } },
+            { "do": "click", "target": { "role": "link", "name": "Usuarios", "within": "nav" } },
+            { "do": "waitFor", "target": { "role": "heading", "name": "Usuarios", "level": 1 } },
+            { "do": "highlight", "target": { "css": "main table" }, "ms": 2600 }
+          ]
+        },
+        {
+          "key": "s02", "step": "Nuevo colaborador",
+          "narration": "Pulsa Nuevo usuario. Escribe el nombre completo y el correo corporativo de la persona.",
+          "actions": [
+            { "do": "click", "target": { "role": "link", "name": "Nuevo usuario" } },
+            { "do": "waitFor", "target": { "role": "heading", "name": "Nuevo colaborador", "level": 1 } },
+            { "do": "type", "target": { "role": "textbox", "name": "Nombre completo *" }, "text": "{{persona.first}} {{persona.last}}" },
+            { "do": "type", "target": { "role": "textbox", "name": "Correo corporativo *" }, "text": "{{persona.slug}}@academia-demo.test" }
+          ]
+        },
+        {
+          "key": "s03", "step": "Rol y contraseña temporal",
+          "narration": "Elige su rol y define una contraseña temporal de al menos ocho caracteres. Compártela por un canal seguro: la persona deberá cambiarla en su primer ingreso.",
+          "actions": [
+            { "do": "select", "target": { "role": "combobox", "name": "Rol *" }, "option": "Agente" },
+            { "do": "type", "target": { "role": "textbox", "name": "Contraseña temporal *" }, "text": "Temporal-{{persona.phone}}", "secret": true }
+          ],
+          "callout": { "kind": "tip", "text": "Envía la contraseña temporal por un canal distinto al del correo de acceso." }
+        },
+        {
+          "key": "s04", "step": "Crear",
+          "narration": "Pulsa Crear colaborador. Se abre su ficha con los datos de la cuenta y el cambio de contraseña pendiente.",
+          "actions": [
+            { "do": "click", "target": { "role": "button", "name": "Crear colaborador" } },
+            { "do": "waitForUrl", "pattern": "^/settings/users/[0-9a-f-]{36}$" },
+            { "do": "assertText", "target": { "css": "main h1" }, "pattern": "{{persona.first}} {{persona.last}}" },
+            { "do": "highlight", "target": { "role": "heading", "name": "Datos de la cuenta", "level": 2 }, "ms": 2600, "zoom": 1.2 }
+          ]
+        },
+        {
+          "key": "s05", "step": "Cambiar el rol",
+          "narration": "Si sus responsabilidades cambian, elige otro rol y pulsa Cambiar rol. El cambio queda registrado en la auditoría.",
+          "actions": [
+            { "do": "select", "target": { "role": "combobox", "name": "Rol asignado" }, "option": "Operador" },
+            { "do": "click", "target": { "role": "button", "name": "Cambiar rol" } },
+            { "do": "wait", "ms": 1200 },
+            { "do": "highlight", "target": { "role": "combobox", "name": "Rol asignado" }, "ms": 1800, "zoom": 1.25 }
+          ]
+        },
+        {
+          "key": "s06", "step": "Desactivar",
+          "narration": "Cuando alguien deja el equipo, cambia el estado a Inactivo y pulsa Actualizar estado. Pierde el acceso, pero su historial se conserva.",
+          "actions": [
+            { "do": "select", "target": { "role": "combobox", "name": "Estado de la cuenta" }, "option": "Inactivo" },
+            { "do": "click", "target": { "role": "button", "name": "Actualizar estado" } },
+            { "do": "wait", "ms": 1500 },
+            { "do": "reload" },
+            { "do": "assertValue", "target": { "role": "combobox", "name": "Estado de la cuenta" }, "pattern": "inactive|Inactivo" },
+            { "do": "highlight", "target": { "role": "combobox", "name": "Estado de la cuenta" }, "ms": 2200, "zoom": 1.25 }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "summary", "type": "summary", "eyebrow": "Resumen", "heading": "Recuerda",
+      "bullets": ["Una cuenta personal por colaborador", "Contraseña temporal por canal seguro", "El rol define lo que cada quien ve y hace", "Desactiva en lugar de compartir cuentas"],
+      "narration": "Recuerda: una cuenta por persona, contraseña temporal por un canal seguro, el rol adecuado a cada responsabilidad y desactivación inmediata cuando alguien deja el equipo."
+    },
+    { "key": "outro", "type": "outro", "next": "Siguiente: Roles y permisos", "narration": "En el siguiente tutorial revisarás la matriz de roles y permisos. Gracias por tu atención." }
+  ]
+}

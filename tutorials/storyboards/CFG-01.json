@@ -1,0 +1,256 @@
+{
+  "id": "CFG-01",
+  "module": "identity-access",
+  "category": "Configuración",
+  "title": "Conectar tu sitio: clave pública, migración y publicación",
+  "subtitle": "Lo que necesita tu página web para leer el catálogo",
+  "role": "admin",
+  "roleLabel": "Administrador",
+  "startPath": "/dashboard",
+  "scenes": [
+    {
+      "key": "cover",
+      "type": "cover",
+      "durationSec": 4
+    },
+    {
+      "key": "intro",
+      "type": "card",
+      "eyebrow": "Introducción",
+      "heading": "Tu página web habla con el panel",
+      "body": "Una clave pública permite que tu sitio lea el catálogo publicado y envíe solicitudes. No da acceso al panel ni a datos internos.",
+      "narration": "Para que tu página web muestre el catálogo y reciba solicitudes de viajeros, necesita una clave pública de tu agencia. En este tutorial también verás cómo funciona la migración desde un sitio o un blog anterior."
+    },
+    {
+      "key": "objective",
+      "type": "objective",
+      "eyebrow": "Objetivo",
+      "heading": "Lo que aprenderás",
+      "bullets": [
+        "Generar o regenerar la clave pública",
+        "Regenerar o revocar una clave",
+        "Entender la migración del blog",
+        "Leer el modo de publicación del sitio"
+      ],
+      "narration": "Vas a generar la clave pública, entender cuándo regenerarla o revocarla y revisar las pantallas de migración y de publicación del sitio."
+    },
+    {
+      "key": "demo",
+      "type": "demo",
+      "segments": [
+        {
+          "key": "s01",
+          "step": "Clave pública",
+          "narration": "En Ajustes del catálogo, abre Clave pública. Lee el aviso: la clave solo sirve para leer lo publicado y enviar solicitudes.",
+          "actions": [
+            {
+              "do": "goto",
+              "path": "/cms/settings"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "link",
+                "name": "Clave pública"
+              }
+            },
+            {
+              "do": "waitFor",
+              "target": {
+                "role": "heading",
+                "name": "Clave pública",
+                "level": 1
+              }
+            },
+            {
+              "do": "highlight",
+              "target": {
+                "css": "main p",
+                "nth": 0
+              },
+              "ms": 2600,
+              "zoom": 1.2
+            }
+          ]
+        },
+        {
+          "key": "s02",
+          "step": "Regenerar la clave",
+          "narration": "Pulsa Regenerar clave y confirma con Generar clave nueva. La clave completa se muestra una sola vez; en este video aparece difuminada. Si tu agencia aún no tiene clave, el botón se llama Generar clave.",
+          "actions": [
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Regenerar clave"
+              }
+            },
+            {
+              "do": "highlight",
+              "target": {
+                "role": "dialog"
+              },
+              "ms": 2000
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Generar clave nueva"
+              }
+            },
+            {
+              "do": "waitFor",
+              "target": {
+                "role": "heading",
+                "name": "Copia tu clave ahora",
+                "level": 2
+              }
+            },
+            {
+              "do": "wait",
+              "ms": 600
+            },
+            {
+              "do": "highlight",
+              "target": {
+                "role": "heading",
+                "name": "Copia tu clave ahora",
+                "level": 2
+              },
+              "ms": 2200
+            },
+            {
+              "do": "assertText",
+              "target": {
+                "css": "main"
+              },
+              "pattern": "Por seguridad no la volveremos a mostrar"
+            }
+          ],
+          "callout": {
+            "kind": "warning",
+            "text": "Cópiala y guárdala en la configuración de tu sitio: no se vuelve a mostrar."
+          }
+        },
+        {
+          "key": "s03",
+          "step": "Claves vigentes",
+          "narration": "Después de copiarla, pulsa Ya la guardé. La tabla muestra tus claves con su estado. Al regenerar, la anterior sigue funcionando siete días; Revocar la corta de inmediato.",
+          "actions": [
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Ya la guardé"
+              }
+            },
+            {
+              "do": "wait",
+              "ms": 800
+            },
+            {
+              "do": "highlight",
+              "target": {
+                "css": "main table"
+              },
+              "ms": 3000
+            },
+            {
+              "do": "assertText",
+              "target": {
+                "css": "main table"
+              },
+              "pattern": "Vigente"
+            }
+          ]
+        },
+        {
+          "key": "s04",
+          "step": "Migración del blog",
+          "narration": "Si tu agencia ya tenía un blog, por ejemplo en WordPress, la pantalla Migración del blog copia sus artículos con el mismo slug y fecha. Si no tienes blog previo, no la necesitas.",
+          "actions": [
+            {
+              "do": "goto",
+              "path": "/cms/settings/blog-migration"
+            },
+            {
+              "do": "waitFor",
+              "target": {
+                "role": "heading",
+                "name": "Migración del blog",
+                "level": 1
+              }
+            },
+            {
+              "do": "highlight",
+              "target": {
+                "css": "main p",
+                "nth": 0
+              },
+              "ms": 3200,
+              "zoom": 1.15
+            }
+          ]
+        },
+        {
+          "key": "s05",
+          "step": "Publicación del sitio",
+          "narration": "Publicación del sitio indica cómo llega tu catálogo a la web. En publicación directa, lo que publicas en el panel aparece en el sitio sin pasos de copia.",
+          "actions": [
+            {
+              "do": "goto",
+              "path": "/cms/settings/cutover"
+            },
+            {
+              "do": "waitFor",
+              "target": {
+                "role": "heading",
+                "name": "Publicación del sitio",
+                "level": 1
+              }
+            },
+            {
+              "do": "highlight",
+              "target": {
+                "css": "main dl"
+              },
+              "ms": 3000,
+              "zoom": 1.2
+            },
+            {
+              "do": "assertText",
+              "target": {
+                "css": "main dl"
+              },
+              "pattern": "Publicación directa"
+            }
+          ],
+          "callout": {
+            "kind": "info",
+            "text": "Activa el modo migración solo si tu agencia viene de otro sitio: cambia de dónde lee el catálogo la web."
+          }
+        }
+      ]
+    },
+    {
+      "key": "summary",
+      "type": "summary",
+      "eyebrow": "Resumen",
+      "heading": "Recuerda",
+      "bullets": [
+        "La clave pública no da acceso al panel",
+        "Se muestra una sola vez: guárdala",
+        "Regenerar mantiene la anterior 7 días",
+        "Migración solo si vienes de otro blog o sitio"
+      ],
+      "narration": "En resumen: la clave pública solo permite leer lo publicado y enviar solicitudes, se muestra una sola vez, al regenerarla la anterior sigue activa siete días y las pantallas de migración solo aplican si vienes de otro sitio."
+    },
+    {
+      "key": "outro",
+      "type": "outro",
+      "next": "Siguiente: De la solicitud a la reserva",
+      "narration": "Gracias por tu atención."
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "id": "CAT-05",
+  "module": "catalog-pricing",
+  "category": "Configuración",
+  "title": "Tu sitio público: categorías, tipos, amenidades y perfil",
+  "subtitle": "Cómo se presenta tu catálogo a los viajeros",
+  "role": "operator",
+  "roleLabel": "Operador o Administrador",
+  "startPath": "/dashboard",
+  "scenes": [
+    { "key": "cover", "type": "cover", "durationSec": 4 },
+    {
+      "key": "intro", "type": "card", "eyebrow": "Introducción",
+      "heading": "Tu vitrina en español e inglés",
+      "body": "Las categorías públicas, los tipos de alojamiento, las amenidades y el perfil de la agencia definen cómo te ve el viajero.",
+      "narration": "El sitio público muestra tu catálogo a los viajeros en español y en inglés. Desde los ajustes del sitio decides con qué filtros lo recorren, qué tipos de alojamiento y amenidades ofreces y cómo se presenta tu agencia."
+    },
+    {
+      "key": "objective", "type": "objective", "eyebrow": "Objetivo", "heading": "Lo que aprenderás",
+      "bullets": ["Crear una categoría pública bilingüe", "Revisar tipos de alojamiento y amenidades", "Completar el perfil público", "Guardar los cambios"],
+      "narration": "Vas a crear una categoría pública, revisar los tipos y amenidades y completar el perfil público de la agencia."
+    },
+    {
+      "key": "demo", "type": "demo",
+      "segments": [
+        {
+          "key": "s01", "step": "Categorías públicas",
+          "narration": "En Ajustes del catálogo, abre Categorías públicas. Son los filtros con los que el viajero recorre tu catálogo.",
+          "actions": [
+            { "do": "ensureVisible", "target": { "role": "link", "name": "Ajustes del catálogo", "within": "nav" }, "toggle": { "role": "button", "name": "CMS Turístico", "within": "nav" } },
+            { "do": "click", "target": { "role": "link", "name": "Ajustes del catálogo", "within": "nav" } },
+            { "do": "click", "target": { "role": "link", "name": "Categorías públicas" } },
+            { "do": "waitFor", "target": { "role": "heading", "name": "Categorías públicas", "level": 1 } },
+            { "do": "highlight", "target": { "css": "main table" }, "ms": 2600 }
+          ]
+        },
+        {
+          "key": "s02", "step": "Nueva categoría",
+          "narration": "Para crear una, escribe el nombre en español y en inglés y un identificador. El identificador va en las direcciones del sitio y no cambia después.",
+          "actions": [
+            { "do": "scrollTo", "target": { "role": "heading", "name": "Nueva categoría", "level": 2 }, "block": "start" },
+            { "do": "type", "target": { "role": "textbox", "name": "Nombre en español *" }, "text": "Ecoturismo" },
+            { "do": "type", "target": { "role": "textbox", "name": "Nombre en inglés *" }, "text": "Ecotourism" },
+            { "do": "type", "target": { "role": "textbox", "name": "Identificador *" }, "text": "ecoturismo_{{persona.tag}}", "clear": true },
+            { "do": "click", "target": { "role": "button", "name": "Crear categoría" } },
+            { "do": "wait", "ms": 1200 },
+            { "do": "assertText", "target": { "css": "main table" }, "pattern": "Ecotourism" }
+          ],
+          "callout": { "kind": "tip", "text": "Desactiva una categoría en lugar de eliminarla si ya tiene fichas asociadas." }
+        },
+        {
+          "key": "s03", "step": "Tipos y amenidades",
+          "narration": "En Tipos y amenidades defines los tipos de alojamiento y las amenidades que eligen las fichas, también en dos idiomas.",
+          "actions": [
+            { "do": "goto", "path": "/cms/settings/public-taxonomies" },
+            { "do": "waitFor", "target": { "role": "heading", "name": "Tipos y amenidades", "level": 1 } },
+            { "do": "highlight", "target": { "css": "main table" }, "ms": 2000 },
+            { "do": "click", "target": { "role": "tab", "nameRegex": "^Amenidades" } },
+            { "do": "wait", "ms": 900 },
+            { "do": "highlight", "target": { "css": "main table" }, "ms": 2000 }
+          ]
+        },
+        {
+          "key": "s04", "step": "Perfil público",
+          "narration": "En Perfil público completa la identidad de la agencia: nombre comercial, color principal y los datos de contacto que verá el viajero. Los campos vacíos no se muestran.",
+          "actions": [
+            { "do": "goto", "path": "/cms/settings/public-profile" },
+            { "do": "waitFor", "target": { "role": "heading", "name": "Perfil público", "level": 1 } },
+            { "do": "type", "target": { "role": "textbox", "name": "Color principal" }, "text": "#0F766E", "clear": true },
+            { "do": "type", "target": { "role": "textbox", "name": "Correo" }, "text": "hola@academia-demo.test", "clear": true },
+            { "do": "type", "target": { "role": "textbox", "name": "WhatsApp" }, "text": "+57 300 555 0000", "clear": true }
+          ]
+        },
+        {
+          "key": "s05", "step": "Idiomas y moneda",
+          "narration": "Indica los idiomas que ofreces y la moneda en que se presentan los precios. Cambiar la moneda no convierte los montos. Luego pulsa Guardar perfil.",
+          "actions": [
+            { "do": "scrollTo", "target": { "role": "heading", "name": "Idiomas y moneda", "level": 3 }, "block": "start" },
+            { "do": "highlight", "target": { "role": "combobox", "name": "Moneda de los precios *" }, "ms": 1600, "zoom": 1.2 },
+            { "do": "click", "target": { "role": "button", "name": "Guardar perfil" } },
+            { "do": "wait", "ms": 1500 },
+            { "do": "highlight", "target": { "text": "Última edición", "exact": false }, "ms": 2000 }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "summary", "type": "summary", "eyebrow": "Resumen", "heading": "Recuerda",
+      "bullets": ["Las categorías públicas son los filtros del sitio", "Todo se escribe en español e inglés", "El identificador no cambia después", "El perfil muestra solo los campos completos"],
+      "narration": "En resumen: las categorías públicas son los filtros del sitio, todo se escribe en dos idiomas, los identificadores no cambian y el perfil público muestra solo lo que completes."
+    },
+    { "key": "outro", "type": "outro", "next": "Siguiente: Blog", "narration": "En el siguiente tutorial publicarás un artículo en el blog. Gracias por tu atención." }
+  ]
+}

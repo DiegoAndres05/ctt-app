@@ -1,0 +1,19 @@
+Cuando emites una cotización, el viajero recibe un enlace privado a su propuesta. Conocer esa página te ayuda a explicarle cómo revisarla y cómo aceptarla.
+
+Recorreremos la propuesta tal como la ve el viajero y haremos la aceptación en línea.
+
+Así se ve la propuesta: la referencia de la cotización, la versión vigente y el número de viajeros.
+
+El itinerario lista cada servicio con sus fechas, la cantidad y el precio.
+
+Debajo están el desglose con el total y las condiciones con la fecha de vigencia. Después de esa fecha la propuesta vence.
+
+Al final, el viajero puede aceptar la propuesta o indicar que requiere modificaciones.
+
+Para aceptar, pulsa Aceptar propuesta. La página muestra el total y pide confirmar.
+
+Al confirmar, el sistema revalida la propuesta y registra la aceptación. En el panel, la cotización pasa a Aceptada y ya se puede confirmar la reserva.
+
+En resumen: el viajero abre su propuesta sin cuenta, revisa itinerario, total y condiciones, y la acepta antes de que venza. Tú verás la aceptación en el panel.
+
+En el siguiente tutorial confirmarás la reserva con el abono del cliente. Gracias por tu atención.

@@ -1,0 +1,106 @@
+{
+  "id": "OP-05",
+  "module": "pre-reservations",
+  "category": "Gestión operativa",
+  "title": "Verificar disponibilidad con proveedores",
+  "subtitle": "La cola de verificación del equipo de operación",
+  "role": "operator",
+  "roleLabel": "Operador o Administrador",
+  "setup": [
+    { "flow": "createRequest", "with": { "product": "Kayak en manglares" } },
+    { "flow": "createPreReservation", "with": { "product": "Kayak en manglares", "provider": "Ecotours La Boquilla" } }
+  ],
+  "startPath": "/dashboard",
+  "scenes": [
+    { "key": "cover", "type": "cover", "durationSec": 4 },
+    {
+      "key": "intro", "type": "card", "eyebrow": "Introducción",
+      "heading": "Nadie cotiza sin confirmar disponibilidad",
+      "body": "Operación confirma cada servicio con su proveedor y deja constancia de quién respondió y por qué medio.",
+      "narration": "Antes de enviar una propuesta, alguien tiene que confirmar con el proveedor que el servicio está disponible. Esa tarea vive en la cola de verificación y es responsabilidad del equipo de operación."
+    },
+    {
+      "key": "objective", "type": "objective", "eyebrow": "Objetivo", "heading": "Lo que aprenderás",
+      "bullets": ["Encontrar las líneas que requieren acción", "Iniciar la gestión de una línea", "Registrar el resultado con el proveedor", "Dejar la pre-reserva lista para cotizar"],
+      "narration": "Verás cómo encontrar lo pendiente, tomar una línea, registrar la respuesta del proveedor y dejar la pre-reserva lista para cotizar."
+    },
+    {
+      "key": "demo", "type": "demo",
+      "segments": [
+        {
+          "key": "s01", "step": "Abrir la cola",
+          "narration": "En el menú Comercial, abre Verificación. Por defecto la cola muestra las líneas que requieren acción.",
+          "actions": [
+            { "do": "ensureVisible", "target": { "role": "link", "name": "Verificación", "within": "nav" }, "toggle": { "role": "button", "name": "Comercial", "within": "nav" } },
+            { "do": "click", "target": { "role": "link", "name": "Verificación", "within": "nav" } },
+            { "do": "waitFor", "target": { "role": "heading", "name": "Verificación de disponibilidad", "level": 1 } },
+            { "do": "highlight", "target": { "role": "combobox", "name": "Estado" }, "ms": 1800, "zoom": 1.2 }
+          ]
+        },
+        {
+          "key": "s02", "step": "Buscar la línea",
+          "narration": "Puedes filtrar por proveedor, por operador o agrupar por fecha. Aquí buscamos directamente la referencia de la pre-reserva.",
+          "actions": [
+            { "do": "type", "target": { "role": "searchbox", "name": "Buscar" }, "text": "{{vars.preRef}}" },
+            { "do": "wait", "ms": 1000 },
+            { "do": "highlight", "target": { "role": "row", "hasText": "{{vars.preRef}}" }, "ms": 2400 }
+          ]
+        },
+        {
+          "key": "s03", "step": "Iniciar gestión",
+          "narration": "Pulsa Iniciar gestión antes de llamar al proveedor. Así tus compañeros saben que ya lo estás atendiendo y no lo duplican.",
+          "actions": [
+            { "do": "click", "target": { "inRow": "{{vars.preRef}}", "role": "button", "name": "Iniciar gestión" } },
+            { "do": "assertText", "target": { "role": "row", "hasText": "{{vars.preRef}}" }, "pattern": "En gestión por Carlos Méndez" },
+            { "do": "highlight", "target": { "role": "row", "hasText": "{{vars.preRef}}" }, "ms": 1800, "zoom": 1.2 }
+          ]
+        },
+        {
+          "key": "s04", "step": "Registrar el resultado",
+          "narration": "Con la respuesta del proveedor, pulsa Registrar resultado y elige Disponible, No disponible o Alternativa sugerida.",
+          "actions": [
+            { "do": "click", "target": { "inRow": "{{vars.preRef}}", "role": "button", "name": "Registrar resultado" } },
+            { "do": "check", "target": { "role": "radio", "name": "Disponible" } },
+            { "do": "highlight", "target": { "role": "group", "name": "Resultado *" }, "ms": 1800 }
+          ]
+        },
+        {
+          "key": "s05", "step": "Contacto y retención",
+          "narration": "Anota con quién hablaste y por qué medio. Si el proveedor guarda el cupo hasta cierta fecha, indícala en Retención hasta.",
+          "actions": [
+            { "do": "type", "target": { "role": "textbox", "name": "Persona de contacto en el proveedor *" }, "text": "Jorge Pacheco" },
+            { "do": "select", "target": { "role": "combobox", "name": "Medio de contacto *" }, "option": "WhatsApp" },
+            { "do": "highlight", "target": { "role": "textbox", "name": "Retención hasta" }, "ms": 1600 },
+            { "do": "type", "target": { "role": "textbox", "name": "Notas" }, "text": "Cupo para dos kayaks en el turno de la mañana." }
+          ]
+        },
+        {
+          "key": "s06", "step": "Guardar",
+          "narration": "Pulsa Guardar. Como era la única línea, la pre-reserva queda totalmente verificada y el agente responsable recibe un aviso en el panel.",
+          "actions": [
+            { "do": "click", "target": { "role": "button", "name": "Guardar" } },
+            { "do": "waitFor", "target": { "text": "quedó totalmente verificada", "exact": false } },
+            { "do": "highlight", "target": { "css": "main [role=status]" }, "ms": 2600, "zoom": 1.25 }
+          ],
+          "callout": { "kind": "tip", "text": "Con varias líneas, «Guardar y siguiente» abre la próxima automáticamente." }
+        },
+        {
+          "key": "s07", "step": "Comprobar el estado",
+          "narration": "Abre la pre-reserva desde el aviso. Ahora aparece Totalmente verificada y lista para cotizar.",
+          "actions": [
+            { "do": "click", "target": { "role": "link", "name": "Ver pre-reserva" } },
+            { "do": "waitForUrl", "pattern": "^/sales/pre-reservations/[0-9a-f-]{36}$" },
+            { "do": "assertText", "target": { "css": "main" }, "pattern": "Totalmente verificada" },
+            { "do": "highlight", "target": { "css": "main h1" }, "ms": 2600, "zoom": 1.3 }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "summary", "type": "summary", "eyebrow": "Resumen", "heading": "Recuerda",
+      "bullets": ["Inicia la gestión antes de contactar al proveedor", "Registra quién confirmó y por qué medio", "Un servicio no disponible pide ajuste", "Totalmente verificada permite cotizar"],
+      "narration": "Recuerda: inicia la gestión antes de llamar, registra siempre quién confirmó y por qué medio, y ten presente que basta un servicio no disponible para que la pre-reserva requiera ajuste. Solo las totalmente verificadas se pueden cotizar."
+    },
+    { "key": "outro", "type": "outro", "next": "Siguiente: Seguimiento de pre-reservas", "narration": "En el siguiente tutorial harás seguimiento a tus pre-reservas. Gracias por tu atención." }
+  ]
+}

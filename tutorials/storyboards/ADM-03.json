@@ -1,0 +1,72 @@
+{
+  "id": "ADM-03",
+  "module": "identity-access",
+  "category": "Administración",
+  "title": "Consultar la auditoría",
+  "subtitle": "Quién hizo qué y cuándo",
+  "role": "admin",
+  "roleLabel": "Administrador",
+  "startPath": "/dashboard",
+  "scenes": [
+    { "key": "cover", "type": "cover", "durationSec": 4 },
+    {
+      "key": "intro", "type": "card", "eyebrow": "Introducción",
+      "heading": "Un registro que nadie puede editar",
+      "body": "Accesos, cambios de usuarios, emisiones, reservas y publicaciones quedan registrados sin datos personales del cliente.",
+      "narration": "La auditoría registra las acciones importantes del panel: accesos, cambios de usuarios, emisiones de cotizaciones, reservas y publicaciones. Sirve para resolver dudas y revisar la seguridad, y no guarda datos personales de los clientes."
+    },
+    {
+      "key": "objective", "type": "objective", "eyebrow": "Objetivo", "heading": "Lo que aprenderás",
+      "bullets": ["Abrir el registro de auditoría", "Interpretar cada fila", "Filtrar por tipo de evento", "Filtrar por persona y fechas"],
+      "narration": "Aprenderás a leer cada registro y a filtrar la auditoría por evento, por persona y por fechas."
+    },
+    {
+      "key": "demo", "type": "demo",
+      "segments": [
+        {
+          "key": "s01", "step": "Abrir Auditoría",
+          "narration": "En Configuración, abre Auditoría. Los eventos más recientes aparecen primero.",
+          "actions": [
+            { "do": "ensureVisible", "target": { "role": "link", "name": "Auditoría", "within": "nav" }, "toggle": { "role": "button", "name": "Configuración", "within": "nav" } },
+            { "do": "click", "target": { "role": "link", "name": "Auditoría", "within": "nav" } },
+            { "do": "waitFor", "target": { "role": "heading", "name": "Auditoría", "level": 1 } },
+            { "do": "highlight", "target": { "css": "main table" }, "ms": 2400 }
+          ]
+        },
+        {
+          "key": "s02", "step": "Leer una fila",
+          "narration": "Cada fila indica la fecha, el evento, quién lo hizo, si fue correcto o fallido, y sobre qué tipo de recurso.",
+          "actions": [
+            { "do": "highlight", "target": { "css": "main tbody tr", "nth": 0 }, "ms": 3000, "zoom": 1.25 }
+          ]
+        },
+        {
+          "key": "s03", "step": "Filtrar por evento",
+          "narration": "Para investigar algo concreto, elige el tipo de evento. Por ejemplo, Cotización emitida.",
+          "actions": [
+            { "do": "select", "target": { "role": "combobox", "name": "Tipo de evento" }, "option": "Cotización emitida" }
+          ]
+        },
+        {
+          "key": "s04", "step": "Persona y fechas",
+          "narration": "Acota por la persona que actuó y por un rango de fechas, y pulsa Filtrar.",
+          "actions": [
+            { "do": "select", "target": { "role": "combobox", "name": "Actor" }, "option": "Lucía Herrera" },
+            { "do": "fill", "target": { "role": "textbox", "name": "Desde" }, "value": "{{date-7}}" },
+            { "do": "click", "target": { "role": "button", "name": "Filtrar" } },
+            { "do": "wait", "ms": 1200 },
+            { "do": "assertText", "target": { "css": "main table" }, "pattern": "Cotización emitida" },
+            { "do": "highlight", "target": { "css": "main table" }, "ms": 2600 }
+          ],
+          "callout": { "kind": "tip", "text": "Revisa los intentos fallidos de inicio de sesión para detectar accesos sospechosos." }
+        }
+      ]
+    },
+    {
+      "key": "summary", "type": "summary", "eyebrow": "Resumen", "heading": "Recuerda",
+      "bullets": ["La auditoría no se edita ni se borra", "Filtra por evento, persona y fechas", "Revisa los intentos fallidos", "No contiene datos personales de clientes"],
+      "narration": "Recuerda: la auditoría no se puede modificar; fíltrala por evento, persona y fechas, revisa los intentos fallidos y ten presente que no almacena datos personales de los clientes."
+    },
+    { "key": "outro", "type": "outro", "next": "Siguiente: Condiciones de cotización", "narration": "En el siguiente tutorial configurarás las condiciones de cotización. Gracias por tu atención." }
+  ]
+}

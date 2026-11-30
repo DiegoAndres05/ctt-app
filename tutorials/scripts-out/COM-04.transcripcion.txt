@@ -1,0 +1,19 @@
+Los reportes resumen lo que pasa en el panel: cuántas solicitudes llegan hasta una reserva, cuánto tarda el equipo en cada etapa y qué servicios generan más ingresos.
+
+Recorrerás los tres reportes, cambiarás el período consultado y descargarás los datos en CSV.
+
+En el menú lateral, abre Reportes. El primero es el embudo comercial.
+
+Cada etapa muestra cuántos casos llegaron y qué porcentaje avanzó desde la etapa anterior: solicitudes, pre-reservas, verificadas, cotizaciones emitidas y reservas confirmadas.
+
+Ajusta las fechas Desde y Hasta, y si quieres el canal, y pulsa Consultar.
+
+Con Descargar CSV obtienes los mismos datos en un archivo que puedes abrir en una hoja de cálculo.
+
+En Tiempos verás el promedio de respuesta a las solicitudes, de verificación y de emisión de cotizaciones, y los casos que requieren atención.
+
+Productos e ingresos resume las ventas por moneda, lo recaudado y el saldo, y clasifica los servicios por reservas e ingresos.
+
+En resumen: el embudo te dice cuánto convierte cada etapa, los tiempos muestran dónde se demora el equipo y el reporte de productos qué se vende más. Filtra por fechas y exporta cuando lo necesites.
+
+En el siguiente tutorial crearás una experiencia en el catálogo. Gracias por tu atención.

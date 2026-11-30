@@ -1,0 +1,602 @@
+{
+  "$comment": "Flujos de preparación fuera de cámara. Usan la interfaz real (mismas RPC, validaciones y permisos) para dejar cada caso en la etapa que el tutorial necesita. Cada flujo guarda valores en {{vars.*}}.",
+  "flows": {
+    "createRequest": {
+      "defaults": {
+        "product": "Día de playa en Islas del Rosario",
+        "channel": "WhatsApp",
+        "adults": "2"
+      },
+      "actions": [
+        {
+          "do": "goto",
+          "path": "/sales/requests/new"
+        },
+        {
+          "do": "select",
+          "target": {
+            "label": "¿Por dónde llegó?"
+          },
+          "option": "{{vars.channel}}"
+        },
+        {
+          "do": "type",
+          "target": {
+            "label": "Nombre",
+            "exact": true
+          },
+          "text": "{{persona.first}}"
+        },
+        {
+          "do": "type",
+          "target": {
+            "label": "Apellido"
+          },
+          "text": "{{persona.last}}"
+        },
+        {
+          "do": "type",
+          "target": {
+            "label": "Correo"
+          },
+          "text": "{{persona.email}}"
+        },
+        {
+          "do": "type",
+          "target": {
+            "label": "Teléfono",
+            "exact": true
+          },
+          "text": "{{persona.phone}}"
+        },
+        {
+          "do": "fill",
+          "target": {
+            "label": "Fecha de inicio"
+          },
+          "value": "{{date+40}}"
+        },
+        {
+          "do": "fill",
+          "target": {
+            "label": "Fecha de fin"
+          },
+          "value": "{{date+43}}"
+        },
+        {
+          "do": "fill",
+          "target": {
+            "label": "Adultos"
+          },
+          "value": "{{vars.adults}}"
+        },
+        {
+          "do": "select",
+          "target": {
+            "css": "#product-0"
+          },
+          "option": "{{vars.product}}"
+        },
+        {
+          "do": "check",
+          "target": {
+            "label": "Informé al cliente sobre el tratamiento de sus datos"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "role": "button",
+            "name": "Guardar solicitud"
+          }
+        },
+        {
+          "do": "waitForUrl",
+          "pattern": "^/sales/requests/[0-9a-f-]{36}$"
+        },
+        {
+          "do": "waitFor",
+          "target": {
+            "role": "heading",
+            "level": 1,
+            "nameRegex": "^SOL-\\d{5}$"
+          }
+        },
+        {
+          "do": "remember",
+          "name": "requestUrl",
+          "from": "url"
+        },
+        {
+          "do": "remember",
+          "name": "requestRef",
+          "target": {
+            "css": "main h1"
+          },
+          "pattern": "SOL-\\d{5}"
+        }
+      ]
+    },
+    "createPreReservation": {
+      "defaults": {
+        "product": "Día de playa en Islas del Rosario",
+        "provider": "Náutica Bahía Azul"
+      },
+      "actions": [
+        {
+          "do": "goto",
+          "path": "{{vars.requestUrl}}"
+        },
+        {
+          "do": "click",
+          "target": {
+            "role": "link",
+            "name": "Crear pre-reserva"
+          }
+        },
+        {
+          "do": "waitForUrl",
+          "pattern": "^/sales/pre-reservations/new"
+        },
+        {
+          "do": "select",
+          "target": {
+            "role": "combobox",
+            "name": "Producto *"
+          },
+          "option": "{{vars.product}}"
+        },
+        {
+          "do": "fill",
+          "target": {
+            "role": "textbox",
+            "name": "Proveedor"
+          },
+          "value": "{{vars.provider}}"
+        },
+        {
+          "do": "select",
+          "target": {
+            "role": "combobox",
+            "name": "Operador asignado"
+          },
+          "option": "Carlos Méndez"
+        },
+        {
+          "do": "click",
+          "target": {
+            "role": "button",
+            "name": "Crear pre-reserva"
+          }
+        },
+        {
+          "do": "waitForUrl",
+          "pattern": "^/sales/pre-reservations/[0-9a-f-]{36}$"
+        },
+        {
+          "do": "waitFor",
+          "target": {
+            "role": "heading",
+            "level": 1,
+            "nameRegex": "^PRE-\\d{5}$"
+          }
+        },
+        {
+          "do": "remember",
+          "name": "preUrl",
+          "from": "url"
+        },
+        {
+          "do": "remember",
+          "name": "preRef",
+          "target": {
+            "css": "main h1"
+          },
+          "pattern": "PRE-\\d{5}"
+        }
+      ]
+    },
+    "verifyAvailable": {
+      "as": "operator",
+      "actions": [
+        {
+          "do": "goto",
+          "path": "/sales/verification"
+        },
+        {
+          "do": "click",
+          "target": {
+            "inRow": "{{vars.preRef}}",
+            "role": "button",
+            "name": "Iniciar gestión"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "inRow": "{{vars.preRef}}",
+            "role": "button",
+            "name": "Registrar resultado"
+          }
+        },
+        {
+          "do": "check",
+          "target": {
+            "role": "radio",
+            "name": "Disponible"
+          }
+        },
+        {
+          "do": "fill",
+          "target": {
+            "role": "textbox",
+            "name": "Persona de contacto en el proveedor *"
+          },
+          "value": "Marta Lozano"
+        },
+        {
+          "do": "select",
+          "target": {
+            "role": "combobox",
+            "name": "Medio de contacto *"
+          },
+          "option": "Llamada"
+        },
+        {
+          "do": "click",
+          "target": {
+            "role": "button",
+            "name": "Guardar"
+          }
+        },
+        {
+          "do": "wait",
+          "ms": 1500
+        },
+        {
+          "do": "goto",
+          "path": "{{vars.preUrl}}"
+        },
+        {
+          "do": "assertText",
+          "target": {
+            "css": "main"
+          },
+          "pattern": "Totalmente verificada"
+        }
+      ]
+    },
+    "createQuotation": {
+      "actions": [
+        {
+          "do": "goto",
+          "path": "/sales/quotations/new"
+        },
+        {
+          "do": "select",
+          "target": {
+            "role": "combobox",
+            "name": "Pre-reserva cotizable *"
+          },
+          "option": "{{vars.preRef}}",
+          "optionContains": true
+        },
+        {
+          "do": "click",
+          "target": {
+            "role": "button",
+            "name": "Crear borrador"
+          }
+        },
+        {
+          "do": "waitForUrl",
+          "pattern": "^/sales/quotations/[0-9a-f-]{36}$"
+        },
+        {
+          "do": "waitFor",
+          "target": {
+            "role": "button",
+            "name": "Emitir cotización"
+          }
+        },
+        {
+          "do": "remember",
+          "name": "quoteUrl",
+          "from": "url"
+        }
+      ]
+    },
+    "issueQuotation": {
+      "actions": [
+        {
+          "do": "goto",
+          "path": "{{vars.quoteUrl}}"
+        },
+        {
+          "do": "click",
+          "target": {
+            "role": "button",
+            "name": "Emitir cotización"
+          }
+        },
+        {
+          "do": "waitFor",
+          "target": {
+            "role": "textbox",
+            "name": "Enlace de la propuesta"
+          }
+        },
+        {
+          "do": "remember",
+          "name": "publicPath",
+          "from": "value",
+          "target": {
+            "role": "textbox",
+            "name": "Enlace de la propuesta"
+          },
+          "pattern": "(/q/[^\\s]+)$"
+        },
+        {
+          "do": "remember",
+          "name": "quoteRef",
+          "target": {
+            "css": "main h1"
+          },
+          "pattern": "COT-\\d{5}"
+        },
+        {
+          "do": "click",
+          "target": {
+            "role": "button",
+            "name": "Cerrar sin copiar"
+          }
+        }
+      ]
+    },
+    "acceptQuotation": {
+      "actions": [
+        {
+          "do": "goto",
+          "path": "{{vars.quoteUrl}}"
+        },
+        {
+          "do": "click",
+          "target": {
+            "role": "button",
+            "name": "Registrar respuesta"
+          }
+        },
+        {
+          "do": "check",
+          "target": {
+            "role": "radio",
+            "nameRegex": "^Aceptada"
+          }
+        },
+        {
+          "do": "click",
+          "target": {
+            "inDialog": "Registrar respuesta del cliente",
+            "role": "button",
+            "name": "Registrar respuesta"
+          }
+        },
+        {
+          "do": "waitFor",
+          "target": {
+            "role": "link",
+            "name": "Confirmar reserva"
+          }
+        }
+      ]
+    },
+    "confirmReservation": {
+      "actions": [
+        {
+          "do": "goto",
+          "path": "{{vars.quoteUrl}}"
+        },
+        {
+          "do": "click",
+          "target": {
+            "role": "link",
+            "name": "Confirmar reserva"
+          }
+        },
+        {
+          "do": "waitFor",
+          "target": {
+            "role": "spinbutton",
+            "name": "Monto del depósito (COP) *"
+          }
+        },
+        {
+          "do": "fill",
+          "target": {
+            "role": "spinbutton",
+            "name": "Monto del depósito (COP) *"
+          },
+          "value": "300000"
+        },
+        {
+          "do": "fill",
+          "target": {
+            "role": "textbox",
+            "name": "Referencia de transferencia"
+          },
+          "value": "TRF-DEMO-{{vars.preRef}}"
+        },
+        {
+          "do": "fill",
+          "target": {
+            "inGroup": "Pasajero 1",
+            "role": "textbox",
+            "name": "Nombre"
+          },
+          "value": "{{persona.first}}"
+        },
+        {
+          "do": "fill",
+          "target": {
+            "inGroup": "Pasajero 1",
+            "role": "textbox",
+            "name": "Apellido"
+          },
+          "value": "{{persona.last}}"
+        },
+        {
+          "do": "fill",
+          "target": {
+            "inGroup": "Pasajero 1",
+            "role": "textbox",
+            "name": "Número"
+          },
+          "value": "DEMO-0001"
+        },
+        {
+          "do": "fill",
+          "target": {
+            "inGroup": "Pasajero 2",
+            "role": "textbox",
+            "name": "Nombre"
+          },
+          "value": "Andrea"
+        },
+        {
+          "do": "fill",
+          "target": {
+            "inGroup": "Pasajero 2",
+            "role": "textbox",
+            "name": "Apellido"
+          },
+          "value": "{{persona.last}}"
+        },
+        {
+          "do": "fill",
+          "target": {
+            "inGroup": "Pasajero 2",
+            "role": "textbox",
+            "name": "Número"
+          },
+          "value": "DEMO-0002"
+        },
+        {
+          "do": "click",
+          "target": {
+            "role": "button",
+            "name": "Confirmar reserva"
+          }
+        },
+        {
+          "do": "waitFor",
+          "target": {
+            "text": "confirmada. El voucher se muestra una sola vez.",
+            "exact": false
+          }
+        },
+        {
+          "do": "remember",
+          "name": "resRef",
+          "target": {
+            "css": "main"
+          },
+          "pattern": "RSV-\\d{5}"
+        },
+        {
+          "do": "remember",
+          "name": "voucherPath",
+          "target": {
+            "css": "main pre"
+          },
+          "pattern": "(/r/[^\\s]+)"
+        },
+        {
+          "do": "click",
+          "target": {
+            "role": "link",
+            "name": "Ir al detalle"
+          }
+        },
+        {
+          "do": "waitForUrl",
+          "pattern": "^/sales/reservations/[0-9a-f-]{36}$"
+        },
+        {
+          "do": "remember",
+          "name": "resUrl",
+          "from": "url"
+        }
+      ]
+    },
+    "createCollaborator": {
+      "as": "admin",
+      "defaults": {
+        "newRole": "Agente"
+      },
+      "actions": [
+        {
+          "do": "goto",
+          "path": "/settings/users/new"
+        },
+        {
+          "do": "set",
+          "name": "newEmail",
+          "value": "{{persona.slug}}@academia-demo.test"
+        },
+        {
+          "do": "set",
+          "name": "tempPassword",
+          "value": "Temporal-{{persona.phone}}"
+        },
+        {
+          "do": "set",
+          "name": "newPassword",
+          "value": "Academia-{{persona.phone}}-Nueva"
+        },
+        {
+          "do": "fill",
+          "target": {
+            "role": "textbox",
+            "name": "Nombre completo *"
+          },
+          "value": "{{persona.first}} {{persona.last}}"
+        },
+        {
+          "do": "fill",
+          "target": {
+            "role": "textbox",
+            "name": "Correo corporativo *"
+          },
+          "value": "{{vars.newEmail}}"
+        },
+        {
+          "do": "select",
+          "target": {
+            "role": "combobox",
+            "name": "Rol *"
+          },
+          "option": "{{vars.newRole}}"
+        },
+        {
+          "do": "fill",
+          "target": {
+            "role": "textbox",
+            "name": "Contraseña temporal *"
+          },
+          "value": "{{vars.tempPassword}}"
+        },
+        {
+          "do": "click",
+          "target": {
+            "role": "button",
+            "name": "Crear colaborador"
+          }
+        },
+        {
+          "do": "waitForUrl",
+          "pattern": "^/settings/users/[0-9a-f-]{36}$"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,141 @@
+1
+00:00:04,600 --> 00:00:09,929
+Cuando el cliente ya sabe qué quiere,
+conviertes su solicitud en una pre-reserva.
+
+2
+00:00:09,929 --> 00:00:10,192
+Ojo:
+
+3
+00:00:10,192 --> 00:00:12,955
+una pre-reserva todavía no es una reserva;
+
+4
+00:00:12,955 --> 00:00:18,415
+primero el equipo de operación debe confirmar
+la disponibilidad con cada proveedor.
+
+5
+00:00:19,915 --> 00:00:24,743
+Vas a crear una pre-reserva desde una
+solicitud, completar el servicio y el
+
+6
+00:00:24,743 --> 00:00:28,670
+proveedor, asignar quién verificará
+y comprobar el resultado.
+
+7
+00:00:30,487 --> 00:00:35,561
+Partimos de una solicitud en la que el
+cliente pidió un avistamiento de aves.
+
+8
+00:00:35,561 --> 00:00:37,143
+Pulsa Crear pre-reserva.
+
+9
+00:00:37,594 --> 00:00:41,531
+El panel trae las fechas y
+los pasajeros de la solicitud.
+
+10
+00:00:41,531 --> 00:00:42,844
+Fíjate en el aviso:
+
+11
+00:00:42,844 --> 00:00:45,745
+esto todavía no es una reserva confirmada.
+
+12
+00:00:46,195 --> 00:00:51,699
+Elige el producto del catálogo y revisa
+las fechas, los adultos, los niños y la
+
+13
+00:00:51,699 --> 00:00:52,326
+cantidad.
+
+14
+00:00:52,776 --> 00:00:55,260
+Indica el proveedor y cómo contactarlo.
+
+15
+00:00:55,260 --> 00:00:59,974
+El equipo de operación usará estos
+datos para confirmar la disponibilidad.
+
+16
+00:01:00,458 --> 00:01:05,677
+Si quieres ofrecer una opción de respaldo,
+agrega otro servicio y márcalo como
+
+17
+00:01:05,677 --> 00:01:06,480
+alternativa.
+
+18
+00:01:06,480 --> 00:01:10,629
+Las alternativas se verifican,
+pero no cuentan para el estado.
+
+19
+00:01:11,079 --> 00:01:14,307
+Asigna el operador que
+confirmará la disponibilidad.
+
+20
+00:01:14,307 --> 00:01:18,963
+También puedes dejarlo sin asignar para
+que lo tome quien gestione la cola.
+
+21
+00:01:19,413 --> 00:01:20,967
+Pulsa Crear pre-reserva.
+
+22
+00:01:20,967 --> 00:01:26,017
+El sistema le asigna una referencia que
+empieza por PRE y la deja Pendiente de
+
+23
+00:01:26,017 --> 00:01:26,858
+verificación.
+
+24
+00:01:27,309 --> 00:01:31,550
+En el recorrido del caso verás que
+la solicitud pasó a En pre-reserva.
+
+25
+00:01:31,550 --> 00:01:36,214
+El siguiente paso lo da el equipo de
+operación desde la cola de verificación.
+
+26
+00:01:38,869 --> 00:01:39,483
+Recuerda:
+
+27
+00:01:39,483 --> 00:01:43,849
+la pre-reserva detalla servicios,
+fechas, pasajeros y proveedor;
+
+28
+00:01:43,849 --> 00:01:49,034
+las alternativas no cuentan para el
+estado, y todo queda pendiente hasta que
+
+29
+00:01:49,034 --> 00:01:51,626
+operación verifique la disponibilidad.
+
+30
+00:01:53,126 --> 00:01:57,393
+En el siguiente tutorial verás cómo
+se verifica la disponibilidad.
+
+31
+00:01:57,393 --> 00:01:58,944
+Gracias por tu atención.
