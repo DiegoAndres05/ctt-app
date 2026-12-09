@@ -80,6 +80,7 @@ const NARROW_QUERY = '(max-width: 959px)';
           [collapsible]="!narrow()"
           [organizationName]="organizationName()"
           (navigated)="closeDrawer(false)"
+          (closeRequest)="closeDrawer(true)"
           (collapseChange)="setCollapsed($event)"
           (signOut)="onSignOut()"
         />

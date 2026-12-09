@@ -1,7 +1,7 @@
 {
   "id": "OP-05",
   "status": "passed",
-  "validatedAt": "2026-11-30T16:05:56.736Z",
+  "validatedAt": "2026-11-30T22:12:19.898Z",
   "video": "output/OP-05.mp4",
   "sizeMb": 12.7,
   "durationSec": 109.57,
@@ -77,6 +77,12 @@
       "name": "Sin pantallas negras inesperadas (≥0,4 s)",
       "status": "pass",
       "detail": "ninguna"
+    },
+    {
+      "area": "Imagen",
+      "name": "Demo sin imagen congelada ≥ 12 s",
+      "status": "pass",
+      "detail": "sin tramos congelados largos"
     },
     {
       "area": "Audio",

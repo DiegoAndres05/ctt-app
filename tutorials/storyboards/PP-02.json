@@ -6,73 +6,189 @@
   "subtitle": "Crear tu organización y entrar como administrador",
   "role": "public",
   "roleLabel": "Responsable de la agencia (sin sesión)",
-  "vars": { "agencyPassword": "Agencia-Demo-2026-Segura" },
+  "vars": {
+    "agencyPassword": "Agencia-Demo-2026-Segura"
+  },
   "startPath": "/register",
   "scenes": [
-    { "key": "cover", "type": "cover", "durationSec": 4 },
     {
-      "key": "intro", "type": "card", "eyebrow": "Introducción",
+      "key": "cover",
+      "type": "cover",
+      "durationSec": 4
+    },
+    {
+      "key": "intro",
+      "type": "card",
+      "eyebrow": "Introducción",
       "heading": "Tu agencia, tus datos",
       "body": "Cada agencia es una organización independiente: sus clientes, catálogo y equipo no se mezclan con los de otras.",
       "narration": "Si tu agencia todavía no usa el panel, puedes registrarla tú mismo. Se crea una organización independiente y quien la registra entra como administrador para invitar al resto del equipo."
     },
     {
-      "key": "objective", "type": "objective", "eyebrow": "Objetivo", "heading": "Lo que aprenderás",
-      "bullets": ["Abrir el registro de agencia", "Completar los datos de la organización", "Crear la cuenta de administrador", "Entrar al panel por primera vez"],
+      "key": "objective",
+      "type": "objective",
+      "eyebrow": "Objetivo",
+      "heading": "Lo que aprenderás",
+      "bullets": [
+        "Abrir el registro de agencia",
+        "Completar los datos de la organización",
+        "Crear la cuenta de administrador",
+        "Entrar al panel por primera vez"
+      ],
       "narration": "Vas a completar el registro de una agencia y entrar al panel como su administrador."
     },
     {
-      "key": "demo", "type": "demo",
+      "key": "demo",
+      "type": "demo",
       "segments": [
         {
-          "key": "s01", "step": "Registro de agencia",
+          "key": "s01",
+          "step": "Registro de agencia",
           "narration": "Desde la pantalla de inicio de sesión, el enlace Registrar mi agencia abre este formulario. No hace falta una invitación.",
           "actions": [
-            { "do": "waitFor", "target": { "role": "heading", "name": "Registrar mi agencia", "level": 1 } },
-            { "do": "highlight", "target": { "css": "main p", "nth": 0 }, "ms": 2400, "zoom": 1.2 }
+            {
+              "do": "waitFor",
+              "target": {
+                "role": "heading",
+                "name": "Registrar mi agencia",
+                "level": 1
+              }
+            },
+            {
+              "do": "highlight",
+              "target": {
+                "css": "main p",
+                "nth": 0
+              },
+              "ms": 2400,
+              "zoom": 1.2
+            }
           ]
         },
         {
-          "key": "s02", "step": "Datos de la agencia",
+          "key": "s02",
+          "step": "Datos de la agencia",
           "narration": "Escribe el nombre comercial de la agencia y tu nombre completo.",
           "actions": [
-            { "do": "type", "target": { "label": "Nombre comercial de la agencia" }, "text": "Viajes {{persona.last}} Demo" },
-            { "do": "type", "target": { "label": "Nombre completo" }, "text": "{{persona.first}} {{persona.last}}" }
+            {
+              "do": "type",
+              "target": {
+                "label": "Nombre comercial de la agencia"
+              },
+              "text": "Viajes {{persona.last}} Demo"
+            },
+            {
+              "do": "type",
+              "target": {
+                "label": "Nombre completo"
+              },
+              "text": "{{persona.first}} {{persona.last}}"
+            }
           ]
         },
         {
-          "key": "s03", "step": "Tu cuenta",
+          "key": "s03",
+          "step": "Tu cuenta",
           "narration": "Usa tu correo corporativo y una contraseña segura. Esta será la cuenta de administrador de la agencia.",
           "actions": [
-            { "do": "type", "target": { "label": "Correo corporativo" }, "text": "{{persona.slug}}@agencia-demo.test" },
-            { "do": "type", "target": { "label": "Contraseña" }, "text": "{{vars.agencyPassword}}", "secret": true }
+            {
+              "do": "type",
+              "target": {
+                "label": "Correo corporativo"
+              },
+              "text": "{{persona.slug}}@agencia-demo.test"
+            },
+            {
+              "do": "type",
+              "target": {
+                "label": "Contraseña"
+              },
+              "text": "{{vars.agencyPassword}}",
+              "secret": true
+            }
           ],
-          "callout": { "kind": "tip", "text": "Registra la agencia con un correo que siga en uso aunque cambie el equipo." }
+          "callout": {
+            "kind": "tip",
+            "text": "Registra la agencia con un correo que siga en uso aunque cambie el equipo."
+          }
         },
         {
-          "key": "s04", "step": "Registrar",
+          "key": "s04",
+          "step": "Registrar",
           "narration": "Pulsa Registrar agencia. El sistema crea la organización, te asigna el rol de administrador y abre el panel.",
           "actions": [
-            { "do": "click", "target": { "role": "button", "name": "Registrar agencia" } },
-            { "do": "waitForUrl", "pattern": "^/(dashboard|change-password)" }
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Registrar agencia"
+              }
+            },
+            {
+              "do": "cut",
+              "actions": [
+                {
+                  "do": "waitForUrl",
+                  "pattern": "^/(dashboard|change-password)"
+                },
+                {
+                  "do": "waitFor",
+                  "target": {
+                    "text": "Viajes {{persona.last}} Demo",
+                    "exact": false
+                  },
+                  "timeout": 120000
+                },
+                {
+                  "do": "wait",
+                  "ms": 800
+                }
+              ]
+            }
           ]
         },
         {
-          "key": "s05", "step": "Primer ingreso",
+          "key": "s05",
+          "step": "Primer ingreso",
           "narration": "Ya estás dentro. Tu panel empieza vacío: el siguiente paso es crear el catálogo e invitar a tu equipo desde Configuración.",
           "actions": [
-            { "do": "wait", "ms": 1500 },
-            { "do": "assertText", "target": { "css": "body" }, "pattern": "Viajes {{persona.last}} Demo" },
-            { "do": "highlight", "target": { "role": "navigation", "name": "Principal" }, "ms": 2600 }
+            {
+              "do": "assertText",
+              "target": {
+                "css": "body"
+              },
+              "pattern": "Viajes {{persona.last}} Demo"
+            },
+            {
+              "do": "highlight",
+              "target": {
+                "role": "navigation",
+                "name": "Principal"
+              },
+              "ms": 2600
+            }
           ]
         }
       ]
     },
     {
-      "key": "summary", "type": "summary", "eyebrow": "Resumen", "heading": "Recuerda",
-      "bullets": ["Cada agencia es una organización aislada", "Quien registra es administrador", "Usa un correo corporativo duradero", "Después invita a tu equipo"],
+      "key": "summary",
+      "type": "summary",
+      "eyebrow": "Resumen",
+      "heading": "Recuerda",
+      "bullets": [
+        "Cada agencia es una organización aislada",
+        "Quien registra es administrador",
+        "Usa un correo corporativo duradero",
+        "Después invita a tu equipo"
+      ],
       "narration": "En resumen: cada agencia es una organización aislada, quien la registra queda como administrador, conviene usar un correo corporativo duradero y después se invita al equipo."
     },
-    { "key": "outro", "type": "outro", "next": "Siguiente: Recorrido por el panel", "narration": "En el siguiente tutorial recorrerás el panel. Gracias por tu atención." }
+    {
+      "key": "outro",
+      "type": "outro",
+      "next": "Siguiente: Recorrido por el panel",
+      "narration": "En el siguiente tutorial recorrerás el panel. Gracias por tu atención."
+    }
   ]
 }

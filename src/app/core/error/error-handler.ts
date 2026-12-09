@@ -43,6 +43,8 @@ const USER_FACING_MESSAGES: Readonly<Record<AuthErrorCode, string>> = {
   INSUFFICIENT_PERMISSIONS: 'No tienes permisos para realizar esta acción.',
   EMAIL_ALREADY_EXISTS: 'Ya existe una cuenta con ese correo.',
   AGENCY_SLUG_EXISTS: 'Ya existe una agencia con ese nombre.',
+  AGENCY_REGISTRATION_UNAVAILABLE:
+    'El registro de nuevas agencias no está disponible en este momento.',
   REGISTRATION_FAILED: 'No se pudo completar el registro. Inténtalo de nuevo.',
   MISSING_TENANT_CONTEXT: 'Tu sesión no tiene una organización asociada. Vuelve a iniciar sesión.',
   SESSION_EXPIRED: 'Tu sesión expiró. Vuelve a iniciar sesión.',

@@ -1,6 +1,10 @@
 import { ChangeDetectionStrategy, Component, inject, input, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { email, form, FormField, required, submit } from '@angular/forms/signals';
+import {
+  AGENCY_REGISTRATION,
+  FeatureFlagsService,
+} from '../../../core/feature-flags/feature-flags.service';
 import { AuthService } from '../../../core/auth/services/auth.service';
 import type { LoginRedirectReason } from '../../../core/auth/guards/auth.guard';
 import { toAppError, type AppError } from '../../../core/error/error-handler';
@@ -8,7 +12,9 @@ import { AlertComponent } from '../../../shared/components/alert/alert.component
 import { SpinnerComponent } from '../../../shared/components/spinner/spinner.component';
 
 /** Explanations for a navigation that `authGuard` turned away. */
-const REDIRECT_MESSAGES: Readonly<Record<LoginRedirectReason, string>> = {
+type LoginNotice = LoginRedirectReason | 'registration-unavailable';
+const REDIRECT_MESSAGES: Readonly<Record<LoginNotice, string>> = {
+  'registration-unavailable': 'El registro de nuevas agencias no está disponible en este momento.',
   expired:
     'Tu sesión expiró por inactividad o alcanzó su duración máxima. Vuelve a iniciar sesión.',
   'missing-tenant': 'Tu sesión no tiene una organización asociada. Vuelve a iniciar sesión.',
@@ -63,7 +69,9 @@ const REDIRECT_MESSAGES: Readonly<Record<LoginRedirectReason, string>> = {
           <app-alert kind="error">{{ failure.message }}</app-alert>
         }
 
-        <p class="notice">¿Primera vez? <a routerLink="/register">Registrar mi agencia</a></p>
+        @if (registrationEnabled()) {
+          <p class="notice">¿Primera vez? <a routerLink="/register">Registrar mi agencia</a></p>
+        }
       </form>
     </main>
   `,
@@ -104,9 +112,11 @@ export class LoginComponent {
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
 
+  protected readonly registrationEnabled = inject(FeatureFlagsService).watch(AGENCY_REGISTRATION);
+
   /** Where to go after signing in; bound from the query string by the router. */
   readonly returnUrl = input<string | undefined>(undefined);
-  readonly reason = input<LoginRedirectReason | undefined>(undefined);
+  readonly reason = input<LoginNotice | undefined>(undefined);
 
   protected readonly credentials = signal({ email: '', password: '' });
 
@@ -120,6 +130,7 @@ export class LoginComponent {
 
   protected readonly redirectMessage = () => {
     const reason = this.reason();
+    if (reason === 'registration-unavailable' && this.registrationEnabled()) return null;
     return reason ? REDIRECT_MESSAGES[reason] : null;
   };
 

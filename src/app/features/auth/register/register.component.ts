@@ -9,6 +9,10 @@ import {
   submit,
   validate,
 } from '@angular/forms/signals';
+import {
+  AGENCY_REGISTRATION,
+  FeatureFlagsService,
+} from '../../../core/feature-flags/feature-flags.service';
 import { AuthService } from '../../../core/auth/services/auth.service';
 import { toAppError, type AppError } from '../../../core/error/error-handler';
 import { AlertComponent } from '../../../shared/components/alert/alert.component';
@@ -30,62 +34,78 @@ const MAX_TEXT_LENGTH = 255;
   imports: [FormField, RouterLink, AlertComponent, SpinnerComponent],
   template: `
     <main class="auth-page">
-      <form class="auth-card" (submit)="onSubmit($event)" novalidate>
-        <h1>Registrar mi agencia</h1>
-        <p class="notice">
-          Crea tu organización y entra como administrador. No hace falta una invitación.
-        </p>
-
-        <label for="agency-name">Nombre comercial de la agencia</label>
-        <input
-          id="agency-name"
-          type="text"
-          autocomplete="organization"
-          [formField]="registerForm.agencyName"
-        />
-        @if (registerForm.agencyName().touched() && registerForm.agencyName().invalid()) {
-          <p class="field-error">
-            Ingresa el nombre comercial de la agencia (máximo 255 caracteres).
+      @if (registrationEnabled() === null) {
+        <app-spinner label="Verificando disponibilidad…" />
+      } @else if (!registrationEnabled()) {
+        <section class="auth-card">
+          <app-alert kind="info"
+            >El registro de nuevas agencias no está disponible en este momento.</app-alert
+          >
+          <a routerLink="/login">Iniciar sesión</a>
+        </section>
+      } @else {
+        <form class="auth-card" (submit)="onSubmit($event)" novalidate>
+          <h1>Registrar mi agencia</h1>
+          <p class="notice">
+            Crea tu organización y entra como administrador. No hace falta una invitación.
           </p>
-        }
 
-        <label for="full-name">Nombre completo</label>
-        <input id="full-name" type="text" autocomplete="name" [formField]="registerForm.fullName" />
-        @if (registerForm.fullName().touched() && registerForm.fullName().invalid()) {
-          <p class="field-error">Ingresa tu nombre completo.</p>
-        }
+          <label for="agency-name">Nombre comercial de la agencia</label>
+          <input
+            id="agency-name"
+            type="text"
+            autocomplete="organization"
+            [formField]="registerForm.agencyName"
+          />
+          @if (registerForm.agencyName().touched() && registerForm.agencyName().invalid()) {
+            <p class="field-error">
+              Ingresa el nombre comercial de la agencia (máximo 255 caracteres).
+            </p>
+          }
 
-        <label for="email">Correo corporativo</label>
-        <input id="email" type="email" autocomplete="username" [formField]="registerForm.email" />
-        @if (registerForm.email().touched() && registerForm.email().invalid()) {
-          <p class="field-error">Ingresa un correo electrónico válido.</p>
-        }
+          <label for="full-name">Nombre completo</label>
+          <input
+            id="full-name"
+            type="text"
+            autocomplete="name"
+            [formField]="registerForm.fullName"
+          />
+          @if (registerForm.fullName().touched() && registerForm.fullName().invalid()) {
+            <p class="field-error">Ingresa tu nombre completo.</p>
+          }
 
-        <label for="password">Contraseña</label>
-        <input
-          id="password"
-          type="password"
-          autocomplete="new-password"
-          [formField]="registerForm.password"
-        />
-        @if (registerForm.password().touched() && registerForm.password().invalid()) {
-          <p class="field-error">La contraseña debe tener al menos 8 caracteres.</p>
-        }
+          <label for="email">Correo corporativo</label>
+          <input id="email" type="email" autocomplete="username" [formField]="registerForm.email" />
+          @if (registerForm.email().touched() && registerForm.email().invalid()) {
+            <p class="field-error">Ingresa un correo electrónico válido.</p>
+          }
 
-        <button type="submit" [disabled]="registerForm().submitting()">
-          {{ registerForm().submitting() ? 'Creando agencia…' : 'Registrar agencia' }}
-        </button>
+          <label for="password">Contraseña</label>
+          <input
+            id="password"
+            type="password"
+            autocomplete="new-password"
+            [formField]="registerForm.password"
+          />
+          @if (registerForm.password().touched() && registerForm.password().invalid()) {
+            <p class="field-error">La contraseña debe tener al menos 8 caracteres.</p>
+          }
 
-        @if (registerForm().submitting()) {
-          <app-spinner label="Creando organización y administrador…" />
-        }
+          <button type="submit" [disabled]="registerForm().submitting()">
+            {{ registerForm().submitting() ? 'Creando agencia…' : 'Registrar agencia' }}
+          </button>
 
-        @if (error(); as failure) {
-          <app-alert kind="error">{{ failure.message }}</app-alert>
-        }
+          @if (registerForm().submitting()) {
+            <app-spinner label="Creando organización y administrador…" />
+          }
 
-        <p class="notice">¿Ya tienes cuenta? <a routerLink="/login">Iniciar sesión</a></p>
-      </form>
+          @if (error(); as failure) {
+            <app-alert kind="error">{{ failure.message }}</app-alert>
+          }
+
+          <p class="notice">¿Ya tienes cuenta? <a routerLink="/login">Iniciar sesión</a></p>
+        </form>
+      }
     </main>
   `,
   styles: `
@@ -115,6 +135,9 @@ const MAX_TEXT_LENGTH = 255;
 export class RegisterComponent {
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
+
+  private readonly flags = inject(FeatureFlagsService);
+  protected readonly registrationEnabled = this.flags.watch(AGENCY_REGISTRATION);
 
   protected readonly draft = signal({
     agencyName: '',
@@ -146,6 +169,9 @@ export class RegisterComponent {
 
     await submit(this.registerForm, async (fields) => {
       try {
+        if (!(await this.flags.enabled(AGENCY_REGISTRATION))) {
+          throw toAppError({ code: 'AGENCY_REGISTRATION_UNAVAILABLE' });
+        }
         await this.auth.registerAgency({
           agencyName: fields.agencyName().value(),
           fullName: fields.fullName().value(),
@@ -153,7 +179,14 @@ export class RegisterComponent {
           password: fields.password().value(),
         });
       } catch (failure) {
-        this.error.set(toAppError(failure));
+        const error = toAppError(failure);
+        if (error.code === 'AGENCY_REGISTRATION_UNAVAILABLE') {
+          await this.router.navigate(['/login'], {
+            queryParams: { reason: 'registration-unavailable' },
+          });
+        } else {
+          this.error.set(error);
+        }
         return undefined;
       }
 

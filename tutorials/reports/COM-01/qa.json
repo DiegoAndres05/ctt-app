@@ -1,7 +1,7 @@
 {
   "id": "COM-01",
   "status": "passed",
-  "validatedAt": "2026-11-29T23:53:41.607Z",
+  "validatedAt": "2026-11-30T22:07:40.027Z",
   "video": "output/COM-01.mp4",
   "sizeMb": 14.3,
   "durationSec": 128.75,
@@ -77,6 +77,12 @@
       "name": "Sin pantallas negras inesperadas (≥0,4 s)",
       "status": "pass",
       "detail": "ninguna"
+    },
+    {
+      "area": "Imagen",
+      "name": "Demo sin imagen congelada ≥ 12 s",
+      "status": "pass",
+      "detail": "sin tramos congelados largos"
     },
     {
       "area": "Audio",

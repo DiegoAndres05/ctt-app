@@ -2,7 +2,7 @@
 
 - **Estado:** passed
 - **Archivo:** `output/ADM-03.mp4` (8.8 MB, 81.71 s)
-- **Validado:** 2026-11-29T23:30:23.900Z
+- **Validado:** 2026-11-30T22:05:29.618Z
 
 | Área | Comprobación | Resultado | Detalle |
 | --- | --- | --- | --- |
@@ -18,6 +18,7 @@
 | Formato | Fuente nativa 1920×1080 (sin escalado) | ✅ | Grabación original capturada a 1920×1080 con deviceScaleFactor 1 |
 | Reproducción | Decodificación completa sin errores | ✅ | ffmpeg decodificó todos los fotogramas y muestras |
 | Imagen | Sin pantallas negras inesperadas (≥0,4 s) | ✅ | ninguna |
+| Imagen | Demo sin imagen congelada ≥ 12 s | ✅ | sin tramos congelados largos |
 | Audio | Sonoridad integrada −20…−14 LUFS | ✅ | -16.3 LUFS |
 | Audio | Pico verdadero ≤ −1 dBFS (sin saturación) | ✅ | -5.6 dBFS |
 | Audio | Sin silencios largos (> 6 s) | ✅ | ninguno |

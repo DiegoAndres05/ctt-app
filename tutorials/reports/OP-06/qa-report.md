@@ -2,7 +2,7 @@
 
 - **Estado:** passed
 - **Archivo:** `output/OP-06.mp4` (12.7 MB, 110.72 s)
-- **Validado:** 2026-11-30T16:10:07.820Z
+- **Validado:** 2026-11-30T22:12:34.165Z
 
 | Área | Comprobación | Resultado | Detalle |
 | --- | --- | --- | --- |
@@ -18,6 +18,7 @@
 | Formato | Fuente nativa 1920×1080 (sin escalado) | ✅ | Grabación original capturada a 1920×1080 con deviceScaleFactor 1 |
 | Reproducción | Decodificación completa sin errores | ✅ | ffmpeg decodificó todos los fotogramas y muestras |
 | Imagen | Sin pantallas negras inesperadas (≥0,4 s) | ✅ | ninguna |
+| Imagen | Demo sin imagen congelada ≥ 12 s | ✅ | sin tramos congelados largos |
 | Audio | Sonoridad integrada −20…−14 LUFS | ✅ | -16.1 LUFS |
 | Audio | Pico verdadero ≤ −1 dBFS (sin saturación) | ✅ | -4.8 dBFS |
 | Audio | Sin silencios largos (> 6 s) | ✅ | ninguno |

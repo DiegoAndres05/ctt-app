@@ -34,6 +34,12 @@ const SECTIONS: readonly { label: string; ids: readonly string[] }[] = [
   imports: [RouterLink, NgTemplateOutlet],
   template: `
     <nav class="sidebar" [class.collapsed]="collapsed()" aria-label="Principal">
+      @if (!collapsible()) {
+        <button type="button" class="row back" aria-label="Volver (cerrar menú)" (click)="closeRequest.emit()">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+          <span>Volver</span>
+        </button>
+      }
       <div class="brand">
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 24 24">
@@ -213,8 +219,7 @@ const SECTIONS: readonly { label: string; ids: readonly string[] }[] = [
       gap: 0.35rem;
     }
     svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-    .brand { display: flex; align-items: center; gap: 0.45rem; padding: 0.1rem 0.15rem 0.7rem; }
-    .brand-mark {
+    .brand { display: flex; align-items: center; gap: 0.45rem; padding: 0.1rem 0.15rem 0.7rem; }    .brand-mark {
       display: grid;
       place-items: center;
       flex: none;
@@ -370,6 +375,8 @@ export class SidebarNavComponent {
   readonly collapsible = input(true);
   readonly organizationName = input<string | null>(null);
   readonly navigated = output<void>();
+  /** Phone drawer only: the «Volver» row at the top asks the shell to close the menu. */
+  readonly closeRequest = output<void>();
   readonly collapseChange = output<boolean>();
   readonly signOut = output<void>();
 

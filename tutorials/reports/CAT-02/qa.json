@@ -1,7 +1,7 @@
 {
   "id": "CAT-02",
   "status": "passed",
-  "validatedAt": "2026-11-28T16:02:48.836Z",
+  "validatedAt": "2026-11-30T22:06:12.944Z",
   "video": "output/CAT-02.mp4",
   "sizeMb": 9.1,
   "durationSec": 94.68,
@@ -77,6 +77,12 @@
       "name": "Sin pantallas negras inesperadas (≥0,4 s)",
       "status": "pass",
       "detail": "ninguna"
+    },
+    {
+      "area": "Imagen",
+      "name": "Demo sin imagen congelada ≥ 12 s",
+      "status": "pass",
+      "detail": "sin tramos congelados largos"
     },
     {
       "area": "Audio",

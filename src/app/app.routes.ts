@@ -1,4 +1,6 @@
 import { Routes, type RedirectFunction } from '@angular/router';
+import { AGENCY_REGISTRATION } from './core/feature-flags/feature-flags.service';
+import { featureGuard } from './core/feature-flags/feature-flags.guards';
 import { authGuard } from './core/auth/guards/auth.guard';
 import { passwordChangeGuard } from './core/auth/guards/password-change.guard';
 import { roleGuard } from './core/auth/guards/role.guard';
@@ -21,6 +23,7 @@ const publicRoutes: Routes = [
   },
   {
     path: 'register',
+    canActivate: [featureGuard(AGENCY_REGISTRATION, '/login?reason=registration-unavailable')],
     title: 'Registrar agencia',
     loadComponent: () =>
       import('./features/auth/register/register.component').then((m) => m.RegisterComponent),

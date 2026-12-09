@@ -1,3 +1,5 @@
+import { signal } from '@angular/core';
+import { FeatureFlagsService } from '../../../core/feature-flags/feature-flags.service';
 import { TestBed, type ComponentFixture } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { vi } from 'vitest';
@@ -19,7 +21,11 @@ describe('LoginComponent returnUrl handling', () => {
     signIn = vi.fn(async () => undefined);
     TestBed.configureTestingModule({
       imports: [LoginComponent],
-      providers: [provideRouter([]), { provide: AuthService, useValue: { signIn } }],
+      providers: [
+        provideRouter([]),
+        { provide: FeatureFlagsService, useValue: { watch: () => signal(false) } },
+        { provide: AuthService, useValue: { signIn } },
+      ],
     });
     fixture = TestBed.createComponent(LoginComponent);
     const component = fixture.componentInstance as unknown as {

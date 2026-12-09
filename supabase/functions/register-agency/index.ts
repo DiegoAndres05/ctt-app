@@ -26,6 +26,7 @@ type ContractCode =
   | 'VALIDATION_ERROR'
   | 'EMAIL_ALREADY_EXISTS'
   | 'AGENCY_SLUG_EXISTS'
+  | 'AGENCY_REGISTRATION_UNAVAILABLE'
   | 'REGISTRATION_FAILED';
 
 interface RegisterAgencyBody {
@@ -90,6 +91,15 @@ Deno.serve(async (request: Request): Promise<Response> => {
   const admin = createClient(supabaseUrl, serviceRoleKey, {
     auth: { persistSession: false, autoRefreshToken: false },
   });
+
+  try {
+    const { data, error } = await admin.rpc('feature_enabled', { p_key: 'agency_registration' });
+    if (error || data !== true) {
+      return jsonResponse({ code: 'AGENCY_REGISTRATION_UNAVAILABLE' }, 503);
+    }
+  } catch {
+    return jsonResponse({ code: 'AGENCY_REGISTRATION_UNAVAILABLE' }, 503);
+  }
 
   const { data: created, error: createError } = await admin.auth.admin.createUser({
     email,
@@ -221,6 +231,7 @@ function mapAuthCreateError(message: string | undefined): ContractCode {
 }
 
 function mapRpcError(message: string): ContractCode {
+  if (message.includes('AGENCY_REGISTRATION_UNAVAILABLE')) return 'AGENCY_REGISTRATION_UNAVAILABLE';
   if (message.includes('EMAIL_ALREADY_EXISTS')) {
     return 'EMAIL_ALREADY_EXISTS';
   }
@@ -235,6 +246,8 @@ function mapRpcError(message: string): ContractCode {
 
 function statusFor(code: ContractCode): number {
   switch (code) {
+    case 'AGENCY_REGISTRATION_UNAVAILABLE':
+      return 503;
     case 'VALIDATION_ERROR':
       return 400;
     case 'EMAIL_ALREADY_EXISTS':

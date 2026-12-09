@@ -1,7 +1,7 @@
 {
   "id": "NAV-02",
   "status": "passed",
-  "validatedAt": "2026-11-30T15:40:55.871Z",
+  "validatedAt": "2026-11-30T22:09:28.076Z",
   "video": "output/NAV-02.mp4",
   "sizeMb": 10.9,
   "durationSec": 96.47,
@@ -77,6 +77,12 @@
       "name": "Sin pantallas negras inesperadas (≥0,4 s)",
       "status": "pass",
       "detail": "ninguna"
+    },
+    {
+      "area": "Imagen",
+      "name": "Demo sin imagen congelada ≥ 12 s",
+      "status": "pass",
+      "detail": "sin tramos congelados largos"
     },
     {
       "area": "Audio",

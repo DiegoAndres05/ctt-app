@@ -2,7 +2,7 @@
 
 - **Estado:** passed
 - **Archivo:** `output/COM-02.mp4` (14.1 MB, 118.04 s)
-- **Validado:** 2026-11-30T00:00:32.214Z
+- **Validado:** 2026-11-30T22:07:56.388Z
 
 | Área | Comprobación | Resultado | Detalle |
 | --- | --- | --- | --- |
@@ -18,6 +18,7 @@
 | Formato | Fuente nativa 1920×1080 (sin escalado) | ✅ | Grabación original capturada a 1920×1080 con deviceScaleFactor 1 |
 | Reproducción | Decodificación completa sin errores | ✅ | ffmpeg decodificó todos los fotogramas y muestras |
 | Imagen | Sin pantallas negras inesperadas (≥0,4 s) | ✅ | ninguna |
+| Imagen | Demo sin imagen congelada ≥ 12 s | ✅ | sin tramos congelados largos |
 | Audio | Sonoridad integrada −20…−14 LUFS | ✅ | -16 LUFS |
 | Audio | Pico verdadero ≤ −1 dBFS (sin saturación) | ✅ | -5.1 dBFS |
 | Audio | Sin silencios largos (> 6 s) | ✅ | ninguno |

@@ -78,6 +78,7 @@ class Recorder {
     this.events = [];
     this.cursor = { x: config.video.width * 0.55, y: config.video.height * 0.45 };
     this.t0 = null;
+    this.cuts = []; // [start, end] seconds removed from the final recording (app loading)
     this.fast = true; // setup phase: no pacing, no logging
   }
 
@@ -198,6 +199,19 @@ class Recorder {
 
   // ------------------------------------------------------------ actions
   async run(raw, ctx) {
+    // Automatic dead-air removal: when the app makes us wait (loading, server responses),
+    // keep the first 1.5 s on screen and cut the rest from the final video.
+    if (!this.fast && ['waitFor', 'waitForUrl', 'assertText', 'assertValue'].includes(raw.do)) {
+      const w0 = this.now();
+      await this.runAction(raw, ctx);
+      const w1 = this.now();
+      if (w1 - w0 > 4 && !this.cuts.some(([a, b]) => w0 >= a && w0 <= b)) this.cuts.push([w0 + 1.5, w1]);
+      return;
+    }
+    return this.runAction(raw, ctx);
+  }
+
+  async runAction(raw, ctx) {
     const a = { ...raw, target: raw.target ? tpl(raw.target, ctx) : undefined };
     if (a.secret && a.target) {
       // Mask secrets (temporary passwords) on screen: the value is typed but never legible.
@@ -391,6 +405,20 @@ class Recorder {
         }
         return sleep(350);
       }
+      case 'cut': {
+        // Runs the nested actions (typically waits for the app to load) and removes that
+        // stretch from the recording, like a video editor would. Events inside are dropped.
+        const a0 = this.now();
+        for (const inner of a.actions) await this.run(inner, ctx);
+        const a1 = this.now();
+        if (!this.fast && a1 - a0 > 0.3) {
+          // Replace any automatic cuts made by the nested waits: cuts must not overlap.
+          this.cuts = this.cuts.filter(([c0, c1]) => c1 <= a0 || c0 >= a1);
+          this.cuts.push([a0 + 0.15, a1]);
+          this.cuts.sort((x, y) => x[0] - y[0]);
+        }
+        return;
+      }
       case 'set':
         ctx.vars[a.name] = template(a.value, ctx);
         return;
@@ -423,9 +451,21 @@ class Recorder {
    * latest captured frame whose timestamp is <= k/fps. Frames are piped to ffmpeg, so
    * no container rounds per-image durations (the concat demuxer drifts by ~15 %).
    */
+  cutBefore(t) {
+    return this.cuts.reduce((sum, [a, b]) => sum + (t >= b ? b - a : t > a ? t - a : 0), 0);
+  }
+
+  mapTime(t) {
+    return Number((t - this.cutBefore(t)).toFixed(3));
+  }
+
+  inCut(t) {
+    return this.cuts.some(([a, b]) => t > a && t < b);
+  }
+
   async encode() {
     const fps = config.video.fps;
-    const total = Math.round(this.endT * fps);
+    const total = Math.round(this.mapTime(this.endT) * fps);
     const ff = spawn('ffmpeg', [
       '-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-',
       '-vf', 'format=yuv420p', '-c:v', 'libx264', '-crf', '14', '-preset', 'medium',
@@ -436,7 +476,9 @@ class Recorder {
     let cachedIdx = -1;
     let cached = null;
     for (let k = 0; k < total; k++) {
-      const t = k / fps;
+      // Output time k/fps maps back to recording time, skipping the cut stretches.
+      let t = k / fps;
+      for (const [a, b] of this.cuts) if (t >= a) t += b - a;
       while (idx + 1 < this.frames.length && this.frames[idx + 1].t <= t) idx++;
       if (idx !== cachedIdx) {
         cached = readFileSync(join(this.framesDir, this.frames[idx].file));
@@ -552,7 +594,8 @@ async function main() {
           throw new Error(`Paso ${seg.key} «${seg.step}» falló en ${action.do}: ${err.message.split('\n')[0]}`);
         }
       }
-      const minEnd = start + audioDur[seg.key] + config.recording.segmentGapMs / 1000;
+      const cutInSeg = rec.cutBefore(rec.now()) - rec.cutBefore(start);
+      const minEnd = start + cutInSeg + audioDur[seg.key] + config.recording.segmentGapMs / 1000;
       const remaining = minEnd - rec.now();
       if (remaining > 0) await sleep(remaining * 1000);
       segments.push({ key: seg.key, step: seg.step, start: Number(start.toFixed(3)), end: Number(rec.now().toFixed(3)) });
@@ -564,7 +607,9 @@ async function main() {
 
     writeFileSync(join(outDir, 'events.json'), JSON.stringify({
       id, fps: config.video.fps, width: config.video.width, height: config.video.height,
-      duration: Number(rec.endT.toFixed(3)), frames: rec.frames.length, segments, events: rec.events,
+      duration: rec.mapTime(rec.endT), frames: rec.frames.length, cuts: rec.cuts,
+      segments: segments.map((g) => ({ ...g, start: rec.mapTime(g.start), end: rec.mapTime(g.end) })),
+      events: rec.events.filter((e) => !rec.inCut(e.t)).map((e) => ({ ...e, t: rec.mapTime(e.t) })),
     }));
     const safeVars = Object.fromEntries(Object.entries(ctx.vars).filter(([k]) => !/password|contrase/i.test(k)).map(([k, v]) => [k, /\/q\/|\/r\//.test(String(v)) ? '<enlace con token omitido>' : v]));
     writeFileSync(join(outDir, 'session.json'), JSON.stringify({

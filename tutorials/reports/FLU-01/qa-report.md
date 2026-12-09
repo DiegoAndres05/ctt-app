@@ -2,7 +2,7 @@
 
 - **Estado:** passed_with_warnings
 - **Archivo:** `output/FLU-01.mp4` (12.5 MB, 134.02 s)
-- **Validado:** 2026-11-30T00:19:18.329Z
+- **Validado:** 2026-11-30T22:08:58.441Z
 
 | Área | Comprobación | Resultado | Detalle |
 | --- | --- | --- | --- |
@@ -18,6 +18,7 @@
 | Formato | Fuente nativa 1920×1080 (sin escalado) | ✅ | Grabación original capturada a 1920×1080 con deviceScaleFactor 1 |
 | Reproducción | Decodificación completa sin errores | ✅ | ffmpeg decodificó todos los fotogramas y muestras |
 | Imagen | Sin pantallas negras inesperadas (≥0,4 s) | ✅ | ninguna |
+| Imagen | Demo sin imagen congelada ≥ 12 s | ✅ | sin tramos congelados largos |
 | Audio | Sonoridad integrada −20…−14 LUFS | ✅ | -15.9 LUFS |
 | Audio | Pico verdadero ≤ −1 dBFS (sin saturación) | ✅ | -4.5 dBFS |
 | Audio | Sin silencios largos (> 6 s) | ⚠️ | 2: 6.978125, 7.2705 s |

@@ -1,15 +1,15 @@
 # Academia CTTAdmin · Resumen de producción
 
 - **Videos:** 29 (CFG-02 integrado en CFG-01)
-- **Duración total:** 56:36 min
-- **Tamaño total:** 318 MB
+- **Duración total:** 51:41 min
+- **Tamaño total:** 310 MB
 - **Formato:** MP4 H.264 + AAC, 1920×1080 nativo, 30 fps, subtítulos ES (pista + SRT/VTT)
-- **Validación:** 22 aprobados, 7 aprobados con avisos, 0 fallidos
+- **Validación:** 24 aprobados, 5 aprobados con avisos, 0 fallidos (incluye control de imagen congelada ≥ 12 s)
 
 | ID | Categoría | Título | Duración | MB | QA | Avisos |
 |---|---|---|---|---|---|---|
 | PP-01 | Primeros pasos | Iniciar sesión y cambiar tu contraseña inicial | 1:29 | 6.9 | passed | — |
-| PP-02 | Primeros pasos | Registrar una nueva agencia | 2:51 | 9.5 | passed_with_warnings | Sin silencios largos (> 6 s): 1: 91.726125 s |
+| PP-02 | Primeros pasos | Registrar una nueva agencia | 1:22 | 6.3 | passed | — |
 | NAV-01 | Navegación general | Recorrido por el panel: menú, búsqueda y secciones | 1:50 | 9.9 | passed | — |
 | NAV-02 | Navegación general | Tu Dashboard: embudo, tiempos e ingresos | 1:36 | 10.9 | passed | — |
 | OP-01 | Gestión operativa | Registrar una solicitud de cliente | 2:35 | 14.4 | passed | — |
@@ -19,7 +19,7 @@
 | OP-05 | Gestión operativa | Verificar disponibilidad con proveedores | 1:50 | 12.7 | passed | — |
 | OP-06 | Gestión operativa | Seguimiento de pre-reservas y sus estados | 1:51 | 12.7 | passed | — |
 | OP-07 | Gestión operativa | Confirmar una reserva con abono manual | 1:43 | 10.4 | passed | — |
-| OP-08 | Gestión operativa | Operar la reserva: proveedores, pagos y estados | 5:14 | 19.6 | passed_with_warnings | Sin silencios largos (> 6 s): 1: 207.037437 s |
+| OP-08 | Gestión operativa | Operar la reserva: proveedores, pagos y estados | 1:48 | 14.3 | passed | — |
 | COM-01 | Gestión comercial | Crear y emitir una cotización | 2:09 | 14.3 | passed | — |
 | COM-02 | Gestión comercial | Respuestas del cliente y nuevas versiones | 1:58 | 14.1 | passed | — |
 | COM-03 | Gestión comercial | La propuesta pública: lo que ve tu viajero | 1:29 | 9.7 | passed | — |

@@ -1,8 +1,8 @@
 # Informe de calidad · OP-08
 
-- **Estado:** passed_with_warnings
-- **Archivo:** `output/OP-08.mp4` (19.6 MB, 314.11 s)
-- **Validado:** 2026-11-30T16:28:19.490Z
+- **Estado:** passed
+- **Archivo:** `output/OP-08.mp4` (14.3 MB, 107.58 s)
+- **Validado:** 2026-11-30T22:21:26.975Z
 
 | Área | Comprobación | Resultado | Detalle |
 | --- | --- | --- | --- |
@@ -14,13 +14,14 @@
 | Formato | Píxel yuv420p (compatibilidad) | ✅ | yuv420p |
 | Formato | Audio AAC | ✅ | aac 48000 Hz 2 ch |
 | Formato | Pista de subtítulos (mov_text, es) | ✅ | mov_text lang=spa |
-| Formato | Duración = línea de tiempo | ✅ | 314.11s vs 314.10s |
+| Formato | Duración = línea de tiempo | ✅ | 107.58s vs 107.57s |
 | Formato | Fuente nativa 1920×1080 (sin escalado) | ✅ | Grabación original capturada a 1920×1080 con deviceScaleFactor 1 |
 | Reproducción | Decodificación completa sin errores | ✅ | ffmpeg decodificó todos los fotogramas y muestras |
 | Imagen | Sin pantallas negras inesperadas (≥0,4 s) | ✅ | ninguna |
+| Imagen | Demo sin imagen congelada ≥ 12 s | ✅ | sin tramos congelados largos |
 | Audio | Sonoridad integrada −20…−14 LUFS | ✅ | -16.1 LUFS |
 | Audio | Pico verdadero ≤ −1 dBFS (sin saturación) | ✅ | -5.2 dBFS |
-| Audio | Sin silencios largos (> 6 s) | ⚠️ | 1: 207.037437 s |
+| Audio | Sin silencios largos (> 6 s) | ✅ | ninguno |
 | Sincronía | Voz alineada al inicio de cada paso (±1 fotograma) | ✅ | desfase máximo 1 fotogramas |
 | Sincronía | La narración no invade el paso siguiente | ✅ | 7 pasos correctos |
 | Sincronía | Cursor y clics registrados desde la interacción real | ✅ | 170 posiciones, 6 clics |

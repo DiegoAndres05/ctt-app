@@ -1,8 +1,8 @@
 # Informe de calidad · ERR-01
 
 - **Estado:** passed_with_warnings
-- **Archivo:** `output/ERR-01.mp4` (13.4 MB, 131.73 s)
-- **Validado:** 2026-11-30T00:11:53.522Z
+- **Archivo:** `output/ERR-01.mp4` (13.8 MB, 129.88 s)
+- **Validado:** 2026-12-02T15:29:21.353Z
 
 | Área | Comprobación | Resultado | Detalle |
 | --- | --- | --- | --- |
@@ -14,13 +14,14 @@
 | Formato | Píxel yuv420p (compatibilidad) | ✅ | yuv420p |
 | Formato | Audio AAC | ✅ | aac 48000 Hz 2 ch |
 | Formato | Pista de subtítulos (mov_text, es) | ✅ | mov_text lang=spa |
-| Formato | Duración = línea de tiempo | ✅ | 131.73s vs 131.73s |
+| Formato | Duración = línea de tiempo | ✅ | 129.88s vs 129.87s |
 | Formato | Fuente nativa 1920×1080 (sin escalado) | ✅ | Grabación original capturada a 1920×1080 con deviceScaleFactor 1 |
 | Reproducción | Decodificación completa sin errores | ✅ | ffmpeg decodificó todos los fotogramas y muestras |
 | Imagen | Sin pantallas negras inesperadas (≥0,4 s) | ✅ | ninguna |
-| Audio | Sonoridad integrada −20…−14 LUFS | ✅ | -16.1 LUFS |
+| Imagen | Demo sin imagen congelada ≥ 12 s | ✅ | sin tramos congelados largos |
+| Audio | Sonoridad integrada −20…−14 LUFS | ✅ | -16.2 LUFS |
 | Audio | Pico verdadero ≤ −1 dBFS (sin saturación) | ✅ | -4.6 dBFS |
-| Audio | Sin silencios largos (> 6 s) | ⚠️ | 1: 10.725708 s |
+| Audio | Sin silencios largos (> 6 s) | ⚠️ | 1: 9.259042 s |
 | Sincronía | Voz alineada al inicio de cada paso (±1 fotograma) | ✅ | desfase máximo 1 fotogramas |
 | Sincronía | La narración no invade el paso siguiente | ✅ | 6 pasos correctos |
 | Sincronía | Cursor y clics registrados desde la interacción real | ✅ | 681 posiciones, 21 clics |

@@ -1,7 +1,7 @@
 {
   "id": "OP-07",
   "status": "passed",
-  "validatedAt": "2026-11-30T16:14:51.252Z",
+  "validatedAt": "2026-11-30T22:12:47.704Z",
   "video": "output/OP-07.mp4",
   "sizeMb": 10.4,
   "durationSec": 102.93,
@@ -77,6 +77,12 @@
       "name": "Sin pantallas negras inesperadas (≥0,4 s)",
       "status": "pass",
       "detail": "ninguna"
+    },
+    {
+      "area": "Imagen",
+      "name": "Demo sin imagen congelada ≥ 12 s",
+      "status": "pass",
+      "detail": "sin tramos congelados largos"
     },
     {
       "area": "Audio",

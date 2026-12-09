@@ -1695,3 +1695,14 @@ a.menu-item:hover {
     resize: none;
   }
 }
+
+/* «Volver» at the top of the phone menu (sidebar-nav is at its 4 kB component-style budget). */
+app-sidebar-nav .row.back {
+  justify-content: flex-start;
+  font-weight: 600;
+}
+
+app-sidebar-nav .row.back svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}

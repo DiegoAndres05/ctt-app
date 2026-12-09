@@ -110,3 +110,83 @@ agent-and-above inside the shell, under Comercial / Reservas (`minRole: 'agent'`
 5. On success it signs the founder in (so `custom_access_token_hook` injects claims and
    `password_verification_hook` records `login_success`) and returns the session.
 6. `AuthService.registerAgency` installs that session and navigates to `/dashboard`.
+
+## Control global de funcionalidades (074)
+
+El alta es pública para quien funda una agencia. El navegador llama a la Edge Function
+y solo el servidor tiene permiso de ejecutar la RPC de alta. Los roles `admin`,
+`operator` y `agent` pertenecen a una agencia. La gestión de una decisión global
+se realiza en Supabase con permisos de operador del proyecto.
+
+### Modelo y evaluación
+
+La migración `074_global_feature_flags.sql` crea `public.feature_flags`. Cada fila
+tiene un UUID, una `key` única en snake_case, `name`, `description`, un booleano
+`enabled` y marcas `created_at` y `updated_at` con zona horaria. `updated_by`
+apunta al UUID de Auth del actor cuando existe un contexto de Supabase Auth. Es nulo al
+crear la flag o si se elimina esa cuenta. Se siembra `agency_registration = true`.
+
+1. Login y registro observan la clave con `FeatureFlagsService.watch`. El navegador
+   consulta `feature_enabled(p_key)` al abrir la pantalla, cada 30 segundos, al
+   recuperar el foco y al recibir un evento de desconexión. El estado vive en la
+   pantalla. Una clave ausente, una respuesta fallida o una consulta de más de cinco
+   segundos cierran el registro. El acceso directo y el envío vuelven a consultar.
+2. La Edge Function consulta esa misma RPC antes de crear la cuenta en Auth.
+3. Un trigger `BEFORE INSERT` en `organizations` verifica la fila habilitada y toma
+   un bloqueo compartido hasta el commit. Una desactivación concurrente espera a
+   un alta ya admitida o se confirma primero e impide el alta. El control cubre
+   también inserciones directas de procesos con permisos de escritura.
+4. Si la desactivación ocurre después del alta provisional en Auth, la Edge Function
+   ejecuta la compensación existente y responde HTTP 503 con
+   `AGENCY_REGISTRATION_UNAVAILABLE`. Un fallo al consultar la flag al inicio devuelve
+   el mismo código. La interfaz ofrece volver al login y mantiene el acceso de los
+   colaboradores a las agencias existentes.
+
+### Operar el interruptor en Supabase
+
+En **Supabase → Table Editor → public.feature_flags**, abrir la fila con
+`key = agency_registration`, cambiar `enabled` y guardar. También se puede usar
+el SQL Editor con un rol privilegiado:
+
+```sql
+UPDATE public.feature_flags SET enabled = false WHERE key = 'agency_registration';
+```
+
+Usar `true` para reactivar. El trigger mantiene la fecha de modificación.
+Una operación de consola sin identidad de Supabase Auth deja `updated_by` nulo.
+RLS y los privilegios de tabla bloquean las escrituras desde el cliente para todos
+los roles del CMS. La RPC pública devuelve únicamente el booleano solicitado.
+
+### Incorporar otra funcionalidad
+
+Por ejemplo, para controlar una futura exportación de informes, añadir la fila
+en una nueva migración. El valor inicial debe corresponder al comportamiento
+que se desea conservar.
+
+```sql
+INSERT INTO public.feature_flags (key, name, description, enabled)
+VALUES ('report_export', 'Exportar informes', 'Permite descargar informes del CMS.', true);
+```
+
+La fila se administra en Supabase. Usar
+`FeatureFlagsService.watch('report_export')` en el elemento que inicia la exportación
+y, si tiene ruta propia, añadir `featureGuard('report_export', '/reports')`.
+En la operación del servidor, conservar el permiso de informes y exigir también
+`public.feature_enabled('report_export')` antes de entregar el archivo. Para
+escrituras que deban ordenarse con el cambio de estado, bloquear la fila de la flag
+en la transacción, como hace el trigger de alta. Cubrir los dos estados y los
+permisos de la nueva operación en pruebas.
+
+### Instalación y reversión técnica
+
+Aplicar la migración antes de actualizar la Edge Function y el panel. Los cambios
+posteriores del interruptor se aplican en la base de datos. Para retirar la
+infraestructura, conservar primero los valores y responsables que se quieran
+archivar, restaurar las versiones anteriores del panel y la Edge Function y,
+cuando ya no haya consumidores, retirar en una migración transaccional el trigger
+`check_agency_registration` de `organizations`, su función, `feature_enabled`, la tabla y finalmente `stamp_feature_flag`. Borrar una
+fila activa cierra la funcionalidad. Mantener la fila permite reactivarla.
+
+Las pruebas de este flujo se ejecutan con `npm test -- --watch=false`,
+`npx --no-install vitest run supabase/tests/register-agency.spec.ts` y
+`bash supabase/tests/run-sql-tests.sh supabase/tests/global_feature_flags_test.sql supabase/tests/us5_register_agency_test.sql`.

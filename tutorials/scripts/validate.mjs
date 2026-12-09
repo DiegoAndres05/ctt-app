@@ -57,6 +57,23 @@ add('Reproducción', 'Decodificación completa sin errores', decodeErrors ? 'fai
 const black = [...ff(['-i', video, '-vf', 'blackdetect=d=0.4:pix_th=0.10', '-an', '-f', 'null', '-']).matchAll(/black_start:([\d.]+) black_end:([\d.]+)/g)].map((m) => [Number(m[1]), Number(m[2])]);
 add('Imagen', 'Sin pantallas negras inesperadas (≥0,4 s)', black.length ? 'fail' : 'pass', black.length ? JSON.stringify(black) : 'ninguna');
 
+// ----------------------------------------------------------------- frozen picture
+// Long stretches without any change usually mean the app was loading on camera.
+// Card scenes are static by design, so only the demo range is checked.
+{
+  const demoScene = timeline.scenes.find((x) => x.type === 'demo');
+  const d0 = demoScene.from / timeline.fps;
+  const d1 = (demoScene.from + demoScene.duration) / timeline.fps;
+  const freezes = [...ff(['-i', video, '-vf', 'scale=480:-1,freezedetect=n=0.001:d=12', '-an', '-f', 'null', '-'])
+    .matchAll(/freeze_start: ([\d.]+)[\s\S]*?freeze_duration: ([\d.]+)/g)]
+    .map((m) => [Number(m[1]), Number(m[2])])
+    .filter(([st, du]) => st < d1 && st + du > d0)
+    .map(([st, du]) => [Math.max(st, d0), Math.min(st + du, d1)])
+    .filter(([a, b]) => b - a >= 12);
+  add('Imagen', 'Demo sin imagen congelada ≥ 12 s', freezes.length ? 'fail' : 'pass',
+    freezes.length ? freezes.map(([a, b]) => `${a.toFixed(1)}–${b.toFixed(1)} s`).join(', ') : 'sin tramos congelados largos');
+}
+
 // ----------------------------------------------------------------- audio quality
 const ebur = ff(['-i', video, '-vn', '-af', 'ebur128=peak=true', '-f', 'null', '-']);
 const lufs = Number((ebur.match(/I:\s+(-?[\d.]+) LUFS/g) ?? []).at(-1)?.match(/-?[\d.]+/)[0]);

@@ -2,7 +2,7 @@
 
 - **Estado:** passed_with_warnings
 - **Archivo:** `output/CAT-01.mp4` (14.5 MB, 151.25 s)
-- **Validado:** 2026-11-29T23:35:10.705Z
+- **Validado:** 2026-11-30T22:05:59.494Z
 
 | Área | Comprobación | Resultado | Detalle |
 | --- | --- | --- | --- |
@@ -18,6 +18,7 @@
 | Formato | Fuente nativa 1920×1080 (sin escalado) | ✅ | Grabación original capturada a 1920×1080 con deviceScaleFactor 1 |
 | Reproducción | Decodificación completa sin errores | ✅ | ffmpeg decodificó todos los fotogramas y muestras |
 | Imagen | Sin pantallas negras inesperadas (≥0,4 s) | ✅ | ninguna |
+| Imagen | Demo sin imagen congelada ≥ 12 s | ✅ | sin tramos congelados largos |
 | Audio | Sonoridad integrada −20…−14 LUFS | ✅ | -16.2 LUFS |
 | Audio | Pico verdadero ≤ −1 dBFS (sin saturación) | ✅ | -5.2 dBFS |
 | Audio | Sin silencios largos (> 6 s) | ⚠️ | 1: 9.428354 s |

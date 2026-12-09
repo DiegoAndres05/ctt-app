@@ -84,7 +84,10 @@ export class SupabaseService {
     const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
     const isSessionTeardown = url.includes('/auth/v1/') || url.includes('/rpc/record_session_end');
     // Public onboarding must work even if a stale expired session is still in this tab.
-    const isPublicOnboarding = url.includes('/functions/v1/register-agency');
+    const path = new URL(url, environment.supabaseUrl).pathname;
+    const isPublicOnboarding =
+      path.endsWith('/functions/v1/register-agency') ||
+      path.endsWith('/rest/v1/rpc/feature_enabled');
 
     if (!isSessionTeardown && !isPublicOnboarding && this.activity.check() !== 'active') {
       return Promise.reject(new Error('SESSION_EXPIRED'));

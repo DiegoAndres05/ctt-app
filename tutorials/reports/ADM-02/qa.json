@@ -1,7 +1,7 @@
 {
   "id": "ADM-02",
   "status": "passed",
-  "validatedAt": "2026-11-30T17:15:19.493Z",
+  "validatedAt": "2026-11-30T22:05:18.877Z",
   "video": "output/ADM-02.mp4",
   "sizeMb": 10.2,
   "durationSec": 96.68,
@@ -77,6 +77,12 @@
       "name": "Sin pantallas negras inesperadas (≥0,4 s)",
       "status": "pass",
       "detail": "ninguna"
+    },
+    {
+      "area": "Imagen",
+      "name": "Demo sin imagen congelada ≥ 12 s",
+      "status": "pass",
+      "detail": "sin tramos congelados largos"
     },
     {
       "area": "Audio",

@@ -1,10 +1,10 @@
 {
   "id": "PP-02",
-  "status": "passed_with_warnings",
-  "validatedAt": "2026-11-30T16:39:06.438Z",
+  "status": "passed",
+  "validatedAt": "2026-11-30T22:50:08.798Z",
   "video": "output/PP-02.mp4",
-  "sizeMb": 9.5,
-  "durationSec": 171.35,
+  "sizeMb": 6.3,
+  "durationSec": 82.22,
   "checks": [
     {
       "area": "Formato",
@@ -58,7 +58,7 @@
       "area": "Formato",
       "name": "Duración = línea de tiempo",
       "status": "pass",
-      "detail": "171.35s vs 171.33s"
+      "detail": "82.22s vs 82.20s"
     },
     {
       "area": "Formato",
@@ -79,6 +79,12 @@
       "detail": "ninguna"
     },
     {
+      "area": "Imagen",
+      "name": "Demo sin imagen congelada ≥ 12 s",
+      "status": "pass",
+      "detail": "sin tramos congelados largos"
+    },
+    {
       "area": "Audio",
       "name": "Sonoridad integrada −20…−14 LUFS",
       "status": "pass",
@@ -93,8 +99,8 @@
     {
       "area": "Audio",
       "name": "Sin silencios largos (> 6 s)",
-      "status": "warn",
-      "detail": "1: 91.726125 s"
+      "status": "pass",
+      "detail": "ninguno"
     },
     {
       "area": "Sincronía",
@@ -136,7 +142,7 @@
       "area": "Funcional",
       "name": "Operación demostrada verificada en la app real",
       "status": "pass",
-      "detail": "Viajes Paredes Demo · /dashboard"
+      "detail": "Viajes Arango Demo · /dashboard"
     },
     {
       "area": "Funcional",

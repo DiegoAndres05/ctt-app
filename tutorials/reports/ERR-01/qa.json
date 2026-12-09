@@ -1,10 +1,10 @@
 {
   "id": "ERR-01",
   "status": "passed_with_warnings",
-  "validatedAt": "2026-11-30T00:11:53.522Z",
+  "validatedAt": "2026-12-02T15:29:21.353Z",
   "video": "output/ERR-01.mp4",
-  "sizeMb": 13.4,
-  "durationSec": 131.73,
+  "sizeMb": 13.8,
+  "durationSec": 129.88,
   "checks": [
     {
       "area": "Formato",
@@ -58,7 +58,7 @@
       "area": "Formato",
       "name": "Duración = línea de tiempo",
       "status": "pass",
-      "detail": "131.73s vs 131.73s"
+      "detail": "129.88s vs 129.87s"
     },
     {
       "area": "Formato",
@@ -79,10 +79,16 @@
       "detail": "ninguna"
     },
     {
+      "area": "Imagen",
+      "name": "Demo sin imagen congelada ≥ 12 s",
+      "status": "pass",
+      "detail": "sin tramos congelados largos"
+    },
+    {
       "area": "Audio",
       "name": "Sonoridad integrada −20…−14 LUFS",
       "status": "pass",
-      "detail": "-16.1 LUFS"
+      "detail": "-16.2 LUFS"
     },
     {
       "area": "Audio",
@@ -94,7 +100,7 @@
       "area": "Audio",
       "name": "Sin silencios largos (> 6 s)",
       "status": "warn",
-      "detail": "1: 10.725708 s"
+      "detail": "1: 9.259042 s"
     },
     {
       "area": "Sincronía",

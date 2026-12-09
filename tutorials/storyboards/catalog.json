@@ -124,7 +124,7 @@
       "storyboard": "storyboards/NAV-02.json",
       "browserActions": "storyboards/NAV-02.json",
       "testData": "Tenant demo con solicitudes y pre-reservas.",
-      "expectedResult": "Abres un pendiente directamente desde el Dashboard."
+      "expectedResult": "Sabes leer cada bloque del Dashboard y abrir el reporte de embudo desde él."
     },
     {
       "id": "OP-01",
@@ -319,7 +319,7 @@
       "storyboard": "storyboards/OP-08.json",
       "browserActions": "storyboards/OP-08.json",
       "testData": "Reserva confirmada del tenant demo.",
-      "expectedResult": "Voucher visible para el viajero."
+      "expectedResult": "Orden marcada como enviada, abono registrado con saldo actualizado y reserva En ejecución."
     },
     {
       "id": "COM-01",

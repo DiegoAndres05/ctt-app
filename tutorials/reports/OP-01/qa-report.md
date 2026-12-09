@@ -2,7 +2,7 @@
 
 - **Estado:** passed
 - **Archivo:** `output/OP-01.mp4` (14.4 MB, 154.9 s)
-- **Validado:** 2026-11-27T21:09:41.300Z
+- **Validado:** 2026-11-30T22:09:48.858Z
 
 | Área | Comprobación | Resultado | Detalle |
 | --- | --- | --- | --- |
@@ -18,6 +18,7 @@
 | Formato | Fuente nativa 1920×1080 (sin escalado) | ✅ | Grabación original capturada a 1920×1080 con deviceScaleFactor 1 |
 | Reproducción | Decodificación completa sin errores | ✅ | ffmpeg decodificó todos los fotogramas y muestras |
 | Imagen | Sin pantallas negras inesperadas (≥0,4 s) | ✅ | ninguna |
+| Imagen | Demo sin imagen congelada ≥ 12 s | ✅ | sin tramos congelados largos |
 | Audio | Sonoridad integrada −20…−14 LUFS | ✅ | -16.2 LUFS |
 | Audio | Pico verdadero ≤ −1 dBFS (sin saturación) | ✅ | -4.9 dBFS |
 | Audio | Sin silencios largos (> 6 s) | ✅ | ninguno |
@@ -31,4 +32,5 @@
 | Funcional | Entorno local (sin producción) | ✅ | http://localhost:4300 |
 | Privacidad | Sin tokens, contraseñas, tarjetas ni correos reales | ✅ | solo dominios .test y datos ficticios |
 | Privacidad | Inicio de sesión fuera de cámara | ✅ | La grabación empieza después de autenticar; el campo contraseña nunca se filma. |
+| Privacidad | Enlaces con token y claves difuminados | ✅ | Mecanismo activo en la grabación (difumina /q/…, /r/… y pk_…); comprobación visual en los fotogramas de revisión, sin OCR. |
 | Imagen | Fotogramas de revisión extraídos | ✅ | reports/OP-01/frames/ (16) + contact-sheet.jpg |

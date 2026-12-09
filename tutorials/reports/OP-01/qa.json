@@ -1,7 +1,7 @@
 {
   "id": "OP-01",
   "status": "passed",
-  "validatedAt": "2026-11-27T21:09:41.300Z",
+  "validatedAt": "2026-11-30T22:09:48.858Z",
   "video": "output/OP-01.mp4",
   "sizeMb": 14.4,
   "durationSec": 154.9,
@@ -77,6 +77,12 @@
       "name": "Sin pantallas negras inesperadas (≥0,4 s)",
       "status": "pass",
       "detail": "ninguna"
+    },
+    {
+      "area": "Imagen",
+      "name": "Demo sin imagen congelada ≥ 12 s",
+      "status": "pass",
+      "detail": "sin tramos congelados largos"
     },
     {
       "area": "Audio",
@@ -155,6 +161,12 @@
       "name": "Inicio de sesión fuera de cámara",
       "status": "pass",
       "detail": "La grabación empieza después de autenticar; el campo contraseña nunca se filma."
+    },
+    {
+      "area": "Privacidad",
+      "name": "Enlaces con token y claves difuminados",
+      "status": "pass",
+      "detail": "Mecanismo activo en la grabación (difumina /q/…, /r/… y pk_…); comprobación visual en los fotogramas de revisión, sin OCR."
     },
     {
       "area": "Imagen",

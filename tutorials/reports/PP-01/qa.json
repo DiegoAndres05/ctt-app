@@ -1,7 +1,7 @@
 {
   "id": "PP-01",
   "status": "passed",
-  "validatedAt": "2026-11-30T16:31:42.093Z",
+  "validatedAt": "2026-11-30T22:49:55.559Z",
   "video": "output/PP-01.mp4",
   "sizeMb": 6.9,
   "durationSec": 88.77,
@@ -77,6 +77,12 @@
       "name": "Sin pantallas negras inesperadas (≥0,4 s)",
       "status": "pass",
       "detail": "ninguna"
+    },
+    {
+      "area": "Imagen",
+      "name": "Demo sin imagen congelada ≥ 12 s",
+      "status": "pass",
+      "detail": "sin tramos congelados largos"
     },
     {
       "area": "Audio",

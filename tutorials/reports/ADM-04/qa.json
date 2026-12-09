@@ -1,7 +1,7 @@
 {
   "id": "ADM-04",
   "status": "passed",
-  "validatedAt": "2026-11-28T23:10:12.528Z",
+  "validatedAt": "2026-11-30T22:05:39.915Z",
   "video": "output/ADM-04.mp4",
   "sizeMb": 6.6,
   "durationSec": 75.78,
@@ -77,6 +77,12 @@
       "name": "Sin pantallas negras inesperadas (≥0,4 s)",
       "status": "pass",
       "detail": "ninguna"
+    },
+    {
+      "area": "Imagen",
+      "name": "Demo sin imagen congelada ≥ 12 s",
+      "status": "pass",
+      "detail": "sin tramos congelados largos"
     },
     {
       "area": "Audio",
