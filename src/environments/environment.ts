@@ -1,16 +1,11 @@
-/**
- * Default (production) environment.
- *
- * `supabaseAnonKey` is the public anon key: it is safe to ship to the browser because every
- * request it authorizes is still evaluated by Row Level Security. The service role key is
- * NEVER referenced from the frontend.
- *
- * Values below are placeholders and must be replaced by the deployment pipeline.
- */
+// Public values injected by the production build. Local and Docker builds replace this file.
+declare const CTT_SUPABASE_URL: string;
+declare const CTT_SUPABASE_KEY: string;
+
 export const environment = {
   production: true,
-  supabaseUrl: 'SUPABASE_URL_PLACEHOLDER',
-  supabaseAnonKey: 'SUPABASE_ANON_KEY_PLACEHOLDER',
+  supabaseUrl: CTT_SUPABASE_URL,
+  supabaseAnonKey: CTT_SUPABASE_KEY,
   /** Session invalidated after this much inactivity (8h inactivity limit). */
   sessionIdleTimeoutMs: 8 * 60 * 60 * 1000,
   /** Session invalidated this long after it was issued, regardless of activity (24h absolute). */
