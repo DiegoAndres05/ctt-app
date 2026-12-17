@@ -508,8 +508,13 @@
           @for (gate of gates(); track gate.id) {
             <li [class.ok]="gate.ok">
               <span class="gate-mark" aria-hidden="true">{{ gate.ok ? '✓' : '•' }}</span>
-              <span class="visually-hidden">{{ gate.ok ? 'Listo' : 'Pendiente' }}:</span>
-              {{ gate.label }}
+              <span>
+                <span class="visually-hidden">{{ gate.ok ? 'Listo' : 'Pendiente' }}:</span>
+                {{ gate.label }}
+                @if (!gate.ok && gate.hint && canEdit() && saved()) {
+                  <span class="gate-hint">{{ gate.hint }}</span>
+                }
+              </span>
             </li>
           }
         </ul>

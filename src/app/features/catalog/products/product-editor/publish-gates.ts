@@ -6,6 +6,19 @@ export interface PublishGate {
   id: string;
   label: string;
   ok: boolean;
+  /** What to do when the gate is pending, when the label alone does not say it. */
+  hint?: string;
+}
+
+/**
+ * Initial choice of the «Estado comercial» selector. A draft product is one step away from
+ * `active`, so the selector starts there: «Actualizar estado» must never turn a draft into
+ * `inactive` by default. Only a product that is already inactive starts on `inactive`.
+ */
+export function initialStatusChoice(
+  status: ProductStatus | null | undefined,
+): Extract<ProductStatus, 'active' | 'inactive'> {
+  return status === 'inactive' ? 'inactive' : 'active';
 }
 
 export interface PublishGateInput {
@@ -24,7 +37,12 @@ export function publishGates(input: PublishGateInput): PublishGate[] {
   const warnings = parseBilingualLines(draft.warningsText);
   const warningsOk = warnings.every((pair) => pair.es && pair.en);
   const gates: PublishGate[] = [
-    { id: 'active', label: 'El producto está activo', ok: input.productStatus === 'active' },
+    {
+      id: 'active',
+      label: 'El producto está activo',
+      ok: input.productStatus === 'active',
+      hint: 'Elige «Activo» en «Estado comercial» y pulsa «Actualizar estado».',
+    },
     { id: 'tariff', label: 'Hay una tarifa vigente', ok: input.hasTariff },
     { id: 'cover', label: 'Hay una foto principal', ok: input.hasCover },
     { id: 'name-es', label: 'Nombre en español', ok: draft.nameEs.trim().length > 0 },

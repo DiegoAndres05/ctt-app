@@ -67,3 +67,9 @@ supabase/.env
 # System files
 .DS_Store
 Thumbs.db
+
+# Exportaciones locales de la agencia
+/supabase/snippets/origen-ctt-*.json
+/supabase/snippets/catalogo-cms-*.sql
+/supabase/snippets/exportacion-ctt.log
+/supabase/snippets/pendientes-ctt-*.json

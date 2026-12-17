@@ -705,6 +705,13 @@ ul.gates li.ok {
   color: var(--color-text);
 }
 
+ul.gates .gate-hint {
+  display: block;
+  color: var(--color-text);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
 ul.gates li.ok .gate-mark {
   background: var(--color-success-bg);
   color: var(--color-success);

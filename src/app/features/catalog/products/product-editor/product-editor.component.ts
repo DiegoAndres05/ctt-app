@@ -61,7 +61,7 @@ import {
   toTimeInput,
   type PublicDraft,
 } from './listing-draft';
-import { publishGates } from './publish-gates';
+import { initialStatusChoice, publishGates } from './publish-gates';
 import { BackLinkComponent } from '../../../../shared/components/back-link/back-link.component';
 
 type EditorType = Exclude<ProductType, 'package'>;
@@ -155,7 +155,7 @@ export class ProductEditorComponent implements UnsavedChangesHost {
 
   protected readonly attrDraft = signal<AttrDraft>(emptyAttr());
   protected readonly statusDraft = signal({
-    status: 'inactive' as Extract<ProductStatus, 'active' | 'inactive'>,
+    status: initialStatusChoice(null),
   });
   protected readonly linkDraft = signal({ addonId: '', isMandatory: false, maxQuantity: 0 });
   protected readonly publicDraft = signal<PublicDraft>(emptyPublicDraft('catalog'));
@@ -644,7 +644,7 @@ export class ProductEditorComponent implements UnsavedChangesHost {
     this.product.set(item);
     this.linkedAddons.set(links);
     this.selectedCategoryIds.set(item.category_ids);
-    this.statusDraft.set({ status: item.status === 'active' ? 'active' : 'inactive' });
+    this.statusDraft.set({ status: initialStatusChoice(item.status) });
     this.attrDraft.set({
       name: item.name,
       description: item.description ?? '',
