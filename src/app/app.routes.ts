@@ -21,6 +21,24 @@ const publicRoutes: Routes = [
     loadComponent: () =>
       import('./features/auth/login/login.component').then((m) => m.LoginComponent),
   },
+  // Password recovery. Both screens are public: the first needs no session, and the second
+  // opens the recovery session itself from the email link (migration 075).
+  {
+    path: 'forgot-password',
+    title: 'Recuperar contraseña',
+    loadComponent: () =>
+      import('./features/auth/forgot-password/forgot-password.component').then(
+        (m) => m.ForgotPasswordComponent,
+      ),
+  },
+  {
+    path: 'reset-password',
+    title: 'Nueva contraseña',
+    loadComponent: () =>
+      import('./features/auth/reset-password/reset-password.component').then(
+        (m) => m.ResetPasswordComponent,
+      ),
+  },
   {
     path: 'register',
     canActivate: [featureGuard(AGENCY_REGISTRATION, '/login?reason=registration-unavailable')],

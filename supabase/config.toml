@@ -42,7 +42,15 @@ file_size_limit = "50MiB"
 [auth]
 enabled = true
 site_url = "http://127.0.0.1:4200"
-additional_redirect_urls = ["http://127.0.0.1:4200"]
+# The password-recovery email sends the browser back to /reset-password (migration 075).
+# Production sets the same list in the dashboard (Authentication → URL Configuration).
+additional_redirect_urls = [
+  "http://127.0.0.1:4200",
+  "http://127.0.0.1:4200/reset-password",
+  "http://localhost:4200/reset-password",
+  "http://127.0.0.1:4201/reset-password",
+  "http://localhost:4201/reset-password",
+]
 # Short-lived access tokens with automatic refresh (research R-005).
 jwt_expiry = 3600
 enable_refresh_token_rotation = true
@@ -64,6 +72,12 @@ enable_signup = true
 double_confirm_changes = true
 enable_confirmations = false
 secure_password_change = true
+
+# Spanish recovery email. Its link carries `token_hash`, which the reset screen verifies
+# itself, so it works even when opened on another device than the one that asked for it.
+[auth.email.template.recovery]
+subject = "Restablece tu contraseña de CTTAdmin"
+content_path = "./supabase/templates/recovery.html"
 
 [auth.sms]
 enable_signup = false

@@ -32,11 +32,52 @@ enforces hierarchical RBAC, and records an immutable security audit trail.
 - `register_agency` is executable only by `service_role`. The public form calls the Edge
   Function, which creates the auth user, invokes the RPC, and deletes the auth user if the
   RPC fails.
-- `must_change_password` is not self-writable. Only `change_password` clears it for a
-  collaborator; the founding admin is created with the flag already false.
+- `must_change_password` is not self-writable. Only `change_password` and
+  `complete_password_recovery` clear it for a collaborator; the founding admin is created with
+  the flag already false.
+- The panel never calls `auth.updateUser({ password })`: it would bypass the rules above.
+  Password recovery goes through `complete_password_recovery` (075), and it never lifts a
+  live lock.
 - Audit rows cannot be updated, deleted or truncated. Appends go through `audit.log_event`.
 - The service role key is never referenced from `src/`. Environment files hold the public
   anon key only.
+
+## Recuperación de contraseña (075)
+
+Flujo «¿Olvidaste tu contraseña?», enlazado desde `/login`:
+
+1. `/forgot-password` llama a `resetPasswordForEmail` con `redirectTo = <origen>/reset-password`.
+   La respuesta es siempre la misma, exista o no la cuenta (no permite enumerar correos).
+   Solo el límite de envíos (429) tiene un mensaje propio.
+2. El correo (`supabase/templates/recovery.html`, en español) trae
+   `/reset-password?token_hash=…&type=recovery`. La pantalla lo verifica con `verifyOtp` y
+   lo borra de la barra de direcciones. También acepta `?code=…`, el enlace de la plantilla
+   por defecto de Supabase, que solo funciona en el mismo navegador que pidió el correo.
+3. Mientras la recuperación está pendiente (`AuthService.recoveryPending`, con respaldo en
+   sessionStorage), `authGuard` devuelve cualquier ruta del panel a `/reset-password`.
+4. La nueva contraseña se guarda con la RPC `complete_password_recovery`, que:
+   - exige una sesión abierta desde el correo (`amr` con método `otp`/`recovery` de hace
+     menos de 1 hora); si no, responde `RECOVERY_LINK_INVALID`;
+   - exige una cuenta activa (`ACCOUNT_INACTIVE`) y aplica las mismas reglas de longitud
+     que `change_password` (`WEAK_PASSWORD`);
+   - limpia `must_change_password`, cierra las demás sesiones y audita `password_reset`;
+   - **no levanta un bloqueo vigente**: el contador y `locked_until` se quedan hasta que
+     expire. Un bloqueo ya vencido sí se limpia. Si el bloqueo sigue, el login lo avisa con
+     `?reason=password-reset-locked`.
+5. Después se cierra la sesión de recuperación y se vuelve a `/login?reason=password-reset`.
+
+Prueba SQL: `supabase/tests/password_recovery_test.sql`.
+
+### Configuración en el proyecto Supabase de producción
+
+`supabase/config.toml` solo aplica en local. En el dashboard del proyecto:
+
+- **Authentication → URL Configuration**: *Site URL* `https://app.cartagenatailoredtravel.com`
+  y, en *Redirect URLs*, `https://app.cartagenatailoredtravel.com/reset-password`.
+- **Authentication → Emails → Reset Password**: asunto «Restablece tu contraseña de CTTAdmin»
+  y, como cuerpo, el contenido de `supabase/templates/recovery.html`.
+- **Authentication → Emails → SMTP Settings**: un SMTP propio. El servicio de correo
+  incluido en Supabase solo envía a miembros del equipo del proyecto y con un límite muy bajo.
 
 ## Public access keys (016)
 

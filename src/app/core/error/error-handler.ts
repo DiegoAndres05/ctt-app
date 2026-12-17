@@ -40,6 +40,10 @@ const USER_FACING_MESSAGES: Readonly<Record<AuthErrorCode, string>> = {
   INVALID_CURRENT_PASSWORD: 'La contraseña actual es incorrecta.',
   WEAK_PASSWORD: 'La nueva contraseña no cumple los requisitos mínimos.',
   PASSWORD_UNCHANGED: 'La nueva contraseña debe ser distinta de la actual.',
+  RECOVERY_LINK_INVALID:
+    'El enlace para restablecer la contraseña no es válido o ya expiró. Solicita uno nuevo.',
+  RECOVERY_RATE_LIMITED:
+    'Ya se enviaron varios correos de recuperación. Espera unos minutos antes de pedir otro.',
   INSUFFICIENT_PERMISSIONS: 'No tienes permisos para realizar esta acción.',
   EMAIL_ALREADY_EXISTS: 'Ya existe una cuenta con ese correo.',
   AGENCY_SLUG_EXISTS: 'Ya existe una agencia con ese nombre.',

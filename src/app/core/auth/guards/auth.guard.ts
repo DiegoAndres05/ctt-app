@@ -1,6 +1,6 @@
 import { inject } from '@angular/core';
 import { Router, type CanActivateFn } from '@angular/router';
-import { AuthService } from '../services/auth.service';
+import { AuthService, RESET_PASSWORD_PATH } from '../services/auth.service';
 
 /**
  * Reason a navigation was turned away, passed to the login screen so it can explain itself.
@@ -43,6 +43,11 @@ export const authGuard: CanActivateFn = async (_route, state) => {
     return router.createUrlTree(['/login'], {
       queryParams: { reason: 'missing-tenant' satisfies LoginRedirectReason },
     });
+  }
+
+  // A session opened from the recovery email exists to set a new password, nothing else.
+  if (auth.recoveryPending()) {
+    return router.createUrlTree([RESET_PASSWORD_PATH]);
   }
 
   auth.recordActivity();

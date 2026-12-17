@@ -21,6 +21,15 @@ import { SupabaseService } from './supabase.service';
 /** How often the session policy is re-evaluated for a tab nobody is touching. */
 const SESSION_POLICY_POLL_MS = 60 * 1000;
 
+/** Where the recovery email brings the collaborator back to. */
+export const RESET_PASSWORD_PATH = '/reset-password';
+
+/**
+ * Survives a reload of the reset screen (sessionStorage: this tab only, gone with it), so a
+ * recovery session opened from the email cannot wander into the panel by reloading.
+ */
+const RECOVERY_PENDING_KEY = 'cttadmin.recovery-pending';
+
 /**
  * Reactive source of truth for the current session and the identity derived from it.
  *
@@ -107,6 +116,16 @@ export class AuthService {
     () => this.profileState()?.must_change_password ?? false,
   );
 
+  /**
+   * True while the session came from a recovery email and the new password is not set yet.
+   *
+   * `authGuard` holds such a session on the reset screen. Like every guard this only shapes
+   * navigation: the database lets a recovery session set a password only through
+   * `complete_password_recovery`, and only within an hour of the link.
+   */
+  private readonly recoveryPendingState = signal(readRecoveryPending());
+  readonly recoveryPending = this.recoveryPendingState.asReadonly();
+
   private initializedPromise?: Promise<void>;
   private resolveInitialized?: () => void;
   private endSessionInFlight?: Promise<void>;
@@ -164,6 +183,8 @@ export class AuthService {
       throw toAppError(error);
     }
 
+    // A password sign-in replaces any recovery session left in this tab.
+    this.setRecoveryPending(false);
     await this.syncSession(data.session);
 
     // Authenticated but with nothing to authenticate *for*: the profile is missing or the
@@ -250,6 +271,90 @@ export class AuthService {
   }
 
   /**
+   * Asks Supabase Auth to email a password-recovery link (FR «¿Olvidaste tu contraseña?»).
+   *
+   * Resolves the same way whether or not the address belongs to an account: Supabase Auth
+   * answers an unknown address exactly like a known one, and any other failure is reported
+   * as a generic error, so this cannot be used to discover which accounts exist. Only the
+   * email rate limit gets its own code, because it tells the person to wait, not whether
+   * the account exists.
+   *
+   * @throws AppError
+   */
+  async requestPasswordRecovery(email: string): Promise<void> {
+    const { error } = await this.supabase.client.auth.resetPasswordForEmail(
+      email.trim().toLowerCase(),
+      { redirectTo: `${window.location.origin}${RESET_PASSWORD_PATH}` },
+    );
+
+    if (error) {
+      throw toAppError({
+        code:
+          error.status === 429 || error.code === 'over_email_send_rate_limit'
+            ? 'RECOVERY_RATE_LIMITED'
+            : 'UNKNOWN_ERROR',
+      });
+    }
+  }
+
+  /**
+   * Opens the recovery session carried by the email link.
+   *
+   * Two link shapes are accepted: `token_hash` (the panel's own email template, works on any
+   * device) and `code` (Supabase's default template under PKCE, which only works in the
+   * browser that asked for the email). Until the new password is set or the recovery is
+   * abandoned, `authGuard` keeps this session on the reset screen.
+   *
+   * @throws AppError `RECOVERY_LINK_INVALID` for a missing, used or expired link.
+   */
+  async beginPasswordRecovery(link: {
+    tokenHash?: string | null;
+    code?: string | null;
+  }): Promise<void> {
+    const auth = this.supabase.client.auth;
+    const result = link.tokenHash
+      ? await auth.verifyOtp({ token_hash: link.tokenHash, type: 'recovery' })
+      : link.code
+        ? await auth.exchangeCodeForSession(link.code)
+        : null;
+
+    if (!result || result.error || !result.data.session) {
+      throw toAppError({ code: 'RECOVERY_LINK_INVALID' });
+    }
+
+    this.setRecoveryPending(true);
+    await this.syncSession(result.data.session);
+  }
+
+  /**
+   * Sets the new password from the recovery session, then signs out everywhere.
+   *
+   * The `complete_password_recovery` RPC checks that the session really came from the email
+   * link, applies the password rules, clears `must_change_password` and audits the change
+   * (migration 075). A live lock is kept, which `locked` reports so the screen can say so.
+   *
+   * @throws AppError
+   */
+  async completePasswordRecovery(newPassword: string): Promise<{ locked: boolean }> {
+    const { data, error } = await this.supabase.client.rpc('complete_password_recovery', {
+      p_new_password: newPassword,
+    });
+
+    if (error) {
+      throw toAppError(error);
+    }
+
+    // The person signs in again with the new password; the recovery session is not kept.
+    await this.endSession('logout');
+    return { locked: (data as { locked?: boolean } | null)?.locked === true };
+  }
+
+  /** Leaves the recovery without changing the password, ending its session. */
+  async cancelPasswordRecovery(): Promise<void> {
+    await this.endSession('logout');
+  }
+
+  /**
    * Marks the user as active and, at most once every
    * {@link ACTIVITY_PERSIST_INTERVAL_MS}, persists it to `user_profiles.last_activity_at` so
    * the inactivity clock survives a reload.
@@ -324,6 +429,7 @@ export class AuthService {
 
     if (!session) {
       this.profileState.set(null);
+      this.setRecoveryPending(false);
       this.activity.clear();
       this.markInitialized();
       return;
@@ -395,6 +501,20 @@ export class AuthService {
     this.activity.clear();
     this.lastActivityPersistedAtMs = 0;
     this.syncedAccessToken = null;
+    this.setRecoveryPending(false);
+  }
+
+  private setRecoveryPending(pending: boolean): void {
+    this.recoveryPendingState.set(pending);
+    try {
+      if (pending) {
+        sessionStorage.setItem(RECOVERY_PENDING_KEY, '1');
+      } else {
+        sessionStorage.removeItem(RECOVERY_PENDING_KEY);
+      }
+    } catch {
+      // Storage can be unavailable (private mode quotas); the in-memory flag still applies.
+    }
   }
 
   private markInitialized(): void {
@@ -418,6 +538,14 @@ function resolveSessionAnchorMs(session: Session, claims: AccessTokenClaims | nu
     (claims ? claims.iat * 1000 : null) ??
     Date.now()
   );
+}
+
+function readRecoveryPending(): boolean {
+  try {
+    return sessionStorage.getItem(RECOVERY_PENDING_KEY) === '1';
+  } catch {
+    return false;
+  }
 }
 
 function parseTimestamp(value: string | null | undefined): number | null {
