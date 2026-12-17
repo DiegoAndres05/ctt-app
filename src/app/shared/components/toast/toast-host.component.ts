@@ -45,8 +45,9 @@ import { ToastService } from './toast.service';
     .toast-region {
       position: fixed;
       z-index: 70;
+      /* Top right, just under the top bar (3.25rem), so «Cerrar sesión» stays visible. */
+      top: 4rem;
       right: 1rem;
-      bottom: 1rem;
       display: grid;
       gap: 0.5rem;
       width: min(24rem, calc(100vw - 2rem));
@@ -108,11 +109,13 @@ import { ToastService } from './toast.service';
     @keyframes toast-in {
       from {
         opacity: 0;
-        transform: translateY(0.5rem);
+        transform: translateY(-0.5rem);
       }
     }
     @media (max-width: 640px) {
+      /* The top bar wraps onto two lines here; a short toast over it beats one over the form. */
       .toast-region {
+        top: 0.75rem;
         right: 1rem;
         left: 1rem;
         width: auto;

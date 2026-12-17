@@ -63,6 +63,7 @@ import {
 } from './listing-draft';
 import { initialStatusChoice, publishGates } from './publish-gates';
 import { BackLinkComponent } from '../../../../shared/components/back-link/back-link.component';
+import { ToastService } from '../../../../shared/components/toast/toast.service';
 
 type EditorType = Exclude<ProductType, 'package'>;
 
@@ -102,6 +103,7 @@ interface AttrDraft {
 })
 export class ProductEditorComponent implements UnsavedChangesHost {
   private readonly productsApi = inject(ProductService);
+  private readonly toast = inject(ToastService);
   private readonly categoriesApi = inject(CategoryService);
   private readonly addonsApi = inject(AddonService);
   private readonly publicApi = inject(PublicListingService);
@@ -150,7 +152,6 @@ export class ProductEditorComponent implements UnsavedChangesHost {
   protected readonly pendingCoverUrl = signal<string | null>(null);
   protected readonly error = signal<AppError | null>(null);
   protected readonly actionError = signal<AppError | null>(null);
-  protected readonly notice = signal<string | null>(null);
   protected readonly previewLocale = signal<PreviewLocale>('es');
 
   protected readonly attrDraft = signal<AttrDraft>(emptyAttr());
@@ -357,7 +358,6 @@ export class ProductEditorComponent implements UnsavedChangesHost {
       return;
     }
     this.actionError.set(null);
-    this.notice.set(null);
     await submit(this.attrForm, async () => {
       if (this.operativeIncomplete()) {
         this.actionError.set(toAppError(new Error('VALIDATION_ERROR')));
@@ -372,7 +372,7 @@ export class ProductEditorComponent implements UnsavedChangesHost {
           await this.persistProduct(existing);
           await this.persistListing(existing.id);
           this.captureBaseline();
-          this.notice.set('Borrador guardado.');
+          this.toast.success('Borrador guardado.');
           await this.refresh(existing.id, existing.type, false);
         }
       } catch (failure) {
@@ -390,7 +390,6 @@ export class ProductEditorComponent implements UnsavedChangesHost {
       return;
     }
     this.actionError.set(null);
-    this.notice.set(null);
     await submit(this.statusForm, async (fields) => {
       try {
         const updated = await this.productsApi.setStatus(
@@ -401,7 +400,7 @@ export class ProductEditorComponent implements UnsavedChangesHost {
         if (current) {
           this.product.set({ ...current, status: updated.status });
         }
-        this.notice.set(
+        this.toast.success(
           updated.status === 'active'
             ? 'El producto quedó activo en el catálogo comercial.'
             : 'El producto quedó inactivo. No estará disponible para nuevas cotizaciones.',
@@ -421,7 +420,6 @@ export class ProductEditorComponent implements UnsavedChangesHost {
       return;
     }
     this.actionError.set(null);
-    this.notice.set(null);
     await submit(this.linkForm, async (fields) => {
       try {
         const maxQuantity = fields.maxQuantity().value();
@@ -433,7 +431,7 @@ export class ProductEditorComponent implements UnsavedChangesHost {
         });
         this.linkDraft.set({ addonId: '', isMandatory: false, maxQuantity: 0 });
         this.linkedAddons.set(await this.addonsApi.listForProduct(product.id));
-        this.notice.set('El complemento quedó vinculado al producto.');
+        this.toast.success('El complemento quedó vinculado al producto.');
       } catch (failure) {
         this.actionError.set(toAppError(failure));
       }
@@ -447,11 +445,10 @@ export class ProductEditorComponent implements UnsavedChangesHost {
       return;
     }
     this.actionError.set(null);
-    this.notice.set(null);
     try {
       await this.addonsApi.unlinkFromProduct(linkId);
       this.linkedAddons.set(await this.addonsApi.listForProduct(product.id));
-      this.notice.set('El complemento se desvinculó del producto.');
+      this.toast.success('El complemento se desvinculó del producto.');
     } catch (failure) {
       this.actionError.set(toAppError(failure));
     }
@@ -464,14 +461,13 @@ export class ProductEditorComponent implements UnsavedChangesHost {
       return;
     }
     this.actionError.set(null);
-    this.notice.set(null);
     this.publicBusy.set(true);
     try {
       await this.persistListing(product.id);
       await this.publicApi.publishListing(listing.id);
       await this.refreshPublic(product.id, product.type);
       this.captureBaseline();
-      this.notice.set('La ficha pública quedó publicada.');
+      this.toast.success('La ficha pública quedó publicada.');
     } catch (failure) {
       this.actionError.set(toAppError(failure));
     } finally {
@@ -487,11 +483,10 @@ export class ProductEditorComponent implements UnsavedChangesHost {
     }
     this.publicBusy.set(true);
     this.actionError.set(null);
-    this.notice.set(null);
     try {
       await this.publicApi.unpublish(listing.id);
       await this.refreshPublic(product.id, product.type);
-      this.notice.set('La ficha pública se despublicó.');
+      this.toast.success('La ficha pública se despublicó.');
     } catch (failure) {
       this.actionError.set(toAppError(failure));
     } finally {
@@ -508,11 +503,12 @@ export class ProductEditorComponent implements UnsavedChangesHost {
     const soldOut = (event.target as HTMLInputElement).checked;
     this.publicBusy.set(true);
     this.actionError.set(null);
-    this.notice.set(null);
     try {
       await this.publicApi.setSoldOut(listing.id, soldOut);
       await this.refreshPublic(product.id, product.type);
-      this.notice.set(soldOut ? 'Marcada como agotada.' : 'Disponible de nuevo para solicitudes.');
+      this.toast.success(
+        soldOut ? 'Marcada como agotada.' : 'Disponible de nuevo para solicitudes.',
+      );
     } catch (failure) {
       this.actionError.set(toAppError(failure));
     } finally {
@@ -536,13 +532,12 @@ export class ProductEditorComponent implements UnsavedChangesHost {
     }
     this.publicBusy.set(true);
     this.actionError.set(null);
-    this.notice.set(null);
     try {
       const listing = await this.ensureListing(product.id);
       await this.publicApi.attachImage({ listingId: listing.id, role: 'cover', externalRef: ref });
       this.coverExternalRef.set('');
       await this.refreshPublic(product.id, product.type);
-      this.notice.set('Portada por referencia externa adjuntada.');
+      this.toast.success('Portada por referencia externa adjuntada.');
     } catch (failure) {
       this.actionError.set(toAppError(failure));
     } finally {
@@ -557,7 +552,6 @@ export class ProductEditorComponent implements UnsavedChangesHost {
       return;
     }
     this.actionError.set(null);
-    this.notice.set(null);
     await submit(this.reviewForm, async (fields) => {
       try {
         const listing = await this.ensureListing(product.id);
@@ -571,7 +565,7 @@ export class ProductEditorComponent implements UnsavedChangesHost {
         });
         this.reviewDraft.set({ author: '', rating: 5, reviewedOn: '', textEs: '', textEn: '' });
         this.reviews.set(await this.publicApi.listGuestReviews(listing.id));
-        this.notice.set('Opinión guardada.');
+        this.toast.success('Opinión guardada.');
       } catch (failure) {
         this.actionError.set(toAppError(failure));
       }
@@ -811,7 +805,6 @@ export class ProductEditorComponent implements UnsavedChangesHost {
     this.imageLoading.set(role === 'cover');
     this.publicBusy.set(true);
     this.actionError.set(null);
-    this.notice.set(null);
     try {
       const listing = await this.ensureListing(product.id);
       const nextOrder =
@@ -825,7 +818,9 @@ export class ProductEditorComponent implements UnsavedChangesHost {
         sortOrder: nextOrder,
       });
       await this.refreshPublic(product.id, product.type);
-      this.notice.set(role === 'cover' ? 'Portada actualizada.' : 'Imagen añadida a la galería.');
+      this.toast.success(
+        role === 'cover' ? 'Portada actualizada.' : 'Imagen añadida a la galería.',
+      );
     } catch (failure) {
       this.actionError.set(toAppError(failure));
     } finally {

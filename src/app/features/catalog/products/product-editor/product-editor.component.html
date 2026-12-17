@@ -619,9 +619,6 @@
       @if (actionError(); as failure) {
         <app-alert kind="error">{{ failure.message }}</app-alert>
       }
-      @if (notice(); as message) {
-        <app-alert kind="success">{{ message }}</app-alert>
-      }
     </div>
 
     <aside class="preview-column">
